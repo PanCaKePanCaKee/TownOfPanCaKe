@@ -141,48 +141,144 @@ namespace TownOfPancake
                         break;
 
                     case "/vip":
-                        canceled = true;
-                        isPrivate = true;
-
-                        if (args.Length < 3)
                         {
-                            Utils.SendMessage(GetString("Command.vip_args"), ResponseTarget());
+                            canceled = true;
+                            isPrivate = true;
+                            if (args.Length < 3 || string.IsNullOrWhiteSpace(args[1]) || string.IsNullOrWhiteSpace(args[2]))
+                            {
+                                Utils.SendMessage(GetString("Command.vip_args"), ResponseTarget(), "<#fa9a5a> VIP Manager", false);
+                                break;
+                            }
+
+
+                            string action = args[1].ToLowerInvariant();
+                            string playerName = string.Join(" ", args.Skip(2));
+
+                            var target = AmongUsClient.Instance.allClients.ToArray().FirstOrDefault(client =>
+                                client.Character != null && client.Character.Data.PlayerName.Equals(
+                                  playerName,
+                                  StringComparison.OrdinalIgnoreCase));
+
+                            if (target == null)
+                            {
+                                Utils.SendMessage(GetString("Command.vip_invalid_name"), ResponseTarget(), "<#fa9a5a> VIP Manager", false);
+                                break;
+                            }
+
+                            switch (action)
+                            {
+                                case "add":
+                                case "a":
+                                    VipManager.AddVipPlayer(target);
+                                    break;
+
+                                case "delete":
+                                case "remove":
+                                case "del":
+                                case "d":
+                                    VipManager.RemoveVipPlayer(target.Character.Data.PlayerName);
+                                    break;
+
+                                default:
+                                    Utils.SendMessage(GetString("Command.vip_args"), ResponseTarget(), "<#fa9a5a> VIP Manager", false);
+                                    break;
+                            }
                             break;
                         }
 
-                        string action = args[1].ToLowerInvariant();
-                        string playerName = string.Join(" ", args.Skip(2));
 
-                        var target = AmongUsClient.Instance.allClients.ToArray().FirstOrDefault(client =>
-                            client.Character != null && client.Character.Data.PlayerName.Equals(
-                              playerName,
-                              StringComparison.OrdinalIgnoreCase));
-
-                        if (target == null)
+                    case "/admin":
                         {
-                            Utils.SendMessage("Player not found.", ResponseTarget());
+                            canceled = true;
+                            isPrivate = true;
+                            if (args.Length < 3 || string.IsNullOrWhiteSpace(args[1]) || string.IsNullOrWhiteSpace(args[2]))
+                            {
+                                Utils.SendMessage(GetString("Command.admin_args"), ResponseTarget(), "<#fa9a5a> Admin Manager", false);
+                                break;
+                            }
+
+
+                            string action = args[1].ToLowerInvariant();
+                            string playerName = string.Join(" ", args.Skip(2));
+
+                            var target = AmongUsClient.Instance.allClients.ToArray().FirstOrDefault(client =>
+                                client.Character != null && client.Character.Data.PlayerName.Equals(
+                                  playerName,
+                                  StringComparison.OrdinalIgnoreCase));
+
+                            if (target == null)
+                            {
+                                Utils.SendMessage(GetString("Command.admin_invalid_name"), ResponseTarget(), "<#fa9a5a> Admin Manager", false);
+                                break;
+                            }
+
+                            switch (action)
+                            {
+                                case "add":
+                                case "a":
+                                    AdminManager.AddAdminPlayer(target);
+                                    break;
+
+                                case "delete":
+                                case "remove":
+                                case "del":
+                                case "d":
+                                    AdminManager.RemoveAdminPlayer(target.Character.Data.PlayerName);
+                                    break;
+
+                                default:
+                                    Utils.SendMessage(GetString("Command.admin_args"), ResponseTarget(), "<#fa9a5a> Admin Manager", false);
+                                    break;
+                            }
                             break;
                         }
 
-                        switch (action)
+                    case "/mod":
+                    case "/moderator":
                         {
-                            case "add":
-                            case "a":
-                                VipManager.AddVipPlayer(target);
+                            canceled = true;
+                            isPrivate = true;
+                            if (args.Length < 3 || string.IsNullOrWhiteSpace(args[1]) || string.IsNullOrWhiteSpace(args[2]))
+                            {
+                                Utils.SendMessage(GetString("Command.admin_args"), ResponseTarget(), "<#fa9a5a> Admin Manager", false);
                                 break;
+                            }
 
-                            case "delete":
-                            case "remove":
-                            case "del":
-                            case "d":
-                                VipManager.RemoveVipPlayer(target.Character.Data.PlayerName);
-                                break;
 
-                            default:
-                                Utils.SendMessage("Usage: /vip <add/remove> <player name>", ResponseTarget());
+                            string action = args[1].ToLowerInvariant();
+                            string playerName = string.Join(" ", args.Skip(2));
+
+                            var target = AmongUsClient.Instance.allClients.ToArray().FirstOrDefault(client =>
+                                client.Character != null && client.Character.Data.PlayerName.Equals(
+                                  playerName,
+                                  StringComparison.OrdinalIgnoreCase));
+
+                            if (target == null)
+                            {
+                                Utils.SendMessage(GetString("Command.mod_invalid_name"), ResponseTarget(), "<#fa9a5a> Moderator Manager", false);
                                 break;
+                            }
+
+                            switch (action)
+                            {
+                                case "add":
+                                case "a":
+                                    ModeratorManager.AddModeratorPlayer(target);
+                                    break;
+
+                                case "delete":
+                                case "remove":
+                                case "del":
+                                case "d":
+                                    ModeratorManager.RemoveModeratorPlayer(target.Character.Data.PlayerName);
+                                    break;
+
+                                default:
+                                    Utils.SendMessage(GetString("Command.mod_args"), ResponseTarget(), "<#fa9a5a> Moderator Manager", false);
+                                    break;
+                            }
+                            break;
                         }
-                        break;
 
 
 
@@ -281,6 +377,22 @@ namespace TownOfPancake
                         if (args.Length < 2 || !int.TryParse(args[1], out int id2)) break;
                         Utils.GetPlayerById(id2)?.RpcMurderPlayer(Utils.GetPlayerById(id2));
                         break;
+
+                    case "/id":
+                        canceled = true;
+                        isPrivate = true;
+                        var playerid = new StringBuilder();
+
+                        foreach (var client in AmongUsClient.Instance.allClients)
+                        {
+                            if (client.Character == null) continue;
+
+                            playerid.AppendLine($"{client.Character.Data.PlayerName}: {client.Character.PlayerId}");
+                        }
+
+                        Utils.SendMessage(playerid.ToString(), ResponseTarget(), "<#fa9a5a> Player IDs", false);
+                        break;
+
 
                     default:
                         Main.isChatCommand = false;
