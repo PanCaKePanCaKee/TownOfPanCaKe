@@ -1,77 +1,58 @@
 using System;
 using System.IO;
+using System.Linq;
 using System.Text.RegularExpressions;
 using HarmonyLib;
 using TownOfPancake.Attributes;
 using static TownOfPancake.Translator;
 namespace TownOfPancake
 {
-    public static class BanManager
+    public static class VipManager
     {
-        private static readonly string DENY_NAME_LIST_PATH = @"./TOP_DATA/DenyName.txt";
-        private static readonly string BAN_LIST_PATH = @"./TOP_DATA/BanList.txt";
+        private static readonly string VIP_LIST_PATH = @"./TOP_DATA/Vips.txt";
 
         [PluginModuleInitializer]
         public static void Init()
         {
             Directory.CreateDirectory("TOP_DATA");
-            if (!File.Exists(DENY_NAME_LIST_PATH)) File.Create(DENY_NAME_LIST_PATH).Close();
-            if (!File.Exists(BAN_LIST_PATH)) File.Create(BAN_LIST_PATH).Close();
+            if (!File.Exists(VIP_LIST_PATH)) File.Create(VIP_LIST_PATH).Close();
         }
-        public static void AddBanPlayer(InnerNet.ClientData player)
+        public static void AddVipPlayer(InnerNet.ClientData player)
         {
-            if (!AmongUsClient.Instance.AmHost || player == null) return;
-            if (!CheckBanList(player) && player.FriendCode != "")
+
+            if (!CheckVipList(player) && player.FriendCode != "")
             {
-                File.AppendAllText(BAN_LIST_PATH, $"{player.FriendCode},{player.PlayerName}\n");
-                Logger.SendInGame(string.Format(GetString("Message.AddedPlayerToBanList"), player.PlayerName));
+                File.AppendAllText(VIP_LIST_PATH, $"{player.FriendCode},{player.PlayerName}\n");
+                Logger.SendInGame(string.Format(GetString("Message.AddedPlayerToVipList"), player.PlayerName));
             }
         }
-        public static void CheckDenyNamePlayer(InnerNet.ClientData player)
+        public static void RemoveVipPlayer(string playerName)
         {
-            if (!AmongUsClient.Instance.AmHost || !Options.ApplyDenyNameList.GetBool()) return;
-            try
-            {
-                Directory.CreateDirectory("TOP_DATA");
-                if (!File.Exists(DENY_NAME_LIST_PATH)) File.Create(DENY_NAME_LIST_PATH).Close();
-                using StreamReader sr = new(DENY_NAME_LIST_PATH);
-                string line;
-                while ((line = sr.ReadLine()) != null)
-                {
-                    if (line == "") continue;
-                    if (Regex.IsMatch(player.PlayerName, line))
-                    {
-                        AmongUsClient.Instance.KickPlayer(player.Id, false);
-                        Logger.SendInGame(string.Format(GetString("Message.KickedByDenyName"), player.PlayerName, line));
-                        Logger.Info($"{player.PlayerName}は名前が「{line}」に一致したためキックされました。", "Kick");
-                        return;
-                    }
-                }
-            }
-            catch (Exception ex)
-            {
-                Logger.Exception(ex, "CheckDenyNamePlayer");
-            }
-        }
-        public static void CheckBanPlayer(InnerNet.ClientData player)
-        {
-            if (!AmongUsClient.Instance.AmHost || !Options.ApplyBanList.GetBool()) return;
-            if (CheckBanList(player))
-            {
-                AmongUsClient.Instance.KickPlayer(player.Id, true);
-                Logger.SendInGame(string.Format(GetString("Message.BanedByBanList"), player.PlayerName));
-                Logger.Info($"{player.PlayerName}は過去にBAN済みのためBANされました。", "BAN");
+            if (!File.Exists(VIP_LIST_PATH))
                 return;
-            }
+
+            var lines = File.ReadAllLines(VIP_LIST_PATH);
+
+            var updatedLines = lines
+                .Where(line =>
+                {
+                    var parts = line.Split(',');
+                    return parts.Length < 2 ||
+                           !parts[1].Equals(playerName, StringComparison.OrdinalIgnoreCase);
+                })
+                .ToArray();
+
+            File.WriteAllLines(VIP_LIST_PATH, updatedLines);
         }
-        public static bool CheckBanList(InnerNet.ClientData player)
+
+        public static bool CheckVipList(InnerNet.ClientData player)
         {
             if (player == null || player?.FriendCode == "") return false;
             try
             {
                 Directory.CreateDirectory("TOP_DATA");
-                if (!File.Exists(BAN_LIST_PATH)) File.Create(BAN_LIST_PATH).Close();
-                using StreamReader sr = new(BAN_LIST_PATH);
+                if (!File.Exists(VIP_LIST_PATH)) File.Create(VIP_LIST_PATH).Close();
+                using StreamReader sr = new(VIP_LIST_PATH);
                 string line;
                 while ((line = sr.ReadLine()) != null)
                 {
@@ -81,19 +62,10 @@ namespace TownOfPancake
             }
             catch (Exception ex)
             {
-                Logger.Exception(ex, "CheckBanList");
+                Logger.Exception(ex, "CheckVipList");
             }
             return false;
         }
     }
-    [HarmonyPatch(typeof(BanMenu), nameof(BanMenu.Select))]
-    class BanMenuSelectPatch
-    {
-        public static void Postfix(BanMenu __instance, int clientId)
-        {
-            InnerNet.ClientData recentClient = AmongUsClient.Instance.GetRecentClient(clientId);
-            if (recentClient == null) return;
-            if (!BanManager.CheckBanList(recentClient)) __instance.BanButton.GetComponent<ButtonRolloverHandler>().SetEnabledColors();
-        }
-    }
+
 }

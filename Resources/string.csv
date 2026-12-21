@@ -593,6 +593,7 @@
 "Message.BanedByBanList","{0} has been banned because it has been banned in the past.","{0}は過去にBAN済みのためBANされました。","{0} 已被封禁，因其之前就被封禁过","因為{0}在被記錄在黑名單中，所以禁止了{0}再次進入此房間。","{0} был заблокирован, потому что он был заблокирован в прошлый раз","{0} foi banido por já ter sido banido antes.",""
 "Message.KickedByNoFriendCode","{0} was kicked because the friend code does not exist.","{0}はフレンドコードが存在しないためキックされました。","{0}被踢出，因其好友编号无效。","{0}因為沒有好友代碼，所以踢出了他。","{0} был кикнут, так как у него нет кода друга","{0} foi expulso, pois o código de amigo não existe.",""
 "Message.AddedPlayerToBanList","Added {0} to the ban list.","{0}をBANリストに追記しました。","{0}已被添加到封禁名单","已將 {0} 加入到黑名單中，此玩家將無法再進入你的房間。(需安裝TOP模組)","{0} был добавлен в список забаненых игроков","{0} foi adicionado a lista de banidos.",""
+"Message.AddedPlayerToVipList","Added {0} to the VIP list.","{0}をVIPリストに追加しました。","{0}已被添加到VIP名单","已將 {0} 加入到 VIP 名單中","{0} был добавлен в список VIP-игроков","{0} foi adicionado à lista VIP.",""
 "Message.FailedToLoadOptions","Failed to load options","オプションの読み込みに失敗しました","加载选项数据失败","","Не удалось загрузить настройки","Erro ao carregar as opções",""
 "Message.CopiedOptions","Copied options","オプションデータをコピーしました","已将选项数据复制到剪辑版","","Скопированные настройки","Opções copiadas",""
 "Message.ExportedOptions","Exported options","オプションデータを出力しました","输出选项数据到文件","","Экспортированные настройки","Opções exportadas",""

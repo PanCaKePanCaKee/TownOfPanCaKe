@@ -5,7 +5,6 @@ using System.Text;
 using Assets.CoreScripts;
 using HarmonyLib;
 using Hazel;
-
 using TownOfPancake.Roles.Core;
 using static TownOfPancake.Translator;
 
@@ -144,110 +143,148 @@ namespace TownOfPancake
                     case "/vip":
                         canceled = true;
                         isPrivate = true;
-                        subArgs = args.Length < 2 ? "" : args[1];
+
+                        if (args.Length < 3)
+                        {
+                            Utils.SendMessage(GetString("Command.vip_args"), ResponseTarget());
+                            break;
+                        }
+
+                        string action = args[1].ToLowerInvariant();
+                        string playerName = string.Join(" ", args.Skip(2));
+
+                        var target = AmongUsClient.Instance.allClients.ToArray().FirstOrDefault(client =>
+                            client.Character != null && client.Character.Data.PlayerName.Equals(
+                              playerName,
+                              StringComparison.OrdinalIgnoreCase));
+
+                        if (target == null)
+                        {
+                            Utils.SendMessage("Player not found.", ResponseTarget());
+                            break;
+                        }
+
+                        switch (action)
+                        {
+                            case "add":
+                            case "a":
+                                VipManager.AddVipPlayer(target);
+                                break;
+
+                            case "delete":
+                            case "remove":
+                            case "del":
+                            case "d":
+                                VipManager.RemoveVipPlayer(target.Character.Data.PlayerName);
+                                break;
+
+                            default:
+                                Utils.SendMessage("Usage: /vip <add/remove> <player name>", ResponseTarget());
+                                break;
+                        }
+                        break;
 
 
 
 
 
-                }
-                break;
+
 
                     case "/h":
-                case "/help":
-                    canceled = true;
-                    isPrivate = true;
-                    subArgs = args.Length < 2 ? "" : args[1];
-                    switch (subArgs)
-                    {
-                        case "r":
-                        case "roles":
-                            subArgs = args.Length < 3 ? "" : args[2];
-                            GetRolesInfo(subArgs, ResponseTarget());
-                            break;
+                    case "/help":
+                        canceled = true;
+                        isPrivate = true;
+                        subArgs = args.Length < 2 ? "" : args[1];
+                        switch (subArgs)
+                        {
+                            case "r":
+                            case "roles":
+                                subArgs = args.Length < 3 ? "" : args[2];
+                                GetRolesInfo(subArgs, ResponseTarget());
+                                break;
 
-                        case "a":
-                        case "addons":
-                            subArgs = args.Length < 3 ? "" : args[2];
-                            switch (subArgs)
-                            {
-                                case "lastimpostor":
-                                case "limp":
-                                    Utils.SendMessage(Utils.GetRoleName(CustomRoles.LastImpostor) + GetString("LastImpostorInfoLong"), ResponseTarget());
-                                    break;
+                            case "a":
+                            case "addons":
+                                subArgs = args.Length < 3 ? "" : args[2];
+                                switch (subArgs)
+                                {
+                                    case "lastimpostor":
+                                    case "limp":
+                                        Utils.SendMessage(Utils.GetRoleName(CustomRoles.LastImpostor) + GetString("LastImpostorInfoLong"), ResponseTarget());
+                                        break;
 
-                                default:
-                                    Utils.SendMessage($"{GetString("Command.h_args")}:\n lastimpostor(limp)", ResponseTarget());
-                                    break;
-                            }
-                            break;
+                                    default:
+                                        Utils.SendMessage($"{GetString("Command.h_args")}:\n lastimpostor(limp)", ResponseTarget());
+                                        break;
+                                }
+                                break;
 
 
-                        default:
-                            Utils.ShowHelp(ResponseTarget());
-                            break;
-                    }
-                    break;
+                            default:
+                                Utils.ShowHelp(ResponseTarget());
+                                break;
+                        }
+                        break;
 
-                case "/m":
-                case "/myrole":
-                    canceled = true;
-                    isPrivate = true;
-                    if (GameStates.IsInGame)
-                    {
-                        var role = PlayerControl.LocalPlayer.GetCustomRole();
-                        HudManager.Instance.Chat.AddChat(
-                            PlayerControl.LocalPlayer,
-                            role.GetRoleInfo()?.Description?.FullFormatHelpWithoutBasis ??
-                            // roleInfoがない役職
-                            GetString(role.ToString()) + PlayerControl.LocalPlayer.GetRoleInfo(true));
-                    }
-                    break;
+                    case "/m":
+                    case "/myrole":
+                        canceled = true;
+                        isPrivate = true;
+                        if (GameStates.IsInGame)
+                        {
+                            var role = PlayerControl.LocalPlayer.GetCustomRole();
+                            HudManager.Instance.Chat.AddChat(
+                                PlayerControl.LocalPlayer,
+                                role.GetRoleInfo()?.Description?.FullFormatHelpWithoutBasis ??
+                                // roleInfoがない役職
+                                GetString(role.ToString()) + PlayerControl.LocalPlayer.GetRoleInfo(true));
+                        }
+                        break;
 
-                case "/t":
-                case "/template":
-                    canceled = true;
-                    isPrivate = true;
-                    if (args.Length > 1) TemplateManager.SendTemplate(args[1], ResponseTarget());
-                    else HudManager.Instance.Chat.AddChat(PlayerControl.LocalPlayer, $"{GetString("ForExample")}:\n{args[0]} test");
-                    break;
+                    case "/t":
+                    case "/template":
+                        canceled = true;
+                        isPrivate = true;
+                        if (args.Length > 1) TemplateManager.SendTemplate(args[1], ResponseTarget());
+                        else HudManager.Instance.Chat.AddChat(PlayerControl.LocalPlayer, $"{GetString("ForExample")}:\n{args[0]} test");
+                        break;
 
-                case "/mw":
-                case "/messagewait":
-                    canceled = true;
-                    isPrivate = true;
-                    if (args.Length > 1 && int.TryParse(args[1], out int sec))
-                    {
-                        Main.MessageWait.Value = sec;
-                        Utils.SendMessage(string.Format(GetString("Message.SetToSeconds"), sec), ResponseTarget());
-                    }
-                    else Utils.SendMessage($"{GetString("Message.MessageWaitHelp")}\n{GetString("ForExample")}:\n{args[0]} 3", ResponseTarget());
-                    break;
+                    case "/mw":
+                    case "/messagewait":
+                        canceled = true;
+                        isPrivate = true;
+                        if (args.Length > 1 && int.TryParse(args[1], out int sec))
+                        {
+                            Main.MessageWait.Value = sec;
+                            Utils.SendMessage(string.Format(GetString("Message.SetToSeconds"), sec), ResponseTarget());
+                        }
+                        else Utils.SendMessage($"{GetString("Message.MessageWaitHelp")}\n{GetString("ForExample")}:\n{args[0]} 3", ResponseTarget());
+                        break;
 
-                case "/s":
-                    canceled = true;
-                    isPrivate = true;
-                    if (args.Length > 1)
-                        Utils.SendMessage(args.Skip(1).Join(delimiter: " "), ResponseTarget(), title: $"<color=#f00>{GetString("MessageFromTheHost")}</color>");
-                    break;
+                    case "/s":
+                        canceled = true;
+                        isPrivate = true;
+                        if (args.Length > 1)
+                            Utils.SendMessage(args.Skip(1).Join(delimiter: " "), ResponseTarget(), title: $"<color=#f00>{GetString("MessageFromTheHost")}</color>");
+                        break;
 
-                case "/exile":
-                    canceled = true;
-                    isPrivate = true;
-                    if (args.Length < 2 || !int.TryParse(args[1], out int id)) break;
-                    Utils.GetPlayerById(id)?.RpcExile();
-                    break;
+                    case "/exile":
+                        canceled = true;
+                        isPrivate = true;
+                        if (args.Length < 2 || !int.TryParse(args[1], out int id)) break;
+                        Utils.GetPlayerById(id)?.RpcExile();
+                        break;
 
-                case "/kill":
-                    canceled = true;
-                    isPrivate = true;
-                    if (args.Length < 2 || !int.TryParse(args[1], out int id2)) break;
-                    Utils.GetPlayerById(id2)?.RpcMurderPlayer(Utils.GetPlayerById(id2));
-                    break;
+                    case "/kill":
+                        canceled = true;
+                        isPrivate = true;
+                        if (args.Length < 2 || !int.TryParse(args[1], out int id2)) break;
+                        Utils.GetPlayerById(id2)?.RpcMurderPlayer(Utils.GetPlayerById(id2));
+                        break;
 
-                default:
-                    Main.isChatCommand = false;
-                    break;
+                    default:
+                        Main.isChatCommand = false;
+                        break;
                 }
             }
             if (canceled)
