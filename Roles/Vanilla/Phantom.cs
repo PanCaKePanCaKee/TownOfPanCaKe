@@ -1,8 +1,8 @@
 using AmongUs.GameOptions;
-using TownOfHost.Roles.Core;
-using TownOfHost.Roles.Core.Interfaces;
+using TownOfPancake.Roles.Core;
+using TownOfPancake.Roles.Core.Interfaces;
 
-namespace TownOfHost.Roles.Vanilla;
+namespace TownOfPancake.Roles.Vanilla;
 
 public sealed class Phantom : RoleBase, IImpostor
 {

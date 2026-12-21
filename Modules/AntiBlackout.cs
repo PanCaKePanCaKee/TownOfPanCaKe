@@ -3,11 +3,11 @@ using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using Hazel;
 
-using TownOfHost.Attributes;
-using TownOfHost.Modules;
-using TownOfHost.Roles.Neutral;
+using TownOfPancake.Attributes;
+using TownOfPancake.Modules;
+using TownOfPancake.Roles.Neutral;
 
-namespace TownOfHost
+namespace TownOfPancake
 {
     public static class AntiBlackout
     {

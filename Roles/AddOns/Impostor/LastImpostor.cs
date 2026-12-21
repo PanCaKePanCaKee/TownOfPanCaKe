@@ -1,9 +1,9 @@
-using TownOfHost.Attributes;
-using TownOfHost.Roles.Core;
-using TownOfHost.Roles.Core.Interfaces;
-using static TownOfHost.Options;
+using TownOfPancake.Attributes;
+using TownOfPancake.Roles.Core;
+using TownOfPancake.Roles.Core.Interfaces;
+using static TownOfPancake.Options;
 
-namespace TownOfHost.Roles.AddOns.Impostor
+namespace TownOfPancake.Roles.AddOns.Impostor
 {
     public static class LastImpostor
     {

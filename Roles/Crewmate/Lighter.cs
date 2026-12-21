@@ -1,7 +1,7 @@
 using AmongUs.GameOptions;
-using TownOfHost.Roles.Core;
+using TownOfPancake.Roles.Core;
 
-namespace TownOfHost.Roles.Crewmate;
+namespace TownOfPancake.Roles.Crewmate;
 
 public sealed class Lighter : RoleBase
 {

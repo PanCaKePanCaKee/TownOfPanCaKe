@@ -1,10 +1,10 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using TownOfHost.Attributes;
+using TownOfPancake.Attributes;
 using UnityEngine;
 
-namespace TownOfHost
+namespace TownOfPancake
 {
     static class TargetArrow
     {

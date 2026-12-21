@@ -1,6 +1,6 @@
 using AmongUs.GameOptions;
 
-namespace TownOfHost.Modules
+namespace TownOfPancake.Modules
 {
     public class NormalGameOptionsSender : GameOptionsSender
     {

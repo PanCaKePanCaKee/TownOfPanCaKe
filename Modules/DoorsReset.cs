@@ -1,6 +1,6 @@
-using TownOfHost.Attributes;
+using TownOfPancake.Attributes;
 
-namespace TownOfHost.Modules;
+namespace TownOfPancake.Modules;
 
 public static class DoorsReset
 {

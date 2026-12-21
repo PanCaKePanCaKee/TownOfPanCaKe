@@ -1,9 +1,9 @@
 using System.Collections.Generic;
 using Il2CppInterop.Runtime.InteropTypes.Arrays;
-using TownOfHost.Roles.Core;
+using TownOfPancake.Roles.Core;
 using UnityEngine;
 
-namespace TownOfHost.Modules;
+namespace TownOfPancake.Modules;
 
 public static class AdminProvider
 {

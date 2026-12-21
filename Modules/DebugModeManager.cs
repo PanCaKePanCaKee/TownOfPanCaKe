@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace TownOfHost
+namespace TownOfPancake
 {
     public static class DebugModeManager
     {

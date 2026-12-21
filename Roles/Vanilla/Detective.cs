@@ -1,7 +1,7 @@
 using AmongUs.GameOptions;
-using TownOfHost.Roles.Core;
+using TownOfPancake.Roles.Core;
 
-namespace TownOfHost.Roles.Vanilla;
+namespace TownOfPancake.Roles.Vanilla;
 
 public sealed class Detective : RoleBase
 {

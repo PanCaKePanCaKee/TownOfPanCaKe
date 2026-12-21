@@ -4,15 +4,15 @@ using System.Linq;
 using HarmonyLib;
 using UnityEngine;
 
-using TownOfHost.Modules;
-using TownOfHost.Roles;
-using TownOfHost.Roles.Core;
-using TownOfHost.Roles.AddOns.Common;
-using TownOfHost.Roles.AddOns.Impostor;
-using TownOfHost.Roles.AddOns.Crewmate;
-using TownOfHost.Modules.OptionItems;
+using TownOfPancake.Modules;
+using TownOfPancake.Roles;
+using TownOfPancake.Roles.Core;
+using TownOfPancake.Roles.AddOns.Common;
+using TownOfPancake.Roles.AddOns.Impostor;
+using TownOfPancake.Roles.AddOns.Crewmate;
+using TownOfPancake.Modules.OptionItems;
 
-namespace TownOfHost
+namespace TownOfPancake
 {
     [Flags]
     public enum CustomGameMode

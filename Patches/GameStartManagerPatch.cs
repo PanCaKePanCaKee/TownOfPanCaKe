@@ -8,11 +8,11 @@ using InnerNet;
 using TMPro;
 using UnityEngine;
 using Object = UnityEngine.Object;
-using TownOfHost.Modules;
-using static TownOfHost.Translator;
-using TownOfHost.Roles;
+using TownOfPancake.Modules;
+using static TownOfPancake.Translator;
+using TownOfPancake.Roles;
 
-namespace TownOfHost
+namespace TownOfPancake
 {
     public class GameStartManagerPatch
     {

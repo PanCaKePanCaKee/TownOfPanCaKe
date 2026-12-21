@@ -3,11 +3,11 @@ using System.Collections.Generic;
 
 using UnityEngine;
 
-using TownOfHost.Attributes;
-using TownOfHost.Roles.Core;
-using TownOfHost.Roles.Core.Interfaces;
+using TownOfPancake.Attributes;
+using TownOfPancake.Roles.Core;
+using TownOfPancake.Roles.Core.Interfaces;
 
-namespace TownOfHost
+namespace TownOfPancake
 {
     public static class DoubleTrigger
     {

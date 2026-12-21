@@ -12,17 +12,17 @@ using AmongUs.GameOptions;
 using Il2CppInterop.Runtime.InteropTypes;
 using UnityEngine;
 
-using TownOfHost.Modules;
-using TownOfHost.Roles;
-using TownOfHost.Roles.Core;
-using TownOfHost.Roles.Core.Interfaces;
-using TownOfHost.Roles.Impostor;
-using TownOfHost.Roles.AddOns.Common;
-using TownOfHost.Roles.AddOns.Impostor;
-using TownOfHost.Roles.AddOns.Crewmate;
-using static TownOfHost.Translator;
+using TownOfPancake.Modules;
+using TownOfPancake.Roles;
+using TownOfPancake.Roles.Core;
+using TownOfPancake.Roles.Core.Interfaces;
+using TownOfPancake.Roles.Impostor;
+using TownOfPancake.Roles.AddOns.Common;
+using TownOfPancake.Roles.AddOns.Impostor;
+using TownOfPancake.Roles.AddOns.Crewmate;
+using static TownOfPancake.Translator;
 
-namespace TownOfHost
+namespace TownOfPancake
 {
     public static class Utils
     {
@@ -762,7 +762,7 @@ namespace TownOfHost
             else
             {
                 if (AmongUsClient.Instance.IsGamePublic)
-                    name = $"<color={Main.ModColor}>TownOfHost v{Main.PluginVersion}</color>\r\n" + name;
+                    name = $"<color={Main.ModColor}>TownOfPancake v{Main.PluginVersion}</color>\r\n" + name;
                 switch (Options.GetSuffixMode())
                 {
                     case SuffixModes.None:
@@ -1064,7 +1064,7 @@ namespace TownOfHost
         }
         public static DirectoryInfo GetLogFolder(bool auto = false)
         {
-            var folder = Directory.CreateDirectory($"{Application.persistentDataPath}/TownOfHost/Logs");
+            var folder = Directory.CreateDirectory($"{Application.persistentDataPath}/TownOfPancake/Logs");
             if (auto)
             {
                 folder = Directory.CreateDirectory($"{folder.FullName}/AutoLogs");
@@ -1089,7 +1089,7 @@ namespace TownOfHost
         public static string CopyLog(string path)
         {
             string t = DateTime.Now.ToString("yyyy-MM-dd_HH.mm.ss");
-            string fileName = $"{path}/TownOfHost-v{Main.PluginVersion}-{t}.log";
+            string fileName = $"{path}/TownOfPancake-v{Main.PluginVersion}-{t}.log";
             FileInfo file = new(@$"{Environment.CurrentDirectory}/BepInEx/LogOutput.log");
             var logFile = file.CopyTo(fileName);
             return logFile.FullName;

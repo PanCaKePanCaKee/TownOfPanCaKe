@@ -6,10 +6,10 @@ using Assets.CoreScripts;
 using HarmonyLib;
 using Hazel;
 
-using TownOfHost.Roles.Core;
-using static TownOfHost.Translator;
+using TownOfPancake.Roles.Core;
+using static TownOfPancake.Translator;
 
-namespace TownOfHost
+namespace TownOfPancake
 {
     [HarmonyPatch(typeof(ChatController), nameof(ChatController.SendChat))]
     class ChatCommands
@@ -332,13 +332,17 @@ namespace TownOfHost
         }
         private static void SendRoleGroup((string Key, string Name, string Color, List<CustomRoles> Roles) group, byte sendTo)
         {
+
+            var roleNames = group.Roles
+             .Where(role => role.IsEnable())
+             .Select(Utils.GetRoleName);
             if (group.Roles.Count == 0) return;
 
-            var header = $"<color={group.Color}><b>{group.Name}</b></color>";
-            var roleNames = group.Roles.Select(Utils.GetRoleName);
+
             Utils.SendMessage(
-                $"{header}\n<size=80%>{string.Join(", ", roleNames)}</size>",
+                $"<size=80%>{string.Join(", ", roleNames)}</size>",
                 sendTo,
+                $"<color={group.Color}><b>{group.Name}</b></color>",
                 removeTags: false
             );
         }

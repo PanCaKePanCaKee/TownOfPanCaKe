@@ -6,7 +6,7 @@ using System.Text;
 using UnityEngine;
 using AmongUs.GameOptions;
 
-namespace TownOfHost.Modules;
+namespace TownOfPancake.Modules;
 
 public static class OptionSerializer
 {

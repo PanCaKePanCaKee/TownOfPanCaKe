@@ -1,6 +1,6 @@
 using AmongUs.GameOptions;
 
-namespace TownOfHost.Roles.Core.Descriptions;
+namespace TownOfPancake.Roles.Core.Descriptions;
 
 /// <summary>
 /// バニラ役職の説明文

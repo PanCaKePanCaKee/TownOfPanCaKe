@@ -5,10 +5,10 @@ using HarmonyLib;
 using Hazel;
 using UnityEngine;
 
-using TownOfHost.Roles.Core;
-using TownOfHost.Roles.Impostor;
+using TownOfPancake.Roles.Core;
+using TownOfPancake.Roles.Impostor;
 
-namespace TownOfHost
+namespace TownOfPancake
 {
     public enum SpawnPoint
     {

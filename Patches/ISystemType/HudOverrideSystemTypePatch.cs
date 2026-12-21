@@ -1,10 +1,10 @@
 using HarmonyLib;
 using Hazel;
-using TownOfHost.Roles.Core;
-using TownOfHost.Roles.Core.Interfaces;
-using TownOfHost.Roles.Neutral;
+using TownOfPancake.Roles.Core;
+using TownOfPancake.Roles.Core.Interfaces;
+using TownOfPancake.Roles.Neutral;
 
-namespace TownOfHost.Patches.ISystemType;
+namespace TownOfPancake.Patches.ISystemType;
 
 [HarmonyPatch(typeof(HudOverrideSystemType), nameof(HudOverrideSystemType.UpdateSystem))]
 public static class HudOverrideSystemTypeUpdateSystemPatch

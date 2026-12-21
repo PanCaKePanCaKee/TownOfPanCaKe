@@ -1,13 +1,13 @@
 using System;
 using AmongUs.GameOptions;
 
-using TownOfHost.Attributes;
-using TownOfHost.Roles.Core;
-using TownOfHost.Roles.Core.Interfaces;
-using TownOfHost.Roles.Impostor;
-using TownOfHost.Roles.Crewmate;
+using TownOfPancake.Attributes;
+using TownOfPancake.Roles.Core;
+using TownOfPancake.Roles.Core.Interfaces;
+using TownOfPancake.Roles.Impostor;
+using TownOfPancake.Roles.Crewmate;
 
-namespace TownOfHost.Modules
+namespace TownOfPancake.Modules
 {
     public class MeetingTimeManager
     {

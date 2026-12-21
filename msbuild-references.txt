@@ -16,9 +16,9 @@
         "ModifiedTime": "2023-08-29 22:12:58.0000000",
         "CreatedTime": "2023-08-29 22:12:58.0000000",
         "AccessedTime": "2026-11-07 21:33:30.4006454",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -33,9 +33,9 @@
         "ModifiedTime": "2025-11-24 16:21:10.0000000",
         "CreatedTime": "2025-11-24 16:21:10.0000000",
         "AccessedTime": "2026-11-07 21:33:30.4008427",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -50,9 +50,9 @@
         "ModifiedTime": "2025-11-24 16:21:58.0000000",
         "CreatedTime": "2025-11-24 16:21:58.0000000",
         "AccessedTime": "2026-11-07 21:33:30.4023233",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -67,9 +67,9 @@
         "ModifiedTime": "2025-11-24 16:21:32.0000000",
         "CreatedTime": "2025-11-24 16:21:32.0000000",
         "AccessedTime": "2026-11-07 21:33:30.4046700",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -84,9 +84,9 @@
         "ModifiedTime": "2025-11-24 16:21:18.0000000",
         "CreatedTime": "2025-11-24 16:21:18.0000000",
         "AccessedTime": "2026-11-07 21:33:30.4076701",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -101,9 +101,9 @@
         "ModifiedTime": "2025-11-25 09:08:04.0000000",
         "CreatedTime": "2025-11-25 09:08:04.0000000",
         "AccessedTime": "2026-11-07 21:33:30.4088472",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -118,9 +118,9 @@
         "ModifiedTime": "2025-04-29 03:43:46.0000000",
         "CreatedTime": "2025-04-29 03:43:46.0000000",
         "AccessedTime": "2026-11-07 21:33:30.4092426",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -135,9 +135,9 @@
         "ModifiedTime": "2026-03-07 13:11:10.0000000",
         "CreatedTime": "2026-03-07 13:11:10.0000000",
         "AccessedTime": "2026-11-07 21:33:30.4096260",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -152,9 +152,9 @@
         "ModifiedTime": "2026-03-07 13:11:12.0000000",
         "CreatedTime": "2026-03-07 13:11:12.0000000",
         "AccessedTime": "2026-11-07 21:33:30.4109658",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -169,9 +169,9 @@
         "ModifiedTime": "2026-03-07 13:11:10.0000000",
         "CreatedTime": "2026-03-07 13:11:10.0000000",
         "AccessedTime": "2026-11-07 21:33:30.4117704",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -186,9 +186,9 @@
         "ModifiedTime": "2026-03-07 13:11:12.0000000",
         "CreatedTime": "2026-03-07 13:11:12.0000000",
         "AccessedTime": "2026-11-07 21:33:30.4120774",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -203,9 +203,9 @@
         "ModifiedTime": "2026-02-28 15:48:56.0000000",
         "CreatedTime": "2026-02-28 15:48:56.0000000",
         "AccessedTime": "2026-11-07 21:33:30.4127695",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -220,9 +220,9 @@
         "ModifiedTime": "2025-10-01 14:22:02.0000000",
         "CreatedTime": "2025-10-01 14:22:02.0000000",
         "AccessedTime": "2026-11-07 21:33:30.4136702",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -237,9 +237,9 @@
         "ModifiedTime": "2026-03-07 13:11:16.0000000",
         "CreatedTime": "2026-03-07 13:11:16.0000000",
         "AccessedTime": "2026-11-07 21:33:30.4152171",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -254,9 +254,9 @@
         "ModifiedTime": "2024-01-03 04:31:22.0000000",
         "CreatedTime": "2024-01-03 04:31:22.0000000",
         "AccessedTime": "2026-11-07 21:33:30.4161347",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -271,9 +271,9 @@
         "ModifiedTime": "2024-01-20 14:50:08.0000000",
         "CreatedTime": "2024-01-20 14:50:08.0000000",
         "AccessedTime": "2026-11-07 21:33:30.4176703",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -288,9 +288,9 @@
         "ModifiedTime": "2026-03-06 21:35:46.0000000",
         "CreatedTime": "2026-03-06 21:35:46.0000000",
         "AccessedTime": "2026-11-07 21:33:30.4276704",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -305,9 +305,9 @@
         "ModifiedTime": "2026-03-06 21:35:50.0000000",
         "CreatedTime": "2026-03-06 21:35:50.0000000",
         "AccessedTime": "2026-11-07 21:33:30.4287120",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -322,9 +322,9 @@
         "ModifiedTime": "2026-03-06 21:35:52.0000000",
         "CreatedTime": "2026-03-06 21:35:52.0000000",
         "AccessedTime": "2026-11-07 21:33:30.4290662",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -339,9 +339,9 @@
         "ModifiedTime": "2026-03-06 21:35:52.0000000",
         "CreatedTime": "2026-03-06 21:35:52.0000000",
         "AccessedTime": "2026-11-07 21:33:30.4304195",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -356,9 +356,9 @@
         "ModifiedTime": "2026-02-28 15:48:46.0000000",
         "CreatedTime": "2026-02-28 15:48:46.0000000",
         "AccessedTime": "2026-11-07 21:33:30.4311581",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -373,9 +373,9 @@
         "ModifiedTime": "2021-07-01 22:17:30.0000000",
         "CreatedTime": "2021-07-01 22:17:30.0000000",
         "AccessedTime": "2026-11-07 21:33:30.4326705",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -390,9 +390,9 @@
         "ModifiedTime": "2021-07-01 22:17:30.0000000",
         "CreatedTime": "2021-07-01 22:17:30.0000000",
         "AccessedTime": "2026-11-07 21:33:30.4356706",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -407,9 +407,9 @@
         "ModifiedTime": "2021-07-01 22:17:30.0000000",
         "CreatedTime": "2021-07-01 22:17:30.0000000",
         "AccessedTime": "2026-11-07 21:33:30.4372429",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -424,9 +424,9 @@
         "ModifiedTime": "2021-07-01 22:17:30.0000000",
         "CreatedTime": "2021-07-01 22:17:30.0000000",
         "AccessedTime": "2026-11-07 21:33:30.4375595",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -441,9 +441,9 @@
         "ModifiedTime": "2024-06-11 21:54:02.0000000",
         "CreatedTime": "2024-06-11 21:54:02.0000000",
         "AccessedTime": "2026-11-07 21:33:30.4383378",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -458,9 +458,9 @@
         "ModifiedTime": "2024-06-11 21:53:52.0000000",
         "CreatedTime": "2024-06-11 21:53:52.0000000",
         "AccessedTime": "2026-11-07 21:33:30.4385715",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -475,9 +475,9 @@
         "ModifiedTime": "2022-07-31 16:33:28.0000000",
         "CreatedTime": "2022-07-31 16:33:28.0000000",
         "AccessedTime": "2026-11-07 21:33:30.4388237",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -492,9 +492,9 @@
         "ModifiedTime": "2022-07-31 16:33:22.0000000",
         "CreatedTime": "2022-07-31 16:33:22.0000000",
         "AccessedTime": "2026-11-07 21:33:30.4389267",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -509,9 +509,9 @@
         "ModifiedTime": "2022-03-14 01:28:12.0000000",
         "CreatedTime": "2022-03-14 01:28:12.0000000",
         "AccessedTime": "2026-11-07 21:33:30.4397768",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -526,9 +526,9 @@
         "ModifiedTime": "2026-02-28 15:48:38.0000000",
         "CreatedTime": "2026-02-28 15:48:38.0000000",
         "AccessedTime": "2026-11-07 21:33:30.4412314",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -543,9 +543,9 @@
         "ModifiedTime": "2026-02-28 15:48:42.0000000",
         "CreatedTime": "2026-02-28 15:48:42.0000000",
         "AccessedTime": "2026-11-07 21:33:30.4415260",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -560,9 +560,9 @@
         "ModifiedTime": "2026-12-10 21:40:36.9096236",
         "CreatedTime": "2026-12-10 21:40:36.9096236",
         "AccessedTime": "2026-12-10 21:40:36.8754507",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -577,9 +577,9 @@
         "ModifiedTime": "2026-12-10 21:40:36.9772092",
         "CreatedTime": "2026-12-10 21:40:36.9772092",
         "AccessedTime": "2026-12-10 21:40:36.9653291",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -594,9 +594,9 @@
         "ModifiedTime": "2026-12-10 21:40:37.9275148",
         "CreatedTime": "2026-12-10 21:40:37.9275148",
         "AccessedTime": "2026-12-10 21:40:34.9449866",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -611,9 +611,9 @@
         "ModifiedTime": "2026-12-10 21:40:38.1535279",
         "CreatedTime": "2026-12-10 21:40:38.1535279",
         "AccessedTime": "2026-12-10 21:40:34.9450579",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -628,9 +628,9 @@
         "ModifiedTime": "2026-12-10 21:40:36.8064463",
         "CreatedTime": "2026-12-10 21:40:36.8064463",
         "AccessedTime": "2026-12-10 21:40:36.7544429",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -645,9 +645,9 @@
         "ModifiedTime": "2026-12-10 21:40:36.6874386",
         "CreatedTime": "2026-12-10 21:40:36.6874386",
         "AccessedTime": "2026-12-10 21:40:36.5316821",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -662,9 +662,9 @@
         "ModifiedTime": "2026-12-10 21:40:36.5294284",
         "CreatedTime": "2026-12-10 21:40:36.5294284",
         "AccessedTime": "2026-12-10 21:40:35.5475573",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -679,9 +679,9 @@
         "ModifiedTime": "2026-12-10 21:40:38.0665230",
         "CreatedTime": "2026-12-10 21:40:38.0665230",
         "AccessedTime": "2026-12-10 21:40:36.9733591",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -696,9 +696,9 @@
         "ModifiedTime": "2026-12-10 21:40:37.0381790",
         "CreatedTime": "2026-12-10 21:40:37.0381790",
         "AccessedTime": "2026-12-10 21:40:36.9709850",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -713,9 +713,9 @@
         "ModifiedTime": "2026-12-10 21:40:36.6264347",
         "CreatedTime": "2026-12-10 21:40:36.6264347",
         "AccessedTime": "2026-12-10 21:40:34.9446149",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -730,9 +730,9 @@
         "ModifiedTime": "2026-12-10 21:40:36.6154340",
         "CreatedTime": "2026-12-10 21:40:36.6154340",
         "AccessedTime": "2026-12-10 21:40:34.9449099",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -747,9 +747,9 @@
         "ModifiedTime": "2026-12-10 21:40:37.8675112",
         "CreatedTime": "2026-12-10 21:40:37.8675112",
         "AccessedTime": "2026-12-10 21:40:34.9447645",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -764,9 +764,9 @@
         "ModifiedTime": "2026-12-10 21:40:36.6938438",
         "CreatedTime": "2026-12-10 21:40:36.6938438",
         "AccessedTime": "2026-12-10 21:40:36.6874386",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -781,9 +781,9 @@
         "ModifiedTime": "2026-12-10 21:40:36.7504427",
         "CreatedTime": "2026-12-10 21:40:36.7504427",
         "AccessedTime": "2026-12-10 21:40:36.5324761",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -798,9 +798,9 @@
         "ModifiedTime": "2026-12-10 21:40:36.9690818",
         "CreatedTime": "2026-12-10 21:40:36.9690818",
         "AccessedTime": "2026-12-10 21:40:36.9237302",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -815,9 +815,9 @@
         "ModifiedTime": "2026-12-10 21:40:37.0380903",
         "CreatedTime": "2026-12-10 21:40:37.0380903",
         "AccessedTime": "2026-12-10 21:40:36.9854578",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -832,9 +832,9 @@
         "ModifiedTime": "2026-12-10 21:40:37.0484617",
         "CreatedTime": "2026-12-10 21:40:37.0484617",
         "AccessedTime": "2026-12-10 21:40:34.9445391",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -849,9 +849,9 @@
         "ModifiedTime": "2026-12-10 21:40:36.8064463",
         "CreatedTime": "2026-12-10 21:40:36.8064463",
         "AccessedTime": "2026-12-10 21:40:36.7494426",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -866,9 +866,9 @@
         "ModifiedTime": "2026-12-10 21:40:36.5414292",
         "CreatedTime": "2026-12-10 21:40:36.5414292",
         "AccessedTime": "2026-12-10 21:40:34.9443911",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -883,9 +883,9 @@
         "ModifiedTime": "2026-12-10 21:40:36.9074528",
         "CreatedTime": "2026-12-10 21:40:36.9074528",
         "AccessedTime": "2026-12-10 21:40:36.8110477",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -900,9 +900,9 @@
         "ModifiedTime": "2026-12-10 21:40:37.7175021",
         "CreatedTime": "2026-12-10 21:40:37.7175021",
         "AccessedTime": "2026-12-10 21:40:34.9446909",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -917,9 +917,9 @@
         "ModifiedTime": "2026-12-10 21:40:36.6304349",
         "CreatedTime": "2026-12-10 21:40:36.6304349",
         "AccessedTime": "2026-12-10 21:40:34.9423942",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -934,9 +934,9 @@
         "ModifiedTime": "2026-12-10 21:40:36.9726100",
         "CreatedTime": "2026-12-10 21:40:36.9726100",
         "AccessedTime": "2026-12-10 21:40:36.9652349",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -951,9 +951,9 @@
         "ModifiedTime": "2026-12-10 21:40:36.8012828",
         "CreatedTime": "2026-12-10 21:40:36.8012828",
         "AccessedTime": "2026-12-10 21:40:36.5304285",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -968,9 +968,9 @@
         "ModifiedTime": "2026-12-10 21:40:36.8012828",
         "CreatedTime": "2026-12-10 21:40:36.8012828",
         "AccessedTime": "2026-12-10 21:40:36.5374289",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -985,9 +985,9 @@
         "ModifiedTime": "2026-12-10 21:40:36.6914389",
         "CreatedTime": "2026-12-10 21:40:36.6914389",
         "AccessedTime": "2026-12-10 21:40:36.5494297",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -1002,9 +1002,9 @@
         "ModifiedTime": "2026-12-10 21:40:36.5294284",
         "CreatedTime": "2026-12-10 21:40:36.5294284",
         "AccessedTime": "2026-12-10 21:40:36.1104014",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -1019,9 +1019,9 @@
         "ModifiedTime": "2026-12-10 21:40:36.9658533",
         "CreatedTime": "2026-12-10 21:40:36.9658533",
         "AccessedTime": "2026-12-10 21:40:36.9594562",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -1036,9 +1036,9 @@
         "ModifiedTime": "2026-12-10 21:40:36.9854578",
         "CreatedTime": "2026-12-10 21:40:36.9854578",
         "AccessedTime": "2026-12-10 21:40:36.9774573",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -1053,9 +1053,9 @@
         "ModifiedTime": "2026-12-10 21:40:36.9709850",
         "CreatedTime": "2026-12-10 21:40:36.9709850",
         "AccessedTime": "2026-12-10 21:40:36.9644565",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -1070,9 +1070,9 @@
         "ModifiedTime": "2026-12-10 21:40:36.9854578",
         "CreatedTime": "2026-12-10 21:40:36.9854578",
         "AccessedTime": "2026-12-10 21:40:36.9726100",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -1087,9 +1087,9 @@
         "ModifiedTime": "2026-12-10 21:40:36.8694503",
         "CreatedTime": "2026-12-10 21:40:36.8694503",
         "AccessedTime": "2026-12-10 21:40:36.8012828",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -1104,9 +1104,9 @@
         "ModifiedTime": "2026-12-10 21:40:36.9143355",
         "CreatedTime": "2026-12-10 21:40:36.9143355",
         "AccessedTime": "2026-12-10 21:40:36.8715019",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -1121,9 +1121,9 @@
         "ModifiedTime": "2026-12-10 21:40:36.9726100",
         "CreatedTime": "2026-12-10 21:40:36.9726100",
         "AccessedTime": "2026-12-10 21:40:36.9664566",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -1138,9 +1138,9 @@
         "ModifiedTime": "2026-12-10 21:40:36.9685758",
         "CreatedTime": "2026-12-10 21:40:36.9685758",
         "AccessedTime": "2026-12-10 21:40:36.9654082",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -1155,9 +1155,9 @@
         "ModifiedTime": "2026-12-10 21:40:36.9690818",
         "CreatedTime": "2026-12-10 21:40:36.9690818",
         "AccessedTime": "2026-12-10 21:40:36.9680868",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -1172,9 +1172,9 @@
         "ModifiedTime": "2026-12-10 21:40:36.5364289",
         "CreatedTime": "2026-12-10 21:40:36.5364289",
         "AccessedTime": "2026-12-10 21:40:34.9443149",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -1189,9 +1189,9 @@
         "ModifiedTime": "2026-12-10 21:40:36.9772092",
         "CreatedTime": "2026-12-10 21:40:36.9772092",
         "AccessedTime": "2026-12-10 21:40:36.9705672",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -1206,9 +1206,9 @@
         "ModifiedTime": "2026-12-10 21:40:36.9226804",
         "CreatedTime": "2026-12-10 21:40:36.9226804",
         "AccessedTime": "2026-12-10 21:40:36.9144872",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -1223,9 +1223,9 @@
         "ModifiedTime": "2026-12-10 21:40:36.7544429",
         "CreatedTime": "2026-12-10 21:40:36.7544429",
         "AccessedTime": "2026-12-10 21:40:36.6314350",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -1240,9 +1240,9 @@
         "ModifiedTime": "2026-12-10 21:40:36.8012828",
         "CreatedTime": "2026-12-10 21:40:36.8012828",
         "AccessedTime": "2026-12-10 21:40:36.6164340",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -1257,9 +1257,9 @@
         "ModifiedTime": "2026-12-10 21:40:36.9204536",
         "CreatedTime": "2026-12-10 21:40:36.9204536",
         "AccessedTime": "2026-12-10 21:40:36.9104530",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -1274,9 +1274,9 @@
         "ModifiedTime": "2026-12-10 21:40:37.0514619",
         "CreatedTime": "2026-12-10 21:40:37.0514619",
         "AccessedTime": "2026-12-10 21:40:37.0364610",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -1291,9 +1291,9 @@
         "ModifiedTime": "2026-12-10 21:40:36.9839930",
         "CreatedTime": "2026-12-10 21:40:36.9839930",
         "AccessedTime": "2026-12-10 21:40:36.9790476",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -1308,9 +1308,9 @@
         "ModifiedTime": "2026-12-10 21:40:36.9790476",
         "CreatedTime": "2026-12-10 21:40:36.9790476",
         "AccessedTime": "2026-12-10 21:40:36.9764572",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -1325,9 +1325,9 @@
         "ModifiedTime": "2026-12-10 21:40:36.9828053",
         "CreatedTime": "2026-12-10 21:40:36.9828053",
         "AccessedTime": "2026-12-10 21:40:36.9794990",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -1342,9 +1342,9 @@
         "ModifiedTime": "2026-12-10 21:40:36.9839930",
         "CreatedTime": "2026-12-10 21:40:36.9839930",
         "AccessedTime": "2026-12-10 21:40:36.9828053",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -1359,9 +1359,9 @@
         "ModifiedTime": "2026-12-10 21:40:36.7664437",
         "CreatedTime": "2026-12-10 21:40:36.7664437",
         "AccessedTime": "2026-12-10 21:40:34.9435484",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -1376,9 +1376,9 @@
         "ModifiedTime": "2026-12-10 21:40:36.9887975",
         "CreatedTime": "2026-12-10 21:40:36.9887975",
         "AccessedTime": "2026-12-10 21:40:36.9864589",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -1393,9 +1393,9 @@
         "ModifiedTime": "2026-12-10 21:40:36.9634564",
         "CreatedTime": "2026-12-10 21:40:36.9634564",
         "AccessedTime": "2026-12-10 21:40:36.9235338",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -1410,9 +1410,9 @@
         "ModifiedTime": "2026-12-10 21:40:36.5484297",
         "CreatedTime": "2026-12-10 21:40:36.5484297",
         "AccessedTime": "2026-12-10 21:40:36.5424293",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -1427,9 +1427,9 @@
         "ModifiedTime": "2026-12-10 21:40:36.9878288",
         "CreatedTime": "2026-12-10 21:40:36.9878288",
         "AccessedTime": "2026-12-10 21:40:36.9814576",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -1444,9 +1444,9 @@
         "ModifiedTime": "2026-12-10 21:40:37.0417602",
         "CreatedTime": "2026-12-10 21:40:37.0417602",
         "AccessedTime": "2026-12-10 21:40:36.9893301",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -1461,9 +1461,9 @@
         "ModifiedTime": "2026-12-10 21:40:36.9839930",
         "CreatedTime": "2026-12-10 21:40:36.9839930",
         "AccessedTime": "2026-12-10 21:40:36.9834375",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -1478,9 +1478,9 @@
         "ModifiedTime": "2026-12-10 21:40:36.9634564",
         "CreatedTime": "2026-12-10 21:40:36.9634564",
         "AccessedTime": "2026-12-10 21:40:36.9214537",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -1495,9 +1495,9 @@
         "ModifiedTime": "2026-12-10 21:40:36.9878288",
         "CreatedTime": "2026-12-10 21:40:36.9878288",
         "AccessedTime": "2026-12-10 21:40:36.9874668",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -1512,9 +1512,9 @@
         "ModifiedTime": "2026-12-10 21:40:36.9226804",
         "CreatedTime": "2026-12-10 21:40:36.9226804",
         "AccessedTime": "2026-12-10 21:40:36.9174534",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -1529,9 +1529,9 @@
         "ModifiedTime": "2026-12-10 21:40:36.8094465",
         "CreatedTime": "2026-12-10 21:40:36.8094465",
         "AccessedTime": "2026-12-10 21:40:36.5320325",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -1546,9 +1546,9 @@
         "ModifiedTime": "2026-12-10 21:40:36.8734506",
         "CreatedTime": "2026-12-10 21:40:36.8734506",
         "AccessedTime": "2026-12-10 21:40:36.8125193",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -1563,9 +1563,9 @@
         "ModifiedTime": "2026-12-10 21:40:36.9128408",
         "CreatedTime": "2026-12-10 21:40:36.9128408",
         "AccessedTime": "2026-12-10 21:40:36.9113347",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -1580,9 +1580,9 @@
         "ModifiedTime": "2026-12-10 21:40:36.9174534",
         "CreatedTime": "2026-12-10 21:40:36.9174534",
         "AccessedTime": "2026-12-10 21:40:36.9134532",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -1597,9 +1597,9 @@
         "ModifiedTime": "2026-12-10 21:40:37.0381790",
         "CreatedTime": "2026-12-10 21:40:37.0381790",
         "AccessedTime": "2026-12-10 21:40:36.9878288",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -1614,9 +1614,9 @@
         "ModifiedTime": "2026-12-10 21:40:36.7484425",
         "CreatedTime": "2026-12-10 21:40:36.7484425",
         "AccessedTime": "2026-12-10 21:40:36.6284348",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -1631,9 +1631,9 @@
         "ModifiedTime": "2026-12-10 21:40:37.0397734",
         "CreatedTime": "2026-12-10 21:40:37.0397734",
         "AccessedTime": "2026-12-10 21:40:37.0381790",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -1648,9 +1648,9 @@
         "ModifiedTime": "2026-12-10 21:40:36.9235338",
         "CreatedTime": "2026-12-10 21:40:36.9235338",
         "AccessedTime": "2026-12-10 21:40:36.6938438",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -1665,9 +1665,9 @@
         "ModifiedTime": "2026-12-10 21:40:37.0364610",
         "CreatedTime": "2026-12-10 21:40:37.0364610",
         "AccessedTime": "2026-12-10 21:40:36.8064463",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -1682,9 +1682,9 @@
         "ModifiedTime": "2026-12-10 21:40:36.9887975",
         "CreatedTime": "2026-12-10 21:40:36.9887975",
         "AccessedTime": "2026-12-10 21:40:36.9839930",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -1699,9 +1699,9 @@
         "ModifiedTime": "2026-12-10 21:40:36.8076702",
         "CreatedTime": "2026-12-10 21:40:36.8076702",
         "AccessedTime": "2026-12-10 21:40:36.6924389",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -1716,9 +1716,9 @@
         "ModifiedTime": "2026-12-10 21:40:36.9128408",
         "CreatedTime": "2026-12-10 21:40:36.9128408",
         "AccessedTime": "2026-12-10 21:40:36.8024460",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -1733,9 +1733,9 @@
         "ModifiedTime": "2026-12-10 21:40:36.9807593",
         "CreatedTime": "2026-12-10 21:40:36.9807593",
         "AccessedTime": "2026-12-10 21:40:36.9720930",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -1750,9 +1750,9 @@
         "ModifiedTime": "2026-12-10 21:40:37.0381790",
         "CreatedTime": "2026-12-10 21:40:37.0381790",
         "AccessedTime": "2026-12-10 21:40:36.9894041",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -1767,9 +1767,9 @@
         "ModifiedTime": "2026-12-10 21:40:36.9245603",
         "CreatedTime": "2026-12-10 21:40:36.9245603",
         "AccessedTime": "2026-12-10 21:40:36.9226804",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -1784,9 +1784,9 @@
         "ModifiedTime": "2026-12-10 21:40:36.8749815",
         "CreatedTime": "2026-12-10 21:40:36.8749815",
         "AccessedTime": "2026-12-10 21:40:36.8154469",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -1801,9 +1801,9 @@
         "ModifiedTime": "2026-12-10 21:40:36.9624563",
         "CreatedTime": "2026-12-10 21:40:36.9624563",
         "AccessedTime": "2026-12-10 21:40:36.9241831",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -1818,9 +1818,9 @@
         "ModifiedTime": "2026-12-10 21:40:36.9709850",
         "CreatedTime": "2026-12-10 21:40:36.9709850",
         "AccessedTime": "2026-12-10 21:40:36.9658533",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -1835,9 +1835,9 @@
         "ModifiedTime": "2026-12-10 21:40:37.0381790",
         "CreatedTime": "2026-12-10 21:40:37.0381790",
         "AccessedTime": "2026-12-10 21:40:36.9877545",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -1852,9 +1852,9 @@
         "ModifiedTime": "2026-12-10 21:40:37.0417602",
         "CreatedTime": "2026-12-10 21:40:37.0417602",
         "AccessedTime": "2026-12-10 21:40:37.0397734",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -1869,9 +1869,9 @@
         "ModifiedTime": "2026-12-10 21:40:36.9128408",
         "CreatedTime": "2026-12-10 21:40:36.9128408",
         "AccessedTime": "2026-12-10 21:40:36.9074528",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -1886,9 +1886,9 @@
         "ModifiedTime": "2026-12-10 21:40:36.9680868",
         "CreatedTime": "2026-12-10 21:40:36.9680868",
         "AccessedTime": "2026-12-10 21:40:36.8734506",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -1903,9 +1903,9 @@
         "ModifiedTime": "2026-12-10 21:40:37.0432170",
         "CreatedTime": "2026-12-10 21:40:37.0432170",
         "AccessedTime": "2026-12-10 21:40:37.0417602",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -1920,9 +1920,9 @@
         "ModifiedTime": "2026-12-10 21:40:36.8094465",
         "CreatedTime": "2026-12-10 21:40:36.8094465",
         "AccessedTime": "2026-12-10 21:40:36.7556286",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -1937,9 +1937,9 @@
         "ModifiedTime": "2026-12-10 21:40:36.5294284",
         "CreatedTime": "2026-12-10 21:40:36.5294284",
         "AccessedTime": "2026-12-10 21:40:34.9444634",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -1954,9 +1954,9 @@
         "ModifiedTime": "2026-12-10 21:40:36.9662552",
         "CreatedTime": "2026-12-10 21:40:36.9662552",
         "AccessedTime": "2026-12-10 21:40:36.9112533",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -1971,9 +1971,9 @@
         "ModifiedTime": "2026-12-10 21:40:36.8715019",
         "CreatedTime": "2026-12-10 21:40:36.8715019",
         "AccessedTime": "2026-12-10 21:40:36.8004459",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -1988,9 +1988,9 @@
         "ModifiedTime": "2026-12-10 21:40:37.0449102",
         "CreatedTime": "2026-12-10 21:40:37.0449102",
         "AccessedTime": "2026-12-10 21:40:37.0438628",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -2005,9 +2005,9 @@
         "ModifiedTime": "2026-12-10 21:40:36.5294284",
         "CreatedTime": "2026-12-10 21:40:36.5294284",
         "AccessedTime": "2026-12-10 21:40:34.9448360",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -2022,9 +2022,9 @@
         "ModifiedTime": "2026-12-10 21:40:37.1164658",
         "CreatedTime": "2026-12-10 21:40:37.1164658",
         "AccessedTime": "2026-12-10 21:40:34.9442337",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -2039,9 +2039,9 @@
         "ModifiedTime": "2026-12-10 21:40:36.8749815",
         "CreatedTime": "2026-12-10 21:40:36.8749815",
         "AccessedTime": "2026-12-10 21:40:36.8094465",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -2056,9 +2056,9 @@
         "ModifiedTime": "2026-12-10 21:40:37.0408880",
         "CreatedTime": "2026-12-10 21:40:37.0408880",
         "AccessedTime": "2026-12-10 21:40:36.9887975",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -2073,9 +2073,9 @@
         "ModifiedTime": "2026-12-10 21:40:37.0417602",
         "CreatedTime": "2026-12-10 21:40:37.0417602",
         "AccessedTime": "2026-12-10 21:40:37.0408880",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -2090,9 +2090,9 @@
         "ModifiedTime": "2026-12-10 21:40:36.9118282",
         "CreatedTime": "2026-12-10 21:40:36.9118282",
         "AccessedTime": "2026-12-10 21:40:36.8704504",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -2107,9 +2107,9 @@
         "ModifiedTime": "2026-12-10 21:40:37.0417602",
         "CreatedTime": "2026-12-10 21:40:37.0417602",
         "AccessedTime": "2026-12-10 21:40:37.0380903",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -2124,9 +2124,9 @@
         "ModifiedTime": "2026-12-10 21:40:37.0439347",
         "CreatedTime": "2026-12-10 21:40:37.0439347",
         "AccessedTime": "2026-12-10 21:40:37.0429182",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -2141,9 +2141,9 @@
         "ModifiedTime": "2026-12-10 21:40:37.0453422",
         "CreatedTime": "2026-12-10 21:40:37.0453422",
         "AccessedTime": "2026-12-10 21:40:37.0446182",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -2158,9 +2158,9 @@
         "ModifiedTime": "2026-12-10 21:40:36.9237302",
         "CreatedTime": "2026-12-10 21:40:36.9237302",
         "AccessedTime": "2026-12-10 21:40:36.9143355",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -2175,9 +2175,9 @@
         "ModifiedTime": "2026-12-10 21:40:37.0464616",
         "CreatedTime": "2026-12-10 21:40:37.0464616",
         "AccessedTime": "2026-12-10 21:40:37.0462153",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -2192,9 +2192,9 @@
         "ModifiedTime": "2026-12-10 21:40:36.8154469",
         "CreatedTime": "2026-12-10 21:40:36.8154469",
         "AccessedTime": "2026-12-10 21:40:36.8019233",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -2209,9 +2209,9 @@
         "ModifiedTime": "2026-12-10 21:40:37.0397734",
         "CreatedTime": "2026-12-10 21:40:37.0397734",
         "AccessedTime": "2026-12-10 21:40:37.0388451",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -2226,9 +2226,9 @@
         "ModifiedTime": "2026-12-10 21:40:37.0432170",
         "CreatedTime": "2026-12-10 21:40:37.0432170",
         "AccessedTime": "2026-12-10 21:40:37.0416754",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -2243,9 +2243,9 @@
         "ModifiedTime": "2026-12-10 21:40:37.0453422",
         "CreatedTime": "2026-12-10 21:40:37.0453422",
         "AccessedTime": "2026-12-10 21:40:37.0432170",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -2260,9 +2260,9 @@
         "ModifiedTime": "2026-12-10 21:40:36.9634564",
         "CreatedTime": "2026-12-10 21:40:36.9634564",
         "AccessedTime": "2026-12-10 21:40:36.9118282",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -2277,9 +2277,9 @@
         "ModifiedTime": "2026-12-10 21:40:36.9254540",
         "CreatedTime": "2026-12-10 21:40:36.9254540",
         "AccessedTime": "2026-12-10 21:40:36.9148191",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -2294,9 +2294,9 @@
         "ModifiedTime": "2026-12-10 21:40:37.0474616",
         "CreatedTime": "2026-12-10 21:40:37.0474616",
         "AccessedTime": "2026-12-10 21:40:37.0454615",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -2311,9 +2311,9 @@
         "ModifiedTime": "2026-12-10 21:40:36.9658533",
         "CreatedTime": "2026-12-10 21:40:36.9658533",
         "AccessedTime": "2026-12-10 21:40:36.9264540",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -2328,9 +2328,9 @@
         "ModifiedTime": "2026-12-10 21:40:37.0417602",
         "CreatedTime": "2026-12-10 21:40:37.0417602",
         "AccessedTime": "2026-12-10 21:40:37.0395145",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -2345,9 +2345,9 @@
         "ModifiedTime": "2026-12-10 21:40:36.9113347",
         "CreatedTime": "2026-12-10 21:40:36.9113347",
         "AccessedTime": "2026-12-10 21:40:36.8115582",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       },
       {
@@ -2362,9 +2362,9 @@
         "ModifiedTime": "2026-12-10 21:40:36.9726100",
         "CreatedTime": "2026-12-10 21:40:36.9726100",
         "AccessedTime": "2026-12-10 21:40:36.9694568",
-        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfHost/TownOfHost.csproj",
-        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfHost/",
-        "DefiningProjectName": "TownOfHost",
+        "DefiningProjectFullPath": "/home/pancake/Desktop/coding/TownOfPancake/TownOfPancake.csproj",
+        "DefiningProjectDirectory": "/home/pancake/Desktop/coding/TownOfPancake/",
+        "DefiningProjectName": "TownOfPancake",
         "DefiningProjectExtension": ".csproj"
       }
     ]

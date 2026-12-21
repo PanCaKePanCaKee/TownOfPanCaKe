@@ -1,10 +1,10 @@
 using System.Collections.Generic;
 using UnityEngine;
-using TownOfHost.Attributes;
-using TownOfHost.Roles.Core;
-using static TownOfHost.Options;
+using TownOfPancake.Attributes;
+using TownOfPancake.Roles.Core;
+using static TownOfPancake.Options;
 
-namespace TownOfHost.Roles.AddOns.Common
+namespace TownOfPancake.Roles.AddOns.Common
 {
     public static class Watcher
     {

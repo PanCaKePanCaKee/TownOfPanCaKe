@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using BepInEx.Unity.IL2CPP.Utils.Collections;
 using Il2CppInterop.Runtime;
 
-namespace TownOfHost;
+namespace TownOfPancake;
 
 public class CoroutinPatcher
 {

@@ -1,7 +1,7 @@
 using System.Collections.Generic;
-using TownOfHost.Attributes;
+using TownOfPancake.Attributes;
 
-namespace TownOfHost
+namespace TownOfPancake
 {
     static class PlayerOutfitExtension
     {

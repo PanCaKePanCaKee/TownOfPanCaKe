@@ -4,10 +4,10 @@ using System.Linq;
 using AmongUs.GameOptions;
 using HarmonyLib;
 
-using TownOfHost.Attributes;
-using TownOfHost.Roles.Core;
+using TownOfPancake.Attributes;
+using TownOfPancake.Roles.Core;
 
-namespace TownOfHost
+namespace TownOfPancake
 {
     public class PlayerState
     {
@@ -60,6 +60,7 @@ namespace TownOfHost
                     RoleTypes.Scientist => CustomRoles.Scientist,
                     RoleTypes.Noisemaker => CustomRoles.Noisemaker,
                     RoleTypes.Detective => CustomRoles.Detective,
+                    RoleTypes.Judge => CustomRoles.Judge,
                     RoleTypes.Tracker => CustomRoles.Tracker,
                     RoleTypes.GuardianAngel => CustomRoles.GuardianAngel,
                     RoleTypes.Impostor => CustomRoles.Impostor,

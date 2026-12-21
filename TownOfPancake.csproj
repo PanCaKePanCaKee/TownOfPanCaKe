@@ -1,6 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>net6.0</TargetFramework>
+    <RootNamespace>TownOfPancake</RootNamespace>
     <GenerateAssemblyFileVersionAttribute>false</GenerateAssemblyFileVersionAttribute>
     <GenerateAssemblyInformationalVersionAttribute>false</GenerateAssemblyInformationalVersionAttribute>
     <Description>Town of PanCaKe</Description>
@@ -13,7 +14,9 @@
     <Reference Include="$(AmongUs)\BepInEx\core\*.dll" />
     <Reference Include="$(AmongUs)\BepInEx\interop\*.dll" />
     <EmbeddedResource Include=".\Resources\*.png" />
-    <EmbeddedResource Include=".\Resources\string.csv" />
+    <EmbeddedResource Include=".\Resources\string.csv">
+      <LogicalName>TownOfPancake.Resources.string.csv</LogicalName>
+    </EmbeddedResource>
   </ItemGroup>
     
   <ItemGroup>

@@ -1,9 +1,9 @@
 using System;
 using System.Linq;
 using System.Collections.Generic;
-using TownOfHost.Roles.Core;
+using TownOfPancake.Roles.Core;
 
-namespace TownOfHost.Modules;
+namespace TownOfPancake.Modules;
 
 public class MeetingVoteManager
 {

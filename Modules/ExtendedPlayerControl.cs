@@ -7,14 +7,14 @@ using Hazel;
 using InnerNet;
 using UnityEngine;
 
-using TownOfHost.Modules;
-using TownOfHost.Roles.Core;
-using TownOfHost.Roles.Core.Interfaces;
-using TownOfHost.Roles.Impostor;
-using TownOfHost.Roles.AddOns.Impostor;
-using static TownOfHost.Translator;
+using TownOfPancake.Modules;
+using TownOfPancake.Roles.Core;
+using TownOfPancake.Roles.Core.Interfaces;
+using TownOfPancake.Roles.Impostor;
+using TownOfPancake.Roles.AddOns.Impostor;
+using static TownOfPancake.Translator;
 
-namespace TownOfHost
+namespace TownOfPancake
 {
     static class ExtendedPlayerControl
     {

@@ -2,9 +2,9 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
-using TownOfHost.Modules;
+using TownOfPancake.Modules;
 
-namespace TownOfHost.Attributes;
+namespace TownOfPancake.Attributes;
 
 [AttributeUsage(AttributeTargets.Method)]
 public abstract class InitializerAttribute<T> : Attribute
@@ -27,7 +27,7 @@ public abstract class InitializerAttribute<T> : Attribute
     {
         var initializers = new HashSet<InitializerAttribute<T>>(32);
 
-        // TownOfHost.dll内の
+        // TownOfPancake.dll内の
         var assembly = Assembly.GetExecutingAssembly();
         // 全クラス内の
         var types = assembly.GetTypes();

@@ -1,7 +1,7 @@
 using System;
-using TownOfHost.Roles.Core;
+using TownOfPancake.Roles.Core;
 
-namespace TownOfHost
+namespace TownOfPancake
 {
     public class BooleanOptionItem : OptionItem
     {

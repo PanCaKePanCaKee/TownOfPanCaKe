@@ -1,6 +1,6 @@
 using System;
 
-namespace TownOfHost.Modules
+namespace TownOfPancake.Modules
 {
     public interface ILogHandler
     {

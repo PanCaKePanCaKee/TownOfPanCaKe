@@ -1,6 +1,6 @@
 using System;
 
-namespace TownOfHost;
+namespace TownOfPancake;
 
 public static class EnumHelper
 {

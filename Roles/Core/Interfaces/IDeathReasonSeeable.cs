@@ -1,4 +1,4 @@
-namespace TownOfHost.Roles.Core.Interfaces;
+namespace TownOfPancake.Roles.Core.Interfaces;
 
 public interface IDeathReasonSeeable
 {

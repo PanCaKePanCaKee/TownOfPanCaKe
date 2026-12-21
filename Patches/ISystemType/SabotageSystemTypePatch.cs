@@ -1,11 +1,11 @@
 using HarmonyLib;
 using Hazel;
-using TownOfHost.Attributes;
-using TownOfHost.Modules;
-using TownOfHost.Roles.Core;
-using TownOfHost.Roles.Core.Interfaces;
+using TownOfPancake.Attributes;
+using TownOfPancake.Modules;
+using TownOfPancake.Roles.Core;
+using TownOfPancake.Roles.Core.Interfaces;
 
-namespace TownOfHost.Patches.ISystemType;
+namespace TownOfPancake.Patches.ISystemType;
 
 [HarmonyPatch(typeof(SabotageSystemType), nameof(SabotageSystemType.UpdateSystem))]
 public static class SabotageSystemTypeUpdateSystemPatch

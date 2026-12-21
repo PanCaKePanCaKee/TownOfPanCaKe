@@ -10,13 +10,13 @@ using HarmonyLib;
 using Il2CppInterop.Runtime.Injection;
 using UnityEngine;
 
-using TownOfHost.Attributes;
-using TownOfHost.Roles.Core;
-using TownOfHost.Modules;
+using TownOfPancake.Attributes;
+using TownOfPancake.Roles.Core;
+using TownOfPancake.Modules;
 
-[assembly: AssemblyFileVersionAttribute(TownOfHost.Main.PluginVersion)]
-[assembly: AssemblyInformationalVersionAttribute(TownOfHost.Main.PluginVersion)]
-namespace TownOfHost
+[assembly: AssemblyFileVersionAttribute(TownOfPancake.Main.PluginVersion)]
+[assembly: AssemblyInformationalVersionAttribute(TownOfPancake.Main.PluginVersion)]
+namespace TownOfPancake
 {
     [BepInPlugin(PluginGuid, "Town of PanCaKe", PluginVersion)]
     [BepInIncompatibility("jp.ykundesu.supernewroles")]
@@ -26,8 +26,8 @@ namespace TownOfHost
         // == プログラム設定 / Program Config ==
         // modの名前 / Mod Name (Default: Town of PanCaKe)
         public static readonly string ModName = "Town of PanCaKe";
-        // modの色 / Mod Color (Default: #00bfff)
-        public static readonly string ModColor = "#00bfff";
+        // modの色 / Mod Color (Default: #fa9a5a)
+        public static readonly string ModColor = "#fa9a5a";
         // 公開ルームを許可する / Allow Public Room (Default: true)
         public static readonly bool AllowPublicRoom = true;
         // フォークID / ForkId (Default: OriginalTOP)
@@ -35,7 +35,7 @@ namespace TownOfHost
         // Discordボタンを表示するか / Show Discord Button (Default: true)
         public static readonly bool ShowDiscordButton = true;
         // Discordサーバーの招待リンク / Discord Server Invite URL (Default: https://discord.gg/W5ug6hXB9V)
-        public static readonly string DiscordInviteUrl = "https://discord.gg/W5ug6hXB9V";
+        public static readonly string DiscordInviteUrl = "https://discord.gg/6QxrTPGJp2";
         // ==========
         public const string OriginalForkId = "OriginalTOP"; // Don't Change The Value. / この値を変更しないでください。
         // == 認証設定 / Authentication Config ==
@@ -156,14 +156,14 @@ namespace TownOfHost
             DebugKeyInput = Config.Bind("Authentication", "Debug Key", "");
             ShowResults = Config.Bind("Result", "Show Results", true);
 
-            Logger = BepInEx.Logging.Logger.CreateLogSource("TownOfHost");
-            TownOfHost.Logger.Enable();
-            TownOfHost.Logger.Disable("NotifyRoles");
-            TownOfHost.Logger.Disable("SendRPC");
-            TownOfHost.Logger.Disable("ReceiveRPC");
-            TownOfHost.Logger.Disable("SwitchSystem");
-            TownOfHost.Logger.Disable("CustomRpcSender");
-            //TownOfHost.Logger.isDetail = true;
+            Logger = BepInEx.Logging.Logger.CreateLogSource("TownOfPancake");
+            TownOfPancake.Logger.Enable();
+            TownOfPancake.Logger.Disable("NotifyRoles");
+            TownOfPancake.Logger.Disable("SendRPC");
+            TownOfPancake.Logger.Disable("ReceiveRPC");
+            TownOfPancake.Logger.Disable("SwitchSystem");
+            TownOfPancake.Logger.Disable("CustomRpcSender");
+            //TownOfPancake.Logger.isDetail = true;
 
             // 認証関連-初期化
             DebugKeyAuth = new HashAuth(DebugKeyHash, DebugKeySalt);
@@ -225,15 +225,15 @@ namespace TownOfHost
             }
             catch (ArgumentException ex)
             {
-                TownOfHost.Logger.Error("エラー:Dictionaryの値の重複を検出しました", "LoadDictionary");
-                TownOfHost.Logger.Exception(ex, "LoadDictionary");
+                TownOfPancake.Logger.Error("エラー:Dictionaryの値の重複を検出しました", "LoadDictionary");
+                TownOfPancake.Logger.Exception(ex, "LoadDictionary");
                 hasArgumentException = true;
                 ExceptionMessage = ex.Message;
                 ExceptionMessageIsShown = false;
             }
-            TownOfHost.Logger.Info($"{Application.version}", "AmongUs Version");
+            TownOfPancake.Logger.Info($"{Application.version}", "AmongUs Version");
 
-            var handler = TownOfHost.Logger.Handler("GitVersion");
+            var handler = TownOfPancake.Logger.Handler("GitVersion");
             handler.Info($"{nameof(ThisAssembly.Git.Branch)}: {ThisAssembly.Git.Branch}");
             handler.Info($"{nameof(ThisAssembly.Git.BaseTag)}: {ThisAssembly.Git.BaseTag}");
             handler.Info($"{nameof(ThisAssembly.Git.Commit)}: {ThisAssembly.Git.Commit}");

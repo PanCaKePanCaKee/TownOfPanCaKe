@@ -1,6 +1,6 @@
 using System.Text;
 
-namespace TownOfHost.Roles.Core.Descriptions;
+namespace TownOfPancake.Roles.Core.Descriptions;
 
 public abstract class RoleDescription
 {

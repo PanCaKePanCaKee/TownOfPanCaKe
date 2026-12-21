@@ -1,10 +1,10 @@
 using System.Collections.Generic;
 using Hazel;
 
-using TownOfHost.Attributes;
-using TownOfHost.Roles.Core;
+using TownOfPancake.Attributes;
+using TownOfPancake.Roles.Core;
 
-namespace TownOfHost
+namespace TownOfPancake
 {
     public static class CustomWinnerHolder
     {

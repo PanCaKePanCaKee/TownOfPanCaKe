@@ -1,7 +1,7 @@
-using TownOfHost.Roles.Core;
+using TownOfPancake.Roles.Core;
 using UnityEngine;
 
-namespace TownOfHost.Modules.OptionItems.Interfaces;
+namespace TownOfPancake.Modules.OptionItems.Interfaces;
 
 public interface IRoleOptionItem
 {

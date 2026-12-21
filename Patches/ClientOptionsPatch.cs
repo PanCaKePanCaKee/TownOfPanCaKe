@@ -1,8 +1,8 @@
 using HarmonyLib;
 
-using TownOfHost.Modules.ClientOptions;
+using TownOfPancake.Modules.ClientOptions;
 
-namespace TownOfHost
+namespace TownOfPancake
 {
     [HarmonyPatch(typeof(OptionsMenuBehaviour), nameof(OptionsMenuBehaviour.Start))]
     public static class OptionsMenuBehaviourStartPatch

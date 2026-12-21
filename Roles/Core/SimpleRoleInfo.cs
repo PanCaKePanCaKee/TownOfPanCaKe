@@ -1,11 +1,11 @@
 using System;
 using UnityEngine;
 using AmongUs.GameOptions;
-using TownOfHost.Roles.Core.Descriptions;
+using TownOfPancake.Roles.Core.Descriptions;
 
-using static TownOfHost.Options;
+using static TownOfPancake.Options;
 
-namespace TownOfHost.Roles.Core;
+namespace TownOfPancake.Roles.Core;
 
 public class SimpleRoleInfo
 {
@@ -168,6 +168,10 @@ public class SimpleRoleInfo
                 break;
             case RoleTypes.GuardianAngel:
                 roleName = CustomRoles.GuardianAngel;
+                customRoleType = CustomRoleTypes.Crewmate;
+                break;
+            case RoleTypes.Judge:
+                roleName = CustomRoles.Judge;
                 customRoleType = CustomRoleTypes.Crewmate;
                 break;
             case RoleTypes.Impostor:

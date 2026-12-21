@@ -1,7 +1,7 @@
 using AmongUs.GameOptions;
-using TownOfHost.Roles.Neutral;
+using TownOfPancake.Roles.Neutral;
 
-namespace TownOfHost.Roles.Core.Interfaces;
+namespace TownOfPancake.Roles.Core.Interfaces;
 
 /// <summary>
 /// インポスターのインタフェイス<br/>

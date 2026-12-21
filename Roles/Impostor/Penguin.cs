@@ -2,11 +2,11 @@ using UnityEngine;
 using AmongUs.GameOptions;
 using Hazel;
 
-using TownOfHost.Roles.Core;
-using TownOfHost.Roles.Core.Interfaces;
-using static TownOfHost.Translator;
+using TownOfPancake.Roles.Core;
+using TownOfPancake.Roles.Core.Interfaces;
+using static TownOfPancake.Translator;
 
-namespace TownOfHost.Roles.Impostor;
+namespace TownOfPancake.Roles.Impostor;
 
 class Penguin : RoleBase, IImpostor
 {

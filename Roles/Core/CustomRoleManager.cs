@@ -6,11 +6,11 @@ using Hazel;
 using Il2CppSystem.Text;
 
 using AmongUs.GameOptions;
-using TownOfHost.Attributes;
-using TownOfHost.Roles.Core.Interfaces;
-using TownOfHost.Roles.AddOns.Common;
+using TownOfPancake.Attributes;
+using TownOfPancake.Roles.Core.Interfaces;
+using TownOfPancake.Roles.AddOns.Common;
 
-namespace TownOfHost.Roles.Core;
+namespace TownOfPancake.Roles.Core;
 
 public static class CustomRoleManager
 {

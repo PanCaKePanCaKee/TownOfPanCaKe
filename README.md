@@ -1,8 +1,8 @@
 # Town of PanCaKe
 
-[![TownOfHost-Title](./Images/TownOfHost-Title.png)](https://youtu.be/IGguGyq_F-c)
+[![TownOfPancake-Title](./Images/TownOfPancake-Title.png)](https://youtu.be/IGguGyq_F-c)
 
-<p align="center"><a href="https://github.com/tukasa0001/TownOfHost/releases/"><img src="https://badgen.net/github/release/tukasa0001/TownOfHost"></a></p>
+<p align="center"><a href="https://github.com/tukasa0001/TownOfPancake/releases/"><img src="https://badgen.net/github/release/tukasa0001/TownOfPancake"></a></p>
 
 この README は英語版です。<br>
 ! We are not good at English, so if you have difficulty in making out the translation, please translate the Japanese README into English. !<br>
@@ -11,15 +11,15 @@
 
 This mod is not affiliated with Among Us or Innersloth LLC, and the content contained therein is not endorsed or otherwise sponsored by Innersloth LLC. Portions of the materials contained herein are property of Innersloth LLC. © Innersloth LLC.
 
-[![Discord](./Images/TownOfHost-Discord.png)](https://discord.gg/W5ug6hXB9V)
+[![Discord](./Images/TownOfPancake-Discord.png)](https://discord.gg/W5ug6hXB9V)
 
 ## Releases
 
 AmongUs Version: **17.0.0**
 
-**Latest Version: [Here](https://github.com/tukasa0001/TownOfHost/releases/latest)**
+**Latest Version: [Here](https://github.com/tukasa0001/TownOfPancake/releases/latest)**
 
-Old Versions: [Here](https://github.com/tukasa0001/TownOfHost/releases)
+Old Versions: [Here](https://github.com/tukasa0001/TownOfPancake/releases)
 
 ## Features
 
@@ -118,7 +118,7 @@ Also, you can break lines by writing `\n` in the sentence like `tag:line breaks 
 
 #### Special Tags
 There are special tags that can be sent automatically according to the scene.<br>
-For example: `welcome:This room is using TownOfHost.`
+For example: `welcome:This room is using TownOfPancake.`
 
 | Tag            | Scene                             | Target                     |
 | -------------- | --------------------------------- | -------------------------- |

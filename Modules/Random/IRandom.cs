@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace TownOfHost
+namespace TownOfPancake
 {
     public interface IRandom
     {

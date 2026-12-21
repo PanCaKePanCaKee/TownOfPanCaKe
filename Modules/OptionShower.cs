@@ -3,11 +3,11 @@ using System.Linq;
 using System.Text;
 using UnityEngine;
 
-using TownOfHost.Roles;
-using TownOfHost.Roles.Core;
-using static TownOfHost.Translator;
+using TownOfPancake.Roles;
+using TownOfPancake.Roles.Core;
+using static TownOfPancake.Translator;
 
-namespace TownOfHost
+namespace TownOfPancake
 {
     public static class OptionShower
     {

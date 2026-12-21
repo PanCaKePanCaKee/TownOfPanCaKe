@@ -4,10 +4,10 @@ using AmongUs.GameOptions;
 using HarmonyLib;
 using Hazel;
 
-using TownOfHost.Roles.Core;
-using static TownOfHost.Translator;
+using TownOfPancake.Roles.Core;
+using static TownOfPancake.Translator;
 
-namespace TownOfHost
+namespace TownOfPancake
 {
     public enum CustomRPC
     {

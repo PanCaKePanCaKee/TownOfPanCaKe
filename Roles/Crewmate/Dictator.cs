@@ -1,9 +1,9 @@
 using AmongUs.GameOptions;
 
-using TownOfHost.Modules;
-using TownOfHost.Roles.Core;
+using TownOfPancake.Modules;
+using TownOfPancake.Roles.Core;
 
-namespace TownOfHost.Roles.Crewmate;
+namespace TownOfPancake.Roles.Crewmate;
 
 public sealed class Dictator : RoleBase
 {

@@ -1,8 +1,8 @@
-using TownOfHost.Modules.OptionItems.Interfaces;
-using TownOfHost.Roles.Core;
+using TownOfPancake.Modules.OptionItems.Interfaces;
+using TownOfPancake.Roles.Core;
 using UnityEngine;
 
-namespace TownOfHost.Modules.OptionItems;
+namespace TownOfPancake.Modules.OptionItems;
 
 public sealed class RoleSpawnChanceOptionItem : IntegerOptionItem, IRoleOptionItem
 {

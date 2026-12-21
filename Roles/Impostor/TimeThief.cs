@@ -1,9 +1,9 @@
 using AmongUs.GameOptions;
 
-using TownOfHost.Roles.Core;
-using TownOfHost.Roles.Core.Interfaces;
+using TownOfPancake.Roles.Core;
+using TownOfPancake.Roles.Core.Interfaces;
 
-namespace TownOfHost.Roles.Impostor
+namespace TownOfPancake.Roles.Impostor
 {
     public sealed class TimeThief : RoleBase, IMeetingTimeAlterable, IImpostor
     {

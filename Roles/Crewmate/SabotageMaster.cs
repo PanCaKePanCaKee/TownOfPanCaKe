@@ -1,10 +1,10 @@
 using System.Linq;
 using AmongUs.GameOptions;
 
-using TownOfHost.Roles.Core;
-using TownOfHost.Roles.Core.Interfaces;
+using TownOfPancake.Roles.Core;
+using TownOfPancake.Roles.Core.Interfaces;
 
-namespace TownOfHost.Roles.Crewmate;
+namespace TownOfPancake.Roles.Crewmate;
 
 public sealed class SabotageMaster : RoleBase, ISystemTypeUpdateHook
 {

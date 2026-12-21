@@ -1,11 +1,11 @@
 using System;
 using System.Linq;
 using System.Collections.Generic;
-using TownOfHost.Roles.Core;
-using static TownOfHost.Options;
-using static TownOfHost.Translator;
+using TownOfPancake.Roles.Core;
+using static TownOfPancake.Options;
+using static TownOfPancake.Translator;
 
-namespace TownOfHost.Roles.AddOns.Common
+namespace TownOfPancake.Roles.AddOns.Common
 {
     public class AddOnsAssignData
     {

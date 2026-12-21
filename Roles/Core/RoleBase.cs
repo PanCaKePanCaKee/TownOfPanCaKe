@@ -3,9 +3,9 @@ using System.Linq;
 using UnityEngine;
 using Hazel;
 using AmongUs.GameOptions;
-using static TownOfHost.Translator;
+using static TownOfPancake.Translator;
 
-namespace TownOfHost.Roles.Core;
+namespace TownOfPancake.Roles.Core;
 
 public abstract class RoleBase : IDisposable
 {
@@ -359,7 +359,7 @@ public abstract class RoleBase : IDisposable
             RoleTypes.Tracker => Player.Data.Role.TryCast<TrackerRole>(out var trackerRole) ? (trackerRole.isTrackingActive ? StringNames.TrackerAbilityUndo : StringNames.TrackerAbility) : null,
             RoleTypes.Engineer => StringNames.VentAbility,
             RoleTypes.Scientist => StringNames.VitalsAbility,
-            //    RoleTypes.Judge => StringNames.JudgeAbility,
+            RoleTypes.Judge => StringNames.JudgeAbility,
             // RoleTypes.Influencer => StringNames.InfluencerAbility,
             RoleTypes.Shapeshifter => StringNames.ShapeshiftAbility,
             RoleTypes.GuardianAngel => StringNames.ProtectAbility,

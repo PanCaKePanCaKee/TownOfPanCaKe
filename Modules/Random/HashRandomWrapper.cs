@@ -1,4 +1,4 @@
-namespace TownOfHost
+namespace TownOfPancake
 {
     public class HashRandomWrapper : IRandom
     {

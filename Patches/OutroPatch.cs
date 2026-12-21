@@ -6,12 +6,12 @@ using HarmonyLib;
 using TMPro;
 using UnityEngine;
 
-using TownOfHost.Modules;
-using TownOfHost.Roles.Core;
-using TownOfHost.Templates;
-using static TownOfHost.Translator;
+using TownOfPancake.Modules;
+using TownOfPancake.Roles.Core;
+using TownOfPancake.Templates;
+using static TownOfPancake.Translator;
 
-namespace TownOfHost
+namespace TownOfPancake
 {
     [HarmonyPatch(typeof(AmongUsClient), nameof(AmongUsClient.OnGameEnd))]
     class EndGamePatch

@@ -6,14 +6,14 @@ using InnerNet;
 using HarmonyLib;
 using UnityEngine;
 
-using TownOfHost.Modules;
-using TownOfHost.Roles;
-using TownOfHost.Roles.Core;
-using TownOfHost.Roles.Neutral;
-using TownOfHost.Roles.Core.Interfaces;
-using static TownOfHost.Translator;
+using TownOfPancake.Modules;
+using TownOfPancake.Roles;
+using TownOfPancake.Roles.Core;
+using TownOfPancake.Roles.Neutral;
+using TownOfPancake.Roles.Core.Interfaces;
+using static TownOfPancake.Translator;
 
-namespace TownOfHost;
+namespace TownOfPancake;
 
 [HarmonyPatch]
 public static class MeetingHudPatch

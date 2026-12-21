@@ -1,7 +1,7 @@
 using AmongUs.GameOptions;
-using TownOfHost.Roles.Neutral;
+using TownOfPancake.Roles.Neutral;
 
-namespace TownOfHost.Roles.Core.Interfaces;
+namespace TownOfPancake.Roles.Core.Interfaces;
 
 /// <summary>
 /// シュレディンガーの猫をキルして仲間に引き入れる事ができる役職のインタフェイス

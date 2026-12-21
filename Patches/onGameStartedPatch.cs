@@ -5,14 +5,14 @@ using AmongUs.GameOptions;
 using HarmonyLib;
 using Hazel;
 
-using TownOfHost.Attributes;
-using TownOfHost.Modules;
-using TownOfHost.Roles;
-using TownOfHost.Roles.Core;
-using TownOfHost.Roles.AddOns.Common;
-using static TownOfHost.Translator;
+using TownOfPancake.Attributes;
+using TownOfPancake.Modules;
+using TownOfPancake.Roles;
+using TownOfPancake.Roles.Core;
+using TownOfPancake.Roles.AddOns.Common;
+using static TownOfPancake.Translator;
 
-namespace TownOfHost
+namespace TownOfPancake
 {
     [HarmonyPatch(typeof(AmongUsClient), nameof(AmongUsClient.CoStartGame))]
     class ChangeRoleSettings

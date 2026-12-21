@@ -1,9 +1,9 @@
 using AmongUs.GameOptions;
-using TownOfHost.Modules;
-using TownOfHost.Roles.Core;
-using TownOfHost.Roles.Core.Interfaces;
+using TownOfPancake.Modules;
+using TownOfPancake.Roles.Core;
+using TownOfPancake.Roles.Core.Interfaces;
 
-namespace TownOfHost.Roles.Impostor;
+namespace TownOfPancake.Roles.Impostor;
 
 public sealed class NekoKabocha : RoleBase, IImpostor, INekomata
 {

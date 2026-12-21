@@ -2,12 +2,12 @@ using System.Globalization;
 using HarmonyLib;
 using InnerNet;
 using UnityEngine;
-using TownOfHost.Modules;
-using static TownOfHost.Translator;
+using TownOfPancake.Modules;
+using static TownOfPancake.Translator;
 using Hazel;
 using System.Collections.Generic;
 
-namespace TownOfHost
+namespace TownOfPancake
 {
     [HarmonyPatch(typeof(GameStartManager), nameof(GameStartManager.MakePublic))]
     class MakePublicPatch

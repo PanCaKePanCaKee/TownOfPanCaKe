@@ -1,7 +1,7 @@
 using System.Text;
 using UnityEngine;
 
-namespace TownOfHost;
+namespace TownOfPancake;
 
 public static class StringHelper
 {

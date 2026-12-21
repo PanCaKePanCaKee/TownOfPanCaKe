@@ -3,11 +3,11 @@ using System.Linq;
 using UnityEngine;
 
 using AmongUs.GameOptions;
-using TownOfHost.Roles.Core;
-using TownOfHost.Roles.Core.Interfaces;
-using static TownOfHost.Translator;
+using TownOfPancake.Roles.Core;
+using TownOfPancake.Roles.Core.Interfaces;
+using static TownOfPancake.Translator;
 
-namespace TownOfHost.Roles.Impostor;
+namespace TownOfPancake.Roles.Impostor;
 
 public sealed class Warlock : RoleBase, IImpostor
 {

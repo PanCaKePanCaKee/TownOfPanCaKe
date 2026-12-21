@@ -1,4 +1,4 @@
-namespace TownOfHost.Roles.Core.Descriptions;
+namespace TownOfPancake.Roles.Core.Descriptions;
 
 /// <summary>
 /// Mod役職の説明文

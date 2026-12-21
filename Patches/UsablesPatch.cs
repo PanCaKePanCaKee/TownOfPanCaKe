@@ -2,9 +2,9 @@ using AmongUs.GameOptions;
 using HarmonyLib;
 using UnityEngine;
 
-using TownOfHost.Roles.Core;
-using TownOfHost.Roles.Neutral;
-namespace TownOfHost
+using TownOfPancake.Roles.Core;
+using TownOfPancake.Roles.Neutral;
+namespace TownOfPancake
 {
     [HarmonyPatch(typeof(Console), nameof(Console.CanUse))]
     class CanUsePatch
