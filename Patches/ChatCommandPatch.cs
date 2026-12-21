@@ -334,9 +334,11 @@ namespace TownOfPancake
         {
 
             var roleNames = group.Roles
-             .Where(role => role.IsEnable())
-             .Select(Utils.GetRoleName);
-            if (group.Roles.Count == 0) return;
+                .Where(role => role.IsEnable())
+                .Select(Utils.GetRoleName)
+                .ToList();
+
+            if (roleNames.Count == 0) return;
 
 
             Utils.SendMessage(
