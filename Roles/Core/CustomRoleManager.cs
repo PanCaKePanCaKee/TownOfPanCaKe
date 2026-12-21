@@ -398,10 +398,14 @@ public enum CustomRoles
     //Crewmate(Vanilla)
     Engineer,
     GuardianAngel,
+
+    Influencer,
     Scientist,
     Tracker,
     Noisemaker,
     Detective,
+
+    Judge,
     //Crewmate
     Bait,
     Lighter,
@@ -410,7 +414,7 @@ public enum CustomRoles
     Sheriff,
     Snitch,
     SpeedBooster,
-    Trapper,
+    Trapster,
     Dictator,
     Doctor,
     Seer,

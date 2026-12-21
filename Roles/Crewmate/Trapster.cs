@@ -3,13 +3,13 @@ using AmongUs.GameOptions;
 using TownOfHost.Roles.Core;
 
 namespace TownOfHost.Roles.Crewmate;
-public sealed class Trapper : RoleBase
+public sealed class Trapster : RoleBase
 {
     public static readonly SimpleRoleInfo RoleInfo =
         SimpleRoleInfo.Create(
-            typeof(Trapper),
-            player => new Trapper(player),
-            CustomRoles.Trapper,
+            typeof(Trapster),
+            player => new Trapster(player),
+            CustomRoles.Trapster,
             () => RoleTypes.Crewmate,
             CustomRoleTypes.Crewmate,
             20800,
@@ -17,7 +17,7 @@ public sealed class Trapper : RoleBase
             "tra",
             "#5a8fd0"
         );
-    public Trapper(PlayerControl player)
+    public Trapster(PlayerControl player)
     : base(
         RoleInfo,
         player
@@ -29,14 +29,14 @@ public sealed class Trapper : RoleBase
     private static OptionItem OptionBlockMoveTime;
     enum OptionName
     {
-        TrapperBlockMoveTime
+        TrapsterBlockMoveTime
     }
 
     private static float BlockMoveTime;
 
     private static void SetupOptionItem()
     {
-        OptionBlockMoveTime = FloatOptionItem.Create(RoleInfo, 10, OptionName.TrapperBlockMoveTime, new(1f, 180f, 1f), 5f, false)
+        OptionBlockMoveTime = FloatOptionItem.Create(RoleInfo, 10, OptionName.TrapsterBlockMoveTime, new(1f, 180f, 1f), 5f, false)
             .SetValueFormat(OptionFormat.Seconds);
     }
     public override void OnMurderPlayerAsTarget(MurderInfo info)
@@ -54,6 +54,6 @@ public sealed class Trapper : RoleBase
             ReportDeadBodyPatch.CanReport[killer.PlayerId] = true;
             killer.MarkDirtySettings();
             RPC.PlaySoundRPC(killer.PlayerId, Sounds.TaskComplete);
-        }, BlockMoveTime, "Trapper BlockMove");
+        }, BlockMoveTime, "Trapster BlockMove");
     }
 }

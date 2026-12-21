@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using InnerNet;
 
 using HarmonyLib;
 using UnityEngine;
@@ -30,18 +31,28 @@ public static class MeetingHudPatch
     [HarmonyPatch(typeof(MeetingHud), nameof(MeetingHud.CastVote))]
     public static class CastVotePatch
     {
-        public static bool Prefix(MeetingHud __instance, [HarmonyArgument(0)] byte srcPlayerId /* 投票した人 */ , [HarmonyArgument(1)] byte suspectPlayerId /* 投票された人 */ )
+        public static bool Prefix(
+            MeetingHud __instance,
+            [HarmonyArgument(0)] InnerNet.PlayerId srcPlayerId,
+            [HarmonyArgument(1)] InnerNet.PlayerId suspectPlayerId)
         {
-            var voter = Utils.GetPlayerById(srcPlayerId);
-            var voted = Utils.GetPlayerById(suspectPlayerId);
+            byte voterId = (byte)srcPlayerId;
+            byte votedId = (byte)suspectPlayerId;
+
+            var voter = Utils.GetPlayerById(voterId);
+            var voted = Utils.GetPlayerById(votedId);
+
+            if (voter == null || voted == null)
+                return true;
+
             if (voter.GetRoleClass()?.CheckVoteAsVoter(voted) == false)
             {
-                __instance.RpcClearVote(voter.GetClientId());
+                __instance.RpcClearVote(srcPlayerId);
                 Logger.Info($"{voter.GetNameWithRole()} は投票しない", nameof(CastVotePatch));
                 return false;
             }
 
-            MeetingVoteManager.Instance?.SetVote(srcPlayerId, suspectPlayerId);
+            MeetingVoteManager.Instance?.SetVote(voterId, votedId);
             return true;
         }
     }
@@ -65,7 +76,7 @@ public static class MeetingHudPatch
             var myRole = PlayerControl.LocalPlayer.GetRoleClass();
             foreach (var pva in __instance.playerStates)
             {
-                var pc = Utils.GetPlayerById(pva.TargetPlayerId);
+                var pc = Utils.GetPlayerById(pva.PlayerId);
                 if (pc == null) continue;
                 var roleTextMeeting = UnityEngine.Object.Instantiate(pva.NameText);
                 roleTextMeeting.transform.SetParent(pva.NameText.transform);
@@ -95,10 +106,7 @@ public static class MeetingHudPatch
                 Utils.SendMessage(string.Format(GetString("Message.SyncButtonLeft"), Options.SyncedButtonCount.GetFloat() - Options.UsedButtonCount));
                 Logger.Info("緊急会議ボタンはあと" + (Options.SyncedButtonCount.GetFloat() - Options.UsedButtonCount) + "回使用可能です。", "SyncButtonMode");
             }
-            if (AntiBlackout.OverrideExiledPlayer)
-            {
-                Utils.SendMessage(GetString("Warning.OverrideExiledPlayer"));
-            }
+
             if (MeetingStates.FirstMeeting) TemplateManager.SendTemplate("OnFirstMeeting", noErr: true);
             TemplateManager.SendTemplate("OnMeeting", noErr: true);
 
@@ -130,7 +138,7 @@ public static class MeetingHudPatch
                 var seer = PlayerControl.LocalPlayer;
                 var seerRole = seer.GetRoleClass();
 
-                var target = Utils.GetPlayerById(pva.TargetPlayerId);
+                var target = Utils.GetPlayerById(pva.PlayerId);
                 if (target == null) continue;
 
                 var sb = new StringBuilder();
@@ -175,7 +183,7 @@ public static class MeetingHudPatch
             {
                 __instance.playerStates.DoIf(x => x.HighlightedFX.enabled, x =>
                 {
-                    var player = Utils.GetPlayerById(x.TargetPlayerId);
+                    var player = Utils.GetPlayerById(x.PlayerId);
                     player.RpcExile();
                     var state = PlayerState.GetByPlayerId(player.PlayerId);
                     state.DeathReason = CustomDeathReason.Execution;

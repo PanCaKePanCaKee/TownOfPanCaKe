@@ -75,7 +75,7 @@ namespace TownOfHost
                 Main.credentialsText += $"\r\n<color={Main.ModColor}>{ThisAssembly.Git.Branch}({ThisAssembly.Git.Commit})</color>";
 #endif
                 var credentials = TMPTemplate.Create(
-                    "TOHCredentialsText",
+                    "TOPCredentialsText",
                     Main.credentialsText,
                     fontSize: 2f,
                     alignment: TextAlignmentOptions.Right,
@@ -142,7 +142,7 @@ namespace TownOfHost
                 amongUsLogo = GameObject.Find("LOGO-AU");
 
                 var rightpanel = __instance.gameModeButtons.transform.parent;
-                var logoObject = new GameObject("titleLogo_TOH");
+                var logoObject = new GameObject("titleLogo_TOP");
                 var logoTransform = logoObject.transform;
                 TohLogo = logoObject.AddComponent<SpriteRenderer>();
                 logoTransform.parent = rightpanel;

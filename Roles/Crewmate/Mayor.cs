@@ -3,6 +3,7 @@ using AmongUs.GameOptions;
 using TownOfHost.Roles.Core;
 
 namespace TownOfHost.Roles.Crewmate;
+
 public sealed class Mayor : RoleBase
 {
     public static readonly SimpleRoleInfo RoleInfo =
@@ -15,7 +16,7 @@ public sealed class Mayor : RoleBase
             20200,
             SetupOptionItem,
             "my",
-            "#204d42",
+            "#244",
             introSound: () => GetIntroSound(RoleTypes.Crewmate)
         );
     public Mayor(PlayerControl player)

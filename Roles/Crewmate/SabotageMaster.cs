@@ -18,7 +18,7 @@ public sealed class SabotageMaster : RoleBase, ISystemTypeUpdateHook
             20300,
             SetupOptionItem,
             "sa",
-            "#0000ff",
+            "#00f",
             introSound: () => ShipStatus.Instance.SabotageSound
         );
     public SabotageMaster(PlayerControl player)

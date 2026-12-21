@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Threading.Tasks;
 using HarmonyLib;
 using UnityEngine;
 
@@ -26,17 +25,13 @@ namespace TownOfHost
     [HarmonyPatch]
     public static class Options
     {
-        static Task taskOptionsLoad;
         [HarmonyPatch(typeof(TranslationController), nameof(TranslationController.Initialize)), HarmonyPostfix]
         public static void OptionsLoadStart()
         {
+            if (IsLoaded) return;
+
             Logger.Info("Options.Load Start", "Options");
-            taskOptionsLoad = Task.Run(Load);
-        }
-        [HarmonyPatch(typeof(MainMenuManager), nameof(MainMenuManager.Start)), HarmonyPostfix]
-        public static void WaitOptionsLoad()
-        {
-            taskOptionsLoad.Wait();
+            Load();
             Logger.Info("Options.Load End", "Options");
         }
 

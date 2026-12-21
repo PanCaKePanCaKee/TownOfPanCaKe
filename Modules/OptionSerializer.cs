@@ -11,8 +11,8 @@ namespace TownOfHost.Modules;
 public static class OptionSerializer
 {
     private static LogHandler logger = Logger.Handler(nameof(OptionSerializer));
-    private const string Header = "%TOHOptions%", Footer = "%End%";
-    private static readonly DirectoryInfo exportDir = new("./TOH_DATA/OptionOutputs");
+    private const string Header = "%TOPOptions%", Footer = "%End%";
+    private static readonly DirectoryInfo exportDir = new("./TOP_DATA/OptionOutputs");
     public static void SaveToClipboard()
     {
         GUIUtility.systemCopyBuffer = GenerateOptionsString();

@@ -4,6 +4,7 @@ using TownOfHost.Modules;
 using TownOfHost.Roles.Core;
 
 namespace TownOfHost.Roles.Crewmate;
+
 public sealed class Dictator : RoleBase
 {
     public static readonly SimpleRoleInfo RoleInfo =
@@ -16,7 +17,7 @@ public sealed class Dictator : RoleBase
             20900,
             null,
             "dic",
-            "#df9b00"
+            "#d90"
         );
     public Dictator(PlayerControl player)
     : base(

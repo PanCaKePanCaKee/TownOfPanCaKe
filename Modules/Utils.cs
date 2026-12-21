@@ -681,19 +681,17 @@ namespace TownOfHost
                 return;
             }
             var sb = new StringBuilder();
-            var winnerColor = ((CustomRoles)CustomWinnerHolder.WinnerTeam).GetRoleInfo()?.RoleColor ?? Palette.DisabledGrey;
+            //  var winnerColor = ((CustomRoles)CustomWinnerHolder.WinnerTeam).GetRoleInfo()?.RoleColor ?? Palette.DisabledGrey;
 
             sb.Append("""<align="center">""");
-            sb.Append("<size=150%>").Append(GetString("LastResult")).Append("</size>");
-            sb.Append('\n').Append(SetEverythingUpPatch.LastWinsText.Mark(winnerColor, false));
-            sb.Append("</align>");
+            sb.Append("<size=3>").Append(GetString("LastResult")).Append("</size>");
+            sb.Append('\n').Append(SetEverythingUpPatch.LastWinsText); sb.Append("</align>");
 
             sb.Append("<size=70%>\n");
             List<byte> cloneRoles = new(PlayerState.AllPlayerStates.Keys);
             foreach (var id in Main.winnerList)
             {
-                sb.Append($"\n★ ".Color(winnerColor)).Append(SummaryTexts(id, true));
-                cloneRoles.Remove(id);
+                sb.Append("\n★ ").Append(SummaryTexts(id, true)); cloneRoles.Remove(id);
             }
             foreach (var id in cloneRoles)
             {
@@ -708,7 +706,10 @@ namespace TownOfHost
                 SendMessage(GetString("CantUse.killlog"), PlayerId);
                 return;
             }
-            SendMessage(EndGamePatch.KillLog, PlayerId, removeTags: false);
+            if (EndGamePatch.KillLog != "Kill Log<size=70%>")
+            {
+                SendMessage(EndGamePatch.KillLog, PlayerId, removeTags: false);
+            }
         }
         public static string GetSubRolesText(byte id, bool disableColor = false)
         {
@@ -727,7 +728,7 @@ namespace TownOfHost
             return sb.ToString();
         }
 
-        public static void ShowHelp()
+        public static void ShowHelp(byte PlayerId = byte.MaxValue)
         {
             SendMessage(
                 GetString("CommandList")
@@ -739,13 +740,14 @@ namespace TownOfHost
                 + $"\n/h roles {GetString("Command.h_roles")}"
                 + $"\n/h addons {GetString("Command.h_addons")}"
                 + $"\n/h modes {GetString("Command.h_modes")}"
-                + $"\n/dump - {GetString("Command.dump")}"
+                + $"\n/dump - {GetString("Command.dump")}",
+                PlayerId
                 );
         }
         public static void SendMessage(string text, byte sendTo = byte.MaxValue, string title = "", bool removeTags = true)
         {
             if (!AmongUsClient.Instance.AmHost) return;
-            if (title == "") title = "<color=#aaaaff>" + GetString("DefaultSystemMessageTitle") + "</color>";
+            if (title == "") title = "<color=#FFCCAA>" + GetString("DefaultSystemMessageTitle") + "</color>";
             Main.MessagesToSend.Add((removeTags ? text.RemoveHtmlTags() : text, sendTo, title));
         }
         public static void ApplySuffix()
@@ -765,8 +767,8 @@ namespace TownOfHost
                 {
                     case SuffixModes.None:
                         break;
-                    case SuffixModes.TOH:
-                        name += $"\r\n<color={Main.ModColor}>TOH v{Main.PluginVersion}</color>";
+                    case SuffixModes.TOP:
+                        name += $"\r\n<color={Main.ModColor}>TOP v{Main.PluginVersion}</color>";
                         break;
                     case SuffixModes.Streaming:
                         name += $"\r\n<color={Main.ModColor}>{GetString("SuffixMode.Streaming")}</color>";

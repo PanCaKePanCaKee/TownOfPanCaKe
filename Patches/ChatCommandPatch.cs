@@ -15,7 +15,6 @@ namespace TownOfHost
     class ChatCommands
     {
         public static List<string> ChatHistory = new();
-        private static Dictionary<CustomRoles, string> roleCommands;
 
         public static bool Prefix(ChatController __instance)
         {
@@ -34,6 +33,9 @@ namespace TownOfHost
             if (ChatHistory.Count == 0 || ChatHistory[^1] != text) ChatHistory.Add(text);
             ChatControllerUpdatePatch.CurrentHistorySelection = ChatHistory.Count;
             string[] args = text.Split(' ');
+            var senderId = PlayerControl.LocalPlayer.PlayerId;
+            var isPrivate = true;
+            byte ResponseTarget() => isPrivate ? senderId : byte.MaxValue;
             string subArgs = "";
             var canceled = false;
             var cancelVal = "";
@@ -43,11 +45,13 @@ namespace TownOfHost
             {
                 case "/dump":
                     canceled = true;
+                    isPrivate = true;
                     Utils.DumpLog();
                     break;
                 case "/v":
                 case "/version":
                     canceled = true;
+                    isPrivate = true;
                     string version_text = "";
                     foreach (var kvp in Main.playerVersion.OrderBy(pair => pair.Key))
                     {
@@ -64,55 +68,57 @@ namespace TownOfHost
                 Main.isChatCommand = true;
                 switch (args[0])
                 {
+
+                    case "/r":
+                    case "/roles":
+                        canceled = true;
+                        isPrivate = true;
+                        subArgs = args.Length < 2 ? "" : args[1];
+                        GetRolesInfo(subArgs, ResponseTarget());
+                        break;
+
+
+
                     case "/win":
                     case "/winner":
                         canceled = true;
-                        Utils.SendMessage("Winner: " + string.Join(",", Main.winnerList.Select(b => Main.AllPlayerNames[b])));
+                        isPrivate = true;
+                        Utils.SendMessage("Winner: " + string.Join(",", Main.winnerList.Select(b => Main.AllPlayerNames[b])), ResponseTarget());
                         break;
 
                     case "/l":
                     case "/lastresult":
                         canceled = true;
-                        Utils.ShowLastResult();
+                        isPrivate = true;
+                        Utils.ShowLastResult(ResponseTarget());
                         break;
 
                     case "/kl":
                     case "/killlog":
                         canceled = true;
-                        Utils.ShowKillLog();
+                        isPrivate = true;
+                        Utils.ShowKillLog(ResponseTarget());
                         break;
 
-                    case "/r":
+                    case "/rn":
                     case "/rename":
                         canceled = true;
+                        isPrivate = true;
                         Main.nickName = args.Length > 1 ? Main.nickName = args[1] : "";
                         break;
 
                     case "/hn":
                     case "/hidename":
                         canceled = true;
+                        isPrivate = true;
                         Main.HideName.Value = args.Length > 1 ? args.Skip(1).Join(delimiter: " ") : Main.HideName.DefaultValue.ToString();
                         GameStartManagerPatch.HideName.text = Main.HideName.Value;
                         break;
 
-                    case "/n":
-                    case "/now":
-                        canceled = true;
-                        subArgs = args.Length < 2 ? "" : args[1];
-                        switch (subArgs)
-                        {
-                            case "r":
-                            case "roles":
-                                Utils.ShowActiveRoles();
-                                break;
-                            default:
-                                Utils.ShowActiveSettings();
-                                break;
-                        }
-                        break;
 
                     case "/dis":
                         canceled = true;
+                        isPrivate = true;
                         subArgs = args.Length < 2 ? "" : args[1];
                         switch (subArgs)
                         {
@@ -136,13 +142,14 @@ namespace TownOfHost
                     case "/h":
                     case "/help":
                         canceled = true;
+                        isPrivate = true;
                         subArgs = args.Length < 2 ? "" : args[1];
                         switch (subArgs)
                         {
                             case "r":
                             case "roles":
                                 subArgs = args.Length < 3 ? "" : args[2];
-                                GetRolesInfo(subArgs);
+                                GetRolesInfo(subArgs, ResponseTarget());
                                 break;
 
                             case "a":
@@ -152,53 +159,18 @@ namespace TownOfHost
                                 {
                                     case "lastimpostor":
                                     case "limp":
-                                        Utils.SendMessage(Utils.GetRoleName(CustomRoles.LastImpostor) + GetString("LastImpostorInfoLong"));
+                                        Utils.SendMessage(Utils.GetRoleName(CustomRoles.LastImpostor) + GetString("LastImpostorInfoLong"), ResponseTarget());
                                         break;
 
                                     default:
-                                        Utils.SendMessage($"{GetString("Command.h_args")}:\n lastimpostor(limp)");
+                                        Utils.SendMessage($"{GetString("Command.h_args")}:\n lastimpostor(limp)", ResponseTarget());
                                         break;
                                 }
                                 break;
 
-                            case "m":
-                            case "modes":
-                                subArgs = args.Length < 3 ? "" : args[2];
-                                switch (subArgs)
-                                {
-                                    case "hideandseek":
-                                    case "has":
-                                        Utils.SendMessage(GetString("HideAndSeekInfo"));
-                                        break;
-
-                                    case "nogameend":
-                                    case "nge":
-                                        Utils.SendMessage(GetString("NoGameEndInfo"));
-                                        break;
-
-                                    case "syncbuttonmode":
-                                    case "sbm":
-                                        Utils.SendMessage(GetString("SyncButtonModeInfo"));
-                                        break;
-
-                                    case "randommapsmode":
-                                    case "rmm":
-                                        Utils.SendMessage(GetString("RandomMapsModeInfo"));
-                                        break;
-
-                                    default:
-                                        Utils.SendMessage($"{GetString("Command.h_args")}:\n hideandseek(has), nogameend(nge), syncbuttonmode(sbm), randommapsmode(rmm)");
-                                        break;
-                                }
-                                break;
-
-                            case "n":
-                            case "now":
-                                Utils.ShowActiveSettingsHelp();
-                                break;
 
                             default:
-                                Utils.ShowHelp();
+                                Utils.ShowHelp(ResponseTarget());
                                 break;
                         }
                         break;
@@ -206,12 +178,13 @@ namespace TownOfHost
                     case "/m":
                     case "/myrole":
                         canceled = true;
+                        isPrivate = true;
                         if (GameStates.IsInGame)
                         {
                             var role = PlayerControl.LocalPlayer.GetCustomRole();
                             HudManager.Instance.Chat.AddChat(
                                 PlayerControl.LocalPlayer,
-                                role.GetRoleInfo()?.Description?.FullFormatHelp ??
+                                role.GetRoleInfo()?.Description?.FullFormatHelpWithoutBasis ??
                                 // roleInfoがない役職
                                 GetString(role.ToString()) + PlayerControl.LocalPlayer.GetRoleInfo(true));
                         }
@@ -220,35 +193,40 @@ namespace TownOfHost
                     case "/t":
                     case "/template":
                         canceled = true;
-                        if (args.Length > 1) TemplateManager.SendTemplate(args[1]);
+                        isPrivate = true;
+                        if (args.Length > 1) TemplateManager.SendTemplate(args[1], ResponseTarget());
                         else HudManager.Instance.Chat.AddChat(PlayerControl.LocalPlayer, $"{GetString("ForExample")}:\n{args[0]} test");
                         break;
 
                     case "/mw":
                     case "/messagewait":
                         canceled = true;
+                        isPrivate = true;
                         if (args.Length > 1 && int.TryParse(args[1], out int sec))
                         {
                             Main.MessageWait.Value = sec;
-                            Utils.SendMessage(string.Format(GetString("Message.SetToSeconds"), sec), 0);
+                            Utils.SendMessage(string.Format(GetString("Message.SetToSeconds"), sec), ResponseTarget());
                         }
-                        else Utils.SendMessage($"{GetString("Message.MessageWaitHelp")}\n{GetString("ForExample")}:\n{args[0]} 3", 0);
+                        else Utils.SendMessage($"{GetString("Message.MessageWaitHelp")}\n{GetString("ForExample")}:\n{args[0]} 3", ResponseTarget());
                         break;
 
-                    case "/say":
+                    case "/s":
                         canceled = true;
+                        isPrivate = true;
                         if (args.Length > 1)
-                            Utils.SendMessage(args.Skip(1).Join(delimiter: " "), title: $"<color=#ff0000>{GetString("MessageFromTheHost")}</color>");
+                            Utils.SendMessage(args.Skip(1).Join(delimiter: " "), ResponseTarget(), title: $"<color=#f00>{GetString("MessageFromTheHost")}</color>");
                         break;
 
                     case "/exile":
                         canceled = true;
+                        isPrivate = true;
                         if (args.Length < 2 || !int.TryParse(args[1], out int id)) break;
                         Utils.GetPlayerById(id)?.RpcExile();
                         break;
 
                     case "/kill":
                         canceled = true;
+                        isPrivate = true;
                         if (args.Length < 2 || !int.TryParse(args[1], out int id2)) break;
                         Utils.GetPlayerById(id2)?.RpcMurderPlayer(Utils.GetPlayerById(id2));
                         break;
@@ -267,164 +245,181 @@ namespace TownOfHost
             return !canceled;
         }
 
-        public static void GetRolesInfo(string role)
+        public static void GetRolesInfo(string role, byte sendTo = byte.MaxValue)
         {
-            // 初回のみ処理
-            if (roleCommands == null)
+            var roleGroups = new List<(string Key, string Name, string Color, List<CustomRoles> Roles)>();
+
+            if (Options.CurrentGameMode == CustomGameMode.Standard)
             {
-#pragma warning disable IDE0028  // Dictionary初期化の簡素化をしない
-                roleCommands = new Dictionary<CustomRoles, string>();
-
-                // GM
-                roleCommands.Add(CustomRoles.GM, "gm");
-
-                // Impostor役職
-                roleCommands.Add((CustomRoles)(-1), $"== {GetString("Impostor")} ==");  // 区切り用
-                ConcatCommands(CustomRoleTypes.Impostor);
-
-                // Madmate役職
-                roleCommands.Add((CustomRoles)(-2), $"== {GetString("Madmate")} ==");  // 区切り用
-                ConcatCommands(CustomRoleTypes.Madmate);
-                roleCommands.Add(CustomRoles.SKMadmate, "sm");
-
-                // Crewmate役職
-                roleCommands.Add((CustomRoles)(-3), $"== {GetString("Crewmate")} ==");  // 区切り用
-                ConcatCommands(CustomRoleTypes.Crewmate);
-
-                // Neutral役職
-                roleCommands.Add((CustomRoles)(-4), $"== {GetString("Neutral")} ==");  // 区切り用
-                ConcatCommands(CustomRoleTypes.Neutral);
-
-                // 属性
-                roleCommands.Add((CustomRoles)(-5), $"== {GetString("Addons")} ==");  // 区切り用
-                roleCommands.Add(CustomRoles.Lovers, "lo");
-                roleCommands.Add(CustomRoles.Watcher, "wat");
-                roleCommands.Add(CustomRoles.Workhorse, "wh");
-
-                // HAS
-                roleCommands.Add((CustomRoles)(-6), $"== {GetString("HideAndSeek")} ==");  // 区切り用
-                roleCommands.Add(CustomRoles.HASFox, "hfo");
-                roleCommands.Add(CustomRoles.HASTroll, "htr");
-#pragma warning restore IDE0028
+                roleGroups.Add(("impostor", GetString("Impostor"), "#c23", GetRolesByType(CustomRoleTypes.Impostor)));
+                roleGroups.Add(("madmate", GetString("Madmate"), "#c73", GetRolesByType(CustomRoleTypes.Madmate)));
+                roleGroups.Add(("crewmate", GetString("Crewmate"), "#58a", GetRolesByType(CustomRoleTypes.Crewmate)));
+                roleGroups.Add(("neutral", GetString("Neutral"), "#999", GetRolesByType(CustomRoleTypes.Neutral)));
+                roleGroups.Add(("addons", GetString("Addons"), "#4a6", new()
+                {
+                    CustomRoles.Lovers,
+                    CustomRoles.Watcher,
+                    CustomRoles.Workhorse
+                }));
+            }
+            else
+            {
+                roleGroups.Add(("hns", GetString("Hide & Seek"), "#4a6", new()
+                {
+                    CustomRoles.HASFox,
+                    CustomRoles.HASTroll
+                }));
             }
 
-            var msg = "";
-            var rolemsg = $"{GetString("Command.h_args")}";
-            foreach (var r in roleCommands)
+            // Specific role requested
+            if (!string.IsNullOrWhiteSpace(role))
             {
-                var roleName = r.Key.ToString();
-                var roleShort = r.Value;
-
-                if (String.Compare(role, roleName, true) == 0 || String.Compare(role, roleShort, true) == 0)
+                var requestedCategory = role.Trim().ToLowerInvariant() switch
                 {
-                    var roleInfo = r.Key.GetRoleInfo();
-                    if (roleInfo != null && roleInfo.Description != null)
+                    "crew" or "crewmate" or "crewmates" => "crewmate",
+                    "imp" or "impostor" or "imposter" => "impostor",
+                    "neu" or "neutral" => "neutral",
+                    "add" or "addon" or "addons" => "addons",
+                    "hns" or "hideandseek" or "hide & seek" or "hide and seek" => "hns",
+                    _ => null
+                };
+
+                if (requestedCategory != null)
+                {
+                    var selectedGroup = roleGroups.FirstOrDefault(group => group.Key == requestedCategory);
+                    if (selectedGroup.Roles == null)
                     {
-                        Utils.SendMessage(roleInfo.Description.FullFormatHelp, removeTags: false);
+                        Utils.SendMessage($"Unknown role category: {role}", sendTo);
                     }
-                    // RoleInfoがない役職は従来の処理
                     else
                     {
-                        Utils.SendMessage(GetString(roleName) + GetString($"{roleName}InfoLong"));
+                        SendRoleGroup(selectedGroup, sendTo);
                     }
+
                     return;
                 }
 
-                var roleText = $"{roleName.ToLower()}({roleShort.ToLower()}), ";
-                if ((int)r.Key < 0)
+                if (Enum.TryParse<CustomRoles>(role, true, out var selectedRole)
+                    && roleGroups.Any(group => group.Roles.Contains(selectedRole)))
                 {
-                    msg += rolemsg + "\n" + roleShort + "\n";
-                    rolemsg = "";
-                }
-                else if ((rolemsg.Length + roleText.Length) > 40)
-                {
-                    msg += rolemsg + "\n";
-                    rolemsg = roleText;
+                    var roleInfo = selectedRole.GetRoleInfo();
+
+                    if (roleInfo?.Description != null)
+                    {
+                        Utils.SendMessage(roleInfo.Description.FullFormatHelpWithoutBasis, sendTo, removeTags: false);
+                    }
+                    else
+                    {
+                        Utils.SendMessage(
+                            Utils.GetRoleName(selectedRole) +
+                            GetString($"{selectedRole}InfoLong"),
+                            sendTo
+                        );
+                    }
                 }
                 else
                 {
-                    rolemsg += roleText;
+                    Utils.SendMessage($"Unknown role: {role}", sendTo);
                 }
-            }
-            msg += rolemsg;
-            Utils.SendMessage(msg);
-        }
-        private static void ConcatCommands(CustomRoleTypes roleType)
-        {
-            var roles = CustomRoleManager.AllRolesInfo.Values.Where(role => role.CustomRoleType == roleType);
-            foreach (var role in roles)
-            {
-                if (role.ChatCommand is null) continue;
 
-                roleCommands[role.RoleName] = role.ChatCommand;
+                return;
             }
+
+            foreach (var group in roleGroups)
+            {
+                SendRoleGroup(group, sendTo);
+            }
+        }
+        private static void SendRoleGroup((string Key, string Name, string Color, List<CustomRoles> Roles) group, byte sendTo)
+        {
+            if (group.Roles.Count == 0) return;
+
+            var header = $"<color={group.Color}><b>{group.Name}</b></color>";
+            var roleNames = group.Roles.Select(Utils.GetRoleName);
+            Utils.SendMessage(
+                $"{header}\n<size=80%>{string.Join(", ", roleNames)}</size>",
+                sendTo,
+                removeTags: false
+            );
+        }
+        private static List<CustomRoles> GetRolesByType(CustomRoleTypes roleType)
+        {
+            return CustomRoleManager.AllRolesInfo.Values
+                .Where(role => role.CustomRoleType == roleType)
+                .Select(role => role.RoleName)
+                .ToList();
         }
         public static void OnReceiveChat(PlayerControl player, string text)
         {
             if (!AmongUsClient.Instance.AmHost) return;
-            string[] args = text.Split(' ');
+            string[] args = text.TrimStart().Split(' ');
+            var senderId = player.PlayerId;
+            var isPrivate = true;
+            byte ResponseTarget() => isPrivate ? senderId : byte.MaxValue;
             string subArgs = "";
             switch (args[0])
             {
                 case "/l":
                 case "/lastresult":
-                    Utils.ShowLastResult(player.PlayerId);
+                    isPrivate = true;
+                    Utils.ShowLastResult(ResponseTarget());
                     break;
 
                 case "/kl":
                 case "/killlog":
-                    Utils.ShowKillLog(player.PlayerId);
+                    isPrivate = true;
+                    Utils.ShowKillLog(ResponseTarget());
                     break;
 
-                case "/n":
-                case "/now":
-                    subArgs = args.Length < 2 ? "" : args[1];
-                    switch (subArgs)
-                    {
-                        case "r":
-                        case "roles":
-                            Utils.ShowActiveRoles(player.PlayerId);
-                            break;
 
-                        default:
-                            Utils.ShowActiveSettings(player.PlayerId);
-                            break;
-                    }
-                    break;
 
                 case "/h":
                 case "/help":
+                    isPrivate = true;
                     subArgs = args.Length < 2 ? "" : args[1];
                     switch (subArgs)
                     {
                         case "n":
                         case "now":
-                            Utils.ShowActiveSettingsHelp(player.PlayerId);
+                            Utils.ShowActiveSettingsHelp(ResponseTarget());
+                            break;
+
+                        default:
+                            Utils.ShowHelp(ResponseTarget());
                             break;
                     }
                     break;
 
+                case "/r":
+                case "/roles":
+                    isPrivate = true;
+                    subArgs = args.Length < 2 ? "" : args[1];
+                    GetRolesInfo(subArgs, ResponseTarget());
+                    break;
+
                 case "/m":
                 case "/myrole":
+                    isPrivate = true;
                     if (GameStates.IsInGame)
                     {
                         var role = player.GetCustomRole();
                         if (role.GetRoleInfo()?.Description is { } description)
                         {
-                            Utils.SendMessage(description.FullFormatHelp, player.PlayerId, removeTags: false);
+                            Utils.SendMessage(description.FullFormatHelpWithoutBasis, ResponseTarget(), removeTags: false);
                         }
                         // roleInfoがない役職
                         else
                         {
-                            Utils.SendMessage(GetString(role.ToString()) + player.GetRoleInfo(true), player.PlayerId);
+                            Utils.SendMessage(GetString(role.ToString()) + player.GetRoleInfo(true), ResponseTarget());
                         }
                     }
                     break;
 
                 case "/t":
                 case "/template":
-                    if (args.Length > 1) TemplateManager.SendTemplate(args[1], player.PlayerId);
-                    else Utils.SendMessage($"{GetString("ForExample")}:\n{args[0]} test", player.PlayerId);
+                    isPrivate = true;
+                    if (args.Length > 1) TemplateManager.SendTemplate(args[1], ResponseTarget());
+                    else Utils.SendMessage($"{GetString("ForExample")}:\n{args[0]} test", ResponseTarget());
                     break;
 
                 default:
@@ -445,25 +440,34 @@ namespace TownOfHost
             (string msg, byte sendTo, string title) = Main.MessagesToSend[0];
             Main.MessagesToSend.RemoveAt(0);
             int clientId = sendTo == byte.MaxValue ? -1 : Utils.GetPlayerById(sendTo).GetClientId();
+            bool isLocalMessage = sendTo == PlayerControl.LocalPlayer.PlayerId;
             var name = player.Data.PlayerName;
-            if (clientId == -1)
+            if (clientId == -1 || isLocalMessage)
             {
                 player.SetName(title);
                 DestroyableSingleton<HudManager>.Instance.Chat.AddChat(player, msg);
                 player.SetName(name);
             }
+            if (isLocalMessage)
+            {
+                __instance.timeSinceLastMessage = 0f;
+                return;
+            }
+
             var writer = CustomRpcSender.Create("MessagesToSend", SendOption.Reliable);
             writer.StartMessage(clientId);
             writer.StartRpc(player.NetId, (byte)RpcCalls.SetName)
                 .Write(player.Data.NetId)
                 .Write(title)
+                .Write(false)
                 .EndRpc();
             writer.StartRpc(player.NetId, (byte)RpcCalls.SendChat)
                 .Write(msg)
                 .EndRpc();
             writer.StartRpc(player.NetId, (byte)RpcCalls.SetName)
                 .Write(player.Data.NetId)
-                .Write(player.Data.PlayerName)
+                .Write(name)
+                .Write(false)
                 .EndRpc();
             writer.EndMessage();
             writer.SendMessage();
@@ -474,14 +478,15 @@ namespace TownOfHost
     [HarmonyPatch(typeof(ChatController), nameof(ChatController.AddChat))]
     class AddChatPatch
     {
-        public static void Postfix(string chatText)
+        public static void Postfix(PlayerControl sourcePlayer, string chatText)
         {
-            switch (chatText)
-            {
-                default:
-                    break;
-            }
-            if (!AmongUsClient.Instance.AmHost) return;
+            if (!AmongUsClient.Instance.AmHost
+                || sourcePlayer == null
+                || sourcePlayer == PlayerControl.LocalPlayer
+                || !chatText.TrimStart().StartsWith("/", StringComparison.Ordinal))
+                return;
+
+            ChatCommands.OnReceiveChat(sourcePlayer, chatText);
         }
     }
     [HarmonyPatch(typeof(PlayerControl), nameof(PlayerControl.RpcSendChat))]

@@ -4,6 +4,7 @@ using TownOfHost.Roles.Core;
 using TownOfHost.Roles.Core.Interfaces;
 
 namespace TownOfHost.Roles.Crewmate;
+
 public sealed class Seer : RoleBase, IKillFlashSeeable
 {
     public static readonly SimpleRoleInfo RoleInfo =
@@ -16,7 +17,7 @@ public sealed class Seer : RoleBase, IKillFlashSeeable
             21000,
             null,
             "se",
-            "#61b26c"
+            "#6b6"
         );
     public Seer(PlayerControl player)
     : base(

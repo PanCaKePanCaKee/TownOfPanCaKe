@@ -4,6 +4,7 @@ using TownOfHost.Roles.Core;
 using TownOfHost.Roles.Core.Interfaces;
 
 namespace TownOfHost.Roles.Crewmate;
+
 public sealed class Doctor : RoleBase, IDeathReasonSeeable
 {
     public static readonly SimpleRoleInfo RoleInfo =
@@ -16,7 +17,7 @@ public sealed class Doctor : RoleBase, IDeathReasonSeeable
             20700,
             SetupOptionItem,
             "doc",
-            "#80ffdd"
+            "#8fd"
         );
     public Doctor(PlayerControl player)
     : base(

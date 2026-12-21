@@ -2,6 +2,7 @@ using AmongUs.GameOptions;
 using TownOfHost.Roles.Core;
 
 namespace TownOfHost.Roles.Crewmate;
+
 public sealed class Lighter : RoleBase
 {
     public static readonly SimpleRoleInfo RoleInfo =
@@ -14,7 +15,7 @@ public sealed class Lighter : RoleBase
             20100,
             SetupOptionItem,
             "li",
-            "#eee5be"
+            "#eeb"
         );
     public Lighter(PlayerControl player)
     : base(

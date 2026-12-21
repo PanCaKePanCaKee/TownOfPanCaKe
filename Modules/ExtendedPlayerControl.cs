@@ -565,7 +565,8 @@ namespace TownOfHost
                         text = CustomRoles.Madmate.ToString();
                         Prefix = player.GetPlayerTaskState().IsTaskFinished ? "" : "Before";
                         break;
-                };
+                }
+            ;
             var Info = (role.IsVanilla() ? "Blurb" : "Info") + (InfoLong ? "Long" : "");
             return GetString($"{Prefix}{text}{Info}");
         }

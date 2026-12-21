@@ -1,6 +1,5 @@
 using System;
 using System.Linq;
-using System.Threading.Tasks;
 using AmongUs.GameOptions;
 using HarmonyLib;
 using Hazel;
@@ -52,7 +51,6 @@ namespace TownOfHost
                 case RpcCalls.SendChat:
                     var text = subReader.ReadString();
                     Logger.Info($"{__instance.GetNameWithRole()}:{text}", "SendChat");
-                    ChatCommands.OnReceiveChat(__instance, text);
                     break;
                 case RpcCalls.StartMeeting:
                     var p = Utils.GetPlayerById(subReader.ReadByte());
@@ -148,6 +146,8 @@ namespace TownOfHost
     }
     static class RPC
     {
+        private static bool versionCheckScheduled;
+
         //SyncCustomSettingsRPC Sender
         public static void SyncCustomSettingsRPC()
         {
@@ -175,15 +175,65 @@ namespace TownOfHost
             AmongUsClient.Instance.FinishRpcImmediately(writer);
             player.Exiled();
         }
-        public static async void RpcVersionCheck()
+        public static void RpcVersionCheck()
         {
-            while (PlayerControl.LocalPlayer == null) await Task.Delay(500);
-            MessageWriter writer = AmongUsClient.Instance.StartRpcImmediately(PlayerControl.LocalPlayer.NetId, (byte)CustomRPC.VersionCheck, SendOption.Reliable);
+            var client = AmongUsClient.Instance;
+            if (client == null || client.GameState == AmongUsClient.GameStates.NotJoined)
+            {
+                versionCheckScheduled = false;
+                return;
+            }
+
+            var localPlayer = PlayerControl.LocalPlayer;
+            if (localPlayer == null)
+            {
+                if (versionCheckScheduled) return;
+                versionCheckScheduled = true;
+                _ = new LateTask(() =>
+                {
+                    if (!versionCheckScheduled) return;
+                    versionCheckScheduled = false;
+                    RpcVersionCheck();
+                }, 0.25f, "Wait for local player before version check");
+                return;
+            }
+
+            versionCheckScheduled = false;
+            MessageWriter writer = client.StartRpcImmediately(
+                localPlayer.NetId,
+                (byte)CustomRPC.VersionCheck,
+                SendOption.Reliable
+            );
+
             writer.Write(Main.PluginVersion);
             writer.Write($"{ThisAssembly.Git.Commit}({ThisAssembly.Git.Branch})");
             writer.Write(Main.ForkId);
+
+            client.FinishRpcImmediately(writer);
+
+            Main.playerVersion[localPlayer.PlayerId] =
+                new PlayerVersion(
+                    Main.PluginVersion,
+                    $"{ThisAssembly.Git.Commit}({ThisAssembly.Git.Branch})",
+                    Main.ForkId
+                );
+            Logger.Info($"Registered local player {localPlayer.PlayerId} as modded", "VersionCheck");
+        }
+        public static void RequestHostVersionCheck()
+        {
+            var localPlayer = PlayerControl.LocalPlayer;
+            var host = Main.AllPlayerControls.FirstOrDefault(player => player.PlayerId == 0);
+            if (localPlayer == null || host == null) return;
+
+            var hostClientId = host.GetClientId();
+            if (hostClientId < 0) return;
+
+            MessageWriter writer = AmongUsClient.Instance.StartRpcImmediately(
+                localPlayer.NetId,
+                (byte)CustomRPC.RequestRetryVersionCheck,
+                SendOption.Reliable,
+                hostClientId);
             AmongUsClient.Instance.FinishRpcImmediately(writer);
-            Main.playerVersion[PlayerControl.LocalPlayer.PlayerId] = new PlayerVersion(Main.PluginVersion, $"{ThisAssembly.Git.Commit}({ThisAssembly.Git.Branch})", Main.ForkId);
         }
         public static void SendDeathReason(byte playerId, CustomDeathReason deathReason)
         {
@@ -270,7 +320,8 @@ namespace TownOfHost
             try
             {
                 target = targetClientId < 0 ? "All" : AmongUsClient.Instance.GetClient(targetClientId).PlayerName;
-                from = Main.AllPlayerControls.Where(c => c.NetId == targetNetId).FirstOrDefault()?.Data?.PlayerName;
+                from = Main.AllPlayerControls
+                    .FirstOrDefault(c => c.NetId == targetNetId)?.Data?.PlayerName;
             }
             catch { }
             Logger.Info($"FromNetID:{targetNetId}({from}) TargetClientID:{targetClientId}({target}) CallID:{callId}({rpcName})", "SendRPC");

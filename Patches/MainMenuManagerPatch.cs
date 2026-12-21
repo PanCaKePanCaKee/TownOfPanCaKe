@@ -72,7 +72,7 @@ namespace TownOfHost
 #endif
         }
 
-        /// <summary>TOHロゴの子としてボタンを生成</summary>
+        /// <summary>TOPロゴの子としてボタンを生成</summary>
         /// <param name="name">オブジェクト名</param>
         /// <param name="normalColor">普段のボタンの色</param>
         /// <param name="hoverColor">マウスが乗っているときのボタンの色</param>
@@ -120,23 +120,25 @@ namespace TownOfHost
                 CredentialsPatch.TohLogo.gameObject.SetActive(true);
             }
         }
-        [HarmonyPatch(nameof(MainMenuManager.OpenOnlineMenu)), HarmonyPostfix]
-        public static void FindGameButtonDisable(MainMenuManager __instance)
-        {
-            __instance.findGameButton.gameObject.SetActive(false);
-            //中央Lineを消す
-            var line = __instance.findGameButton.gameObject.transform.parent.Find("Line");
-            if (line != null)
-            {
-                line.gameObject.SetActive(false);
-            }
-            //ロビー作成、コード入力ボタンを中央に移動
-            __instance.createGameButton.transform.SetLocalX(0);
-            var enterCodeButton = __instance.createGameButton.transform.parent.Find("Enter Code Button");
-            if (enterCodeButton != null)
-            {
-                enterCodeButton.gameObject.transform.SetLocalX(0);
-            }
-        }
+        /* [HarmonyPatch(nameof(MainMenuManager.OpenOnlineMenu)), HarmonyPostfix]
+              public static void FindGameButtonDisable(MainMenuManager __instance)
+             {
+                  __instance.findGameButton.gameObject.SetActive(false);
+                  //中央Lineを消す
+                  var line = __instance.findGameButton.gameObject.transform.parent.Find("Line");
+                  if (line != null)
+                  {
+                      line.gameObject.SetActive(false);
+                  }
+                  //ロビー作成、コード入力ボタンを中央に移動
+                  __instance.createGameButton.transform.SetLocalX(0);
+                  var enterCodeButton = __instance.createGameButton.transform.parent.Find("Enter Code Button");
+                  if (enterCodeButton != null)
+                  {
+                      enterCodeButton.gameObject.transform.SetLocalX(0);
+                  }
+              }
+          } */
+
     }
 }

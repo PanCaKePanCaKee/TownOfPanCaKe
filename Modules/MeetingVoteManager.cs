@@ -33,7 +33,7 @@ public class MeetingVoteManager
     {
         foreach (var voteArea in meetingHud.playerStates)
         {
-            allVotes[voteArea.TargetPlayerId] = new(voteArea.TargetPlayerId);
+            allVotes[voteArea.PlayerId] = new(voteArea.PlayerId);
         }
     }
     /// <summary>
@@ -63,6 +63,7 @@ public class MeetingVoteManager
         {
             logger.Warn($"ID: {voter}の投票データがありません。新規作成します");
             vote = new(voter);
+            allVotes[voter] = vote;
         }
         if (vote.HasVoted)
         {
@@ -118,35 +119,29 @@ public class MeetingVoteManager
         var states = new List<MeetingHud.VoterState>();
         foreach (var voteArea in meetingHud.playerStates)
         {
-            var voteData = AllVotes.TryGetValue(voteArea.TargetPlayerId, out var value) ? value : null;
+            var voteData = AllVotes.TryGetValue(voteArea.PlayerId, out var value) ? value : null;
             if (voteData == null)
             {
-                logger.Warn($"{Utils.GetPlayerById(voteArea.TargetPlayerId).GetNameWithRole()} の投票データがありません");
+                logger.Warn($"{Utils.GetPlayerById(voteArea.PlayerId).GetNameWithRole()} の投票データがありません");
                 continue;
             }
             for (var i = 0; i < voteData.NumVotes; i++)
             {
                 states.Add(new()
                 {
-                    VoterId = voteArea.TargetPlayerId,
+                    VoterId = voteArea.PlayerId,
                     VotedForId = voteData.VotedFor,
                 });
             }
         }
 
-        if (AntiBlackout.OverrideExiledPlayer)
-        {
-            meetingHud.RpcVotingComplete(states.ToArray(), null, true);
-            ExileControllerWrapUpPatch.AntiBlackout_LastExiled = result.Exiled;
-        }
-        else
-        {
-            meetingHud.RpcVotingComplete(states.ToArray(), result.Exiled, result.IsTie);
-        }
+        meetingHud.RpcVotingComplete(states.ToArray(), result.Exiled, result.IsTie, false, 0);
+
         if (result.Exiled != null)
         {
             MeetingHudPatch.CheckForDeathOnExile(CustomDeathReason.Vote, result.Exiled.PlayerId);
         }
+
         Destroy();
     }
     /// <summary>
@@ -167,7 +162,7 @@ public class MeetingVoteManager
         Dictionary<byte, int> votes = new();
         foreach (var voteArea in meetingHud.playerStates)
         {
-            votes[voteArea.TargetPlayerId] = 0;
+            votes[voteArea.PlayerId] = 0;
         }
         votes[Skip] = 0;
         foreach (var vote in AllVotes.Values)

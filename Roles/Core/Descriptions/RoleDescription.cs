@@ -17,27 +17,32 @@ public abstract class RoleDescription
     /// AmongUs2023.7.12時点で，Impostor, Crewmateに関してはバニラ側でロング説明文が未実装のため「タスクを行う」と表示される
     /// </summary>
     public abstract string Description { get; }
-    public string FullFormatHelp
+    public string FullFormatHelp => BuildFullFormatHelp(includeBasis: true);
+    public string FullFormatHelpWithoutBasis => BuildFullFormatHelp(includeBasis: false);
+
+    private string BuildFullFormatHelp(bool includeBasis)
     {
-        get
+        var builder = new StringBuilder(256);
+        // 役職名と説明文
+        builder.AppendFormat("{0}\n", Translator.GetRoleString(RoleInfo.RoleName.ToString()).Color(RoleInfo.RoleColor.ToReadableColor()));
+        builder.AppendFormat("{0}\n", Description);
+        // 陣営
+        builder.AppendLine();
+        //   マッドメイトはインポスター陣営
+        var roleTeam = RoleInfo.CustomRoleType == CustomRoleTypes.Madmate ? CustomRoleTypes.Impostor : RoleInfo.CustomRoleType;
+        builder.AppendFormat(
+            "<b>{0}:</b> {1}\n",
+            Translator.GetString("Team"),
+            Translator.GetString($"CustomRoleTypes.{roleTeam}")
+        );
+        if (includeBasis)
         {
-            var builder = new StringBuilder(256);
-            // 役職名と説明文
-            builder.AppendFormat("<size={0}>\n", BlankLineSize);
-            builder.AppendFormat("<size={0}>{1}\n", FirstHeaderSize, Translator.GetRoleString(RoleInfo.RoleName.ToString()).Color(RoleInfo.RoleColor.ToReadableColor()));
-            builder.AppendFormat("<size={0}>{1}\n", BodySize, Description);
-            // 陣営
-            builder.AppendFormat("<size={0}>\n", BlankLineSize);
-            builder.AppendFormat("<size={0}>{1}\n", SecondHeaderSize, Translator.GetString("Team"));
-            //   マッドメイトはインポスター陣営
-            var roleTeam = RoleInfo.CustomRoleType == CustomRoleTypes.Madmate ? CustomRoleTypes.Impostor : RoleInfo.CustomRoleType;
-            builder.AppendFormat("<size={0}>{1}\n", BodySize, Translator.GetString($"CustomRoleTypes.{roleTeam}"));
             // バニラ役職判定
-            builder.AppendFormat("<size={0}>\n", BlankLineSize);
-            builder.AppendFormat("<size={0}>{1}\n", SecondHeaderSize, Translator.GetString("Basis"));
-            builder.AppendFormat("<size={0}>{1}\n", BodySize, Translator.GetString(RoleInfo.BaseRoleType.Invoke().ToString()));
-            return builder.ToString();
+            builder.AppendLine();
+            builder.AppendLine(Translator.GetString("Basis"));
+            builder.AppendLine(Translator.GetString(RoleInfo.BaseRoleType.Invoke().ToString()));
         }
+        return builder.ToString();
     }
 
     public const string FirstHeaderSize = "130%";

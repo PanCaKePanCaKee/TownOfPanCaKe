@@ -1,5 +1,5 @@
 # フォークガイドライン
-このガイドラインは、Town Of Host(以下"当mod")の開発者が当modのフォークする上でのルールを定めるものです。  
+このガイドラインは、Town of PanCaKe(以下"当mod")の開発者が当modのフォークする上でのルールを定めるものです。  
 双方の効率的なmod開発のためにも、当modをフォークする際はこのガイドラインに従うようお願いいたします。  
 また、当modはAmong Usのmodであるため、Innerslothが定める[Among Us Mod Policy](https://www.innersloth.com/among-us-mod-policy/)にも従ってください。  
 
@@ -48,6 +48,6 @@ main.csにあるプログラム設定は、フォーク開発者向けに作ら�
 | `Main.ModName`           | modの表示名です                 | TownOfHost                            | タイトル画面とゲーム中に右上に表示されます                     |
 | `Main.ModColor`          | modの色です                     | #00bfff                               | mod名表示の色として使用されます                                |
 | `Main.AllowPublicRoom`   | 公開ルームを許可するか          | true                                  | プライベートフォークの場合はfalseに変更してください            |
-| `Main.ForkId`            | フォーク固有のID                | OriginalTOH                           | バージョン判定に使われるので、必ず固有のものに変更してください |
+| `Main.ForkId`            | フォーク固有のID                | OriginalTOP                           | バージョン判定に使われるので、必ず固有のものに変更してください |
 | `Main.ShowDiscordButton` | Discordボタンを表示するかどうか | true                                  | Discordサーバーがない場合はfalseに変更してください             |
 | `Main.DiscordInviteUrl`  | Discordボタンのリンク先         | [省略](https://discord.gg/W5ug6hXB9V) | Discordボタンを表示する場合は必ず変更してください              |

@@ -25,14 +25,14 @@ namespace TownOfHost
         public static void StartPostfix(GameSettingMenu __instance)
         {
             tohSettingsTab = Object.Instantiate(__instance.GameSettingsTab, __instance.GameSettingsTab.transform.parent);
-            tohSettingsTab.name = TOHMenuName;
+            tohSettingsTab.name = TOPMenuName;
             var vanillaOptions = tohSettingsTab.GetComponentsInChildren<OptionBehaviour>();
             foreach (var vanillaOption in vanillaOptions)
             {
                 Object.Destroy(vanillaOption.gameObject);
             }
 
-            // TOH設定ボタンのスペースを作るため，左側の要素を上に詰める
+            // TOP設定ボタンのスペースを作るため，左側の要素を上に詰める
             var gameSettingsLabel = __instance.transform.Find("GameSettingsLabel");
             if (gameSettingsLabel)
             {
@@ -41,12 +41,12 @@ namespace TownOfHost
             __instance.MenuDescriptionText.transform.parent.localPosition += Vector3.up * 0.4f;
             __instance.GamePresetsButton.transform.parent.localPosition += Vector3.up * 0.5f;
 
-            // TOH設定ボタン
+            // TOP設定ボタン
             tohSettingsButton = Object.Instantiate(__instance.GameSettingsButton, __instance.GameSettingsButton.transform.parent);
-            tohSettingsButton.name = "TOHSettingsButton";
+            tohSettingsButton.name = "TOPSettingsButton";
             tohSettingsButton.transform.localPosition = __instance.RoleSettingsButton.transform.localPosition + (__instance.RoleSettingsButton.transform.localPosition - __instance.GameSettingsButton.transform.localPosition);
             tohSettingsButton.buttonText.DestroyTranslator();
-            tohSettingsButton.buttonText.text = GetString("TOHSettingsButtonLabel");
+            tohSettingsButton.buttonText.text = GetString("TOPSettingsButtonLabel");
             var activeSprite = tohSettingsButton.activeSprites.GetComponent<SpriteRenderer>();
             var selectedSprite = tohSettingsButton.selectedSprites.GetComponent<SpriteRenderer>();
             activeSprite.color = selectedSprite.color = Main.UnityModColor;
@@ -54,7 +54,7 @@ namespace TownOfHost
             {
                 __instance.ChangeTab(-1, false);  // バニラタブを閉じる
                 tohSettingsTab.gameObject.SetActive(true);
-                __instance.MenuDescriptionText.text = GetString("TOHSettingsDescription");
+                __instance.MenuDescriptionText.text = GetString("TOPSettingsDescription");
                 tohSettingsButton.SelectButton(true);
             }));
 
@@ -166,7 +166,7 @@ namespace TownOfHost
             }
         }
 
-        public const string TOHMenuName = "TownOfHostTab";
+        public const string TOPMenuName = "TownOfHostTab";
     }
 
     [HarmonyPatch(typeof(GameOptionsMenu), nameof(GameOptionsMenu.Initialize))]
@@ -206,7 +206,7 @@ namespace TownOfHost
 
         public static void Postfix(GameOptionsMenu __instance)
         {
-            if (__instance.name != GameSettingMenuPatch.TOHMenuName) return;
+            if (__instance.name != GameSettingMenuPatch.TOPMenuName) return;
 
             _timer += Time.deltaTime;
             if (_timer < 0.1f) return;
@@ -360,10 +360,10 @@ namespace TownOfHost
             }
         }
     }
-    [HarmonyPatch(typeof(NormalGameOptionsV10), nameof(NormalGameOptionsV10.SetRecommendations), [typeof(int), typeof(bool), typeof(RulesPresets)])]
+    [HarmonyPatch(typeof(NormalGameOptionsV12), nameof(NormalGameOptionsV12.SetRecommendations), [typeof(int), typeof(bool), typeof(RulesPresets)])]
     public static class SetRecommendationsPatch
     {
-        public static bool Prefix(NormalGameOptionsV10 __instance, int numPlayers, bool isOnline, RulesPresets rulesPresets)
+        public static bool Prefix(NormalGameOptionsV12 __instance, int numPlayers, bool isOnline, RulesPresets rulesPresets)
         {
             switch (rulesPresets)
             {
@@ -372,7 +372,7 @@ namespace TownOfHost
                 default: return true;
             }
         }
-        private static void SetStandardRecommendations(NormalGameOptionsV10 __instance, int numPlayers, bool isOnline)
+        private static void SetStandardRecommendations(NormalGameOptionsV12 __instance, int numPlayers, bool isOnline)
         {
             numPlayers = Mathf.Clamp(numPlayers, 4, 15);
             __instance.PlayerSpeedMod = __instance.MapId == 4 ? 1.25f : 1f; //AirShipなら1.25、それ以外は1
@@ -384,7 +384,7 @@ namespace TownOfHost
             __instance.NumShortTasks = 6;
             __instance.NumEmergencyMeetings = 1;
             if (!isOnline)
-                __instance.NumImpostors = NormalGameOptionsV10.RecommendedImpostors[numPlayers];
+                __instance.NumImpostors = NormalGameOptionsV12.RecommendedImpostors[numPlayers];
             __instance.KillDistance = 0;
             __instance.DiscussionTime = 0;
             __instance.VotingTime = 150;

@@ -18,26 +18,26 @@ using TownOfHost.Modules;
 [assembly: AssemblyInformationalVersionAttribute(TownOfHost.Main.PluginVersion)]
 namespace TownOfHost
 {
-    [BepInPlugin(PluginGuid, "Town Of Host", PluginVersion)]
+    [BepInPlugin(PluginGuid, "Town of PanCaKe", PluginVersion)]
     [BepInIncompatibility("jp.ykundesu.supernewroles")]
     [BepInProcess("Among Us.exe")]
     public class Main : BasePlugin
     {
         // == プログラム設定 / Program Config ==
-        // modの名前 / Mod Name (Default: Town Of Host)
-        public static readonly string ModName = "Town Of Host";
+        // modの名前 / Mod Name (Default: Town of PanCaKe)
+        public static readonly string ModName = "Town of PanCaKe";
         // modの色 / Mod Color (Default: #00bfff)
         public static readonly string ModColor = "#00bfff";
         // 公開ルームを許可する / Allow Public Room (Default: true)
         public static readonly bool AllowPublicRoom = true;
-        // フォークID / ForkId (Default: OriginalTOH)
-        public static readonly string ForkId = "OriginalTOH";
+        // フォークID / ForkId (Default: OriginalTOP)
+        public static readonly string ForkId = "OriginalTOP";
         // Discordボタンを表示するか / Show Discord Button (Default: true)
         public static readonly bool ShowDiscordButton = true;
         // Discordサーバーの招待リンク / Discord Server Invite URL (Default: https://discord.gg/W5ug6hXB9V)
         public static readonly string DiscordInviteUrl = "https://discord.gg/W5ug6hXB9V";
         // ==========
-        public const string OriginalForkId = "OriginalTOH"; // Don't Change The Value. / この値を変更しないでください。
+        public const string OriginalForkId = "OriginalTOP"; // Don't Change The Value. / この値を変更しないでください。
         // == 認証設定 / Authentication Config ==
         // デバッグキーの認証インスタンス
         public static HashAuth DebugKeyAuth { get; private set; }
@@ -50,7 +50,7 @@ namespace TownOfHost
 
         // ==========
         //Sorry for many Japanese comments.
-        public const string PluginGuid = "com.emptybottle.townofhost";
+        public const string PluginGuid = "com.emptybottle.townofpancake";
         public const string PluginVersion = "5.1.14";
         // サポートされている最低のAmongUsバージョン
         public static readonly string LowestSupportedVersion = "2025.9.9";
@@ -85,8 +85,8 @@ namespace TownOfHost
         public static string ExceptionMessage;
         public static bool ExceptionMessageIsShown = false;
         public static string credentialsText;
-        public static NormalGameOptionsV10 NormalOptions => GameOptionsManager.Instance.currentNormalGameOptions;
-        public static HideNSeekGameOptionsV10 HideNSeekSOptions => GameOptionsManager.Instance.currentHideNSeekGameOptions;
+        public static NormalGameOptionsV12 NormalOptions => GameOptionsManager.Instance.currentNormalGameOptions;
+        public static HideNSeekGameOptionsV12 HideNSeekSOptions => GameOptionsManager.Instance.currentHideNSeekGameOptions;
         //Client Options
         public static ConfigEntry<string> HideName { get; private set; }
         public static ConfigEntry<string> HideColor { get; private set; }
@@ -149,7 +149,7 @@ namespace TownOfHost
             Instance = this;
 
             //Client Options
-            HideName = Config.Bind("Client Options", "Hide Game Code Name", "Town Of Host");
+            HideName = Config.Bind("Client Options", "Hide Game Code Name", "Town of PanCaKe");
             HideColor = Config.Bind("Client Options", "Hide Game Code Color", $"{ModColor}");
             ForceJapanese = Config.Bind("Client Options", "Force Japanese", false);
             JapaneseRoleName = Config.Bind("Client Options", "Japanese Role Name", true);
@@ -246,7 +246,19 @@ namespace TownOfHost
 
             SystemEnvironment.SetEnvironmentVariables();
 
-            Harmony.PatchAll();
+            foreach (var type in typeof(Main).Assembly.GetTypes())
+            {
+                try
+                {
+                    Logger.LogInfo($"Patching class: {type.FullName}");
+                    new Harmony("com.townofpancake").CreateClassProcessor(type).Patch();
+                }
+                catch (Exception ex)
+                {
+                    Logger.LogError($"FAILED PATCH CLASS: {type.FullName}\n{ex}");
+                    throw;
+                }
+            }
             Application.quitting += new Action(Utils.SaveNowLog);
         }
     }
@@ -296,7 +308,7 @@ namespace TownOfHost
     public enum SuffixModes
     {
         None = 0,
-        TOH,
+        TOP,
         Streaming,
         Recording,
         RoomHost,

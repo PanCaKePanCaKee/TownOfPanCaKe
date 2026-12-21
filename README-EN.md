@@ -1,4 +1,4 @@
-# Town Of Host
+# Town of PanCaKe
 
 [![TownOfHost-Title](./Images/TownOfHost-Title.png)](https://youtu.be/IGguGyq_F-c)
 
@@ -42,7 +42,7 @@ Note that if a player other than the host plays with this mod installed, the fol
 - The dead player chat can be seen when exile screen by anti blackout, but this is not a bug.
 - The "Confirm Ejects" option will not work if any of the following roles are enabled: Sheriff, Arsonist, Jackal, PlagueDoctor.
 - When more than about 9 players join a lobby, sometimes particular players may get disconnected.To address this issue, we have added an optional countermeasure function on a trial basis. <b>Please Turn ON only when disconnections occurs. </b>
-- The folder for log output has been changed. To see where they are saved, select Open Log Folder from the TOH settings screen.
+- The folder for log output has been changed. To see where they are saved, select Open Log Folder from the TOP settings screen.
 - Successful completion is now automatically saved in the log folder.
 
 ## Features
@@ -112,7 +112,7 @@ You can execute chat commands by typing in chat.
 ### Template
 This function allows you to send prepared messages.<br>
 Execute by typing `/template <tag>` or `/t <tag>`.<br>
-To set the text, edit `./TOH_DATA/template.txt` in the same folder as AmongUs.exe.<br>
+To set the text, edit `./TOP_DATA/template.txt` in the same folder as AmongUs.exe.<br>
 Separate each entry with a colon, such as `tag:content`.<br>
 Also, you can break lines by writing `\n` in the sentence like `tag:line breaks can be\nmade like this`.<br>
 
@@ -187,29 +187,29 @@ You can also reload the translation by pressing key `T`+`F5`.
 The host can ban players even during the game without requiring other players to vote. <br>
 If a player is banned, they will not be able to enter the room until it is closed. <br>
 Players who have already left can also be added to the ban list by selecting them and pressing the ban button.<br>
-Banned players are recorded in `./TOH_DATA/BanList.txt` as `friend code, player name`. You can remove the ban by deleting the corresponding line. <br>
+Banned players are recorded in `./TOP_DATA/BanList.txt` as `friend code, player name`. You can remove the ban by deleting the corresponding line. <br>
 Even if you block it with a friend list, it will automatically ban. <br>
 
 ### Kick Function
 The host can kick players during the game without requiring other players to vote. <br>
 
 ### Name Filter
-By listing the names you want to deny in `./TOH_DATA/DenyName.txt`, players with matching names will be automatically kicked. <br>
+By listing the names you want to deny in `./TOP_DATA/DenyName.txt`, players with matching names will be automatically kicked. <br>
 It can be specified by [regular expression](https://regex101.com/), and it will be judged line by line. <br>
 
 Example:
 | specified character | matching name                           | note                           |
 | ------------------- | --------------------------------------- | ------------------------------ |
-| Host                | `Host` `MODHost` `HostTOH` `MODHostTOH` | Matches if `Host' is included. |
-| ^Host               | `HostMOD` `HostTOH` `HostTEST`          | Match if prefixed with `Host`  |
-| Host$               | `MODHost` `TOHHost` `TESTHost`          | Match if postfixed with `Host` |
+| Host                | `Host` `MODHost` `HostTOP` `MODHostTOP` | Matches if `Host' is included. |
+| ^Host               | `HostMOD` `HostTOP` `HostTEST`          | Match if prefixed with `Host`  |
+| Host$               | `MODHost` `TOPHost` `TESTHost`          | Match if postfixed with `Host` |
 | ^Host$              | `Host`                                  | Exact match to `Host`          |
 
 ### Saving and Sharing Options Data
 
 Converts all mod and vanilla options to string and allows them to be saved and shared.  
 The following keystrokes in lobby execute each operation.  
-File outputs by `Alt`+`L` are stored in `./TOH_DATA/OptionOutputs` as `Preset{preset number}_{num}.txt`.
+File outputs by `Alt`+`L` are stored in `./TOP_DATA/OptionOutputs` as `Preset{preset number}_{num}.txt`.
 
 | Keys      | Operation                                                                 |
 | --------- | ------------------------------------------------------------------------- |
@@ -877,7 +877,7 @@ When killed, the Beartrap will hold the killer in place.<br>
 Also, if a report is made while in custody, it will be canceled and the report will be made after the release.<br>
 The time held in place on the body is decided by host in settings.<br>
 
-Rename [Trapper] -> [Beartrap]
+Rename [Trapper] -> [Trapster]
 the word contains prohibited characters
 
 #### Game Options
@@ -1501,7 +1501,7 @@ This mode limits the maximum number of meetings that can be called in total.<br>
 
 Turning on Streamer Mode enables this.
 
-You can rewrite the`Hide Game Code Name`in the config file (BepInEx\config\com.emptybottle.townofhost.cfg) to display any character you like as code mask.
+You can rewrite the`Hide Game Code Name`in the config file (BepInEx\config\com.emptybottle.townofpancake.cfg) to display any character you like as code mask.
 You can also change the text color as you like by rewriting`Hide Game Code Color`.
 
 ## Force Japanese

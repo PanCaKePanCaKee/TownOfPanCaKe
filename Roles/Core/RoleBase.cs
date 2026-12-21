@@ -50,7 +50,9 @@ public abstract class RoleBase : IDisposable
             RoleTypes.Engineer or
             RoleTypes.Scientist or
             RoleTypes.Tracker or
+            //     RoleTypes.Judge or
             RoleTypes.GuardianAngel or
+        //    RoleTypes.Influencer or
             RoleTypes.CrewmateGhost or
             RoleTypes.ImpostorGhost;
 
@@ -357,6 +359,8 @@ public abstract class RoleBase : IDisposable
             RoleTypes.Tracker => Player.Data.Role.TryCast<TrackerRole>(out var trackerRole) ? (trackerRole.isTrackingActive ? StringNames.TrackerAbilityUndo : StringNames.TrackerAbility) : null,
             RoleTypes.Engineer => StringNames.VentAbility,
             RoleTypes.Scientist => StringNames.VitalsAbility,
+            //    RoleTypes.Judge => StringNames.JudgeAbility,
+            // RoleTypes.Influencer => StringNames.InfluencerAbility,
             RoleTypes.Shapeshifter => StringNames.ShapeshiftAbility,
             RoleTypes.GuardianAngel => StringNames.ProtectAbility,
             RoleTypes.ImpostorGhost or RoleTypes.CrewmateGhost => StringNames.HauntAbilityName,

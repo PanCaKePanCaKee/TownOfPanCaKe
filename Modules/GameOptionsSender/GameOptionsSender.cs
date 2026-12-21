@@ -30,28 +30,34 @@ namespace TownOfHost.Modules
         public virtual void SendGameOptions()
         {
             var opt = BuildGameOptions();
-            var currentGameMode = AprilFoolsMode.IsAprilFoolsModeToggledOn //April fools mode toggled on by host
-                ? opt.AprilFoolsOnMode : opt.GameMode; //Change game mode, same as well as in "RpcSyncSettings()"
 
-            // option => byte[]
+            var currentGameMode = AprilFoolsMode.IsAprilFoolsModeToggledOn
+                ? opt.AprilFoolsOnMode
+                : opt.GameMode;
+
             MessageWriter writer = MessageWriter.Get(SendOption.None);
             writer.Write(opt.Version);
             writer.StartMessage(0);
             writer.Write((byte)currentGameMode);
-            if (opt.TryCast<NormalGameOptionsV10>(out var normalOpt))
-                NormalGameOptionsV10.Serialize(writer, normalOpt);
-            else if (opt.TryCast<HideNSeekGameOptionsV10>(out var hnsOpt))
-                HideNSeekGameOptionsV10.Serialize(writer, hnsOpt);
+
+            if (opt.TryCast<NormalGameOptionsV12>(out var normalOpt))
+            {
+                NormalGameOptionsV12.Serialize(writer, normalOpt);
+            }
+            else if (opt.TryCast<HideNSeekGameOptionsV12>(out var hnsOpt))
+            {
+                HideNSeekGameOptionsV12.Serialize(writer, hnsOpt);
+            }
             else
             {
+                Logger.Error("Failed to cast game options to NormalGameOptionsV12 or HideNSeekGameOptionsV12", this.ToString());
                 writer.Recycle();
-                Logger.Error("オプションのキャストに失敗しました", this.ToString());
+                return;
             }
+
             writer.EndMessage();
 
-            // 配列化&送信
             var byteArray = new Il2CppStructArray<byte>(writer.Length - 1);
-            // MessageWriter.ToByteArray
             Buffer.BlockCopy(writer.Buffer.Cast<Array>(), 1, byteArray.Cast<Array>(), 0, writer.Length - 1);
 
             SendOptionsArray(byteArray);

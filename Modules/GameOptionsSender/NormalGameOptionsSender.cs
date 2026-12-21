@@ -10,9 +10,13 @@ namespace TownOfHost.Modules
         {
             get
             {
-                if (_logicOptions == null || !GameManager.Instance?.LogicComponents?.Contains(_logicOptions) == true)
+                var logicComponents = GameManager.Instance?.LogicComponents;
+                if (logicComponents == null) return false;
+
+                if (_logicOptions == null || !logicComponents.Contains(_logicOptions))
                 {
-                    foreach (var glc in GameManager.Instance.LogicComponents)
+                    _logicOptions = null;
+                    foreach (var glc in logicComponents)
                         if (glc.TryCast<LogicOptions>(out var lo))
                             _logicOptions = lo;
                 }

@@ -3,6 +3,7 @@ using AmongUs.GameOptions;
 using TownOfHost.Roles.Core;
 
 namespace TownOfHost.Roles.Crewmate;
+
 public sealed class Bait : RoleBase
 {
     public static readonly SimpleRoleInfo RoleInfo =
@@ -15,7 +16,7 @@ public sealed class Bait : RoleBase
             20000,
             null,
             "ba",
-            "#00f7ff"
+            "#0ff"
         );
     public Bait(PlayerControl player)
     : base(
