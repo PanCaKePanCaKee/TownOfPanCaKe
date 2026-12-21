@@ -337,6 +337,7 @@ namespace TownOfPancake
                 return;
             }
 
+
             var action = args[1].ToLowerInvariant();
             var playerName = string.Join(" ", args.Skip(2));
             var target = AmongUsClient.Instance.allClients.ToArray().FirstOrDefault(client =>
