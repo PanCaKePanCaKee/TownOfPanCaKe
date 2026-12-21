@@ -17,16 +17,17 @@ namespace TownOfPancake
             Directory.CreateDirectory("TOP_DATA");
             if (!File.Exists(MOD_LIST_PATH)) File.Create(MOD_LIST_PATH).Close();
         }
-        public static void AddModeratorPlayer(InnerNet.ClientData player)
+        public static void AddModeratorPlayer(InnerNet.ClientData player, byte responseTarget)
         {
 
             if (!CheckModeratorList(player) && player.FriendCode != "")
             {
                 File.AppendAllText(MOD_LIST_PATH, $"{player.FriendCode},{player.PlayerName}\n");
-                Logger.SendInGame(string.Format(GetString("Message.AddedPlayerToModeratorList"), player.PlayerName));
+                Utils.SendMessage(string.Format(GetString("Command.mod_added"), player.PlayerName), responseTarget, "<#fa9a5a> Moderator Manager", false);
+
             }
         }
-        public static void RemoveModeratorPlayer(string playerName)
+        public static void RemoveModeratorPlayer(string playerName, byte responseTarget)
         {
             if (!File.Exists(MOD_LIST_PATH))
                 return;
@@ -43,6 +44,8 @@ namespace TownOfPancake
                 .ToArray();
 
             File.WriteAllLines(MOD_LIST_PATH, updatedLines);
+            Utils.SendMessage(string.Format(GetString("Command.mod_removed"), playerName), responseTarget, "<#fa9a5a> Moderator Manager", false);
+
         }
 
         public static bool CheckModeratorList(InnerNet.ClientData player)

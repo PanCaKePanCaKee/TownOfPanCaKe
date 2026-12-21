@@ -17,16 +17,16 @@ namespace TownOfPancake
             Directory.CreateDirectory("TOP_DATA");
             if (!File.Exists(ADMIN_LIST_PATH)) File.Create(ADMIN_LIST_PATH).Close();
         }
-        public static void AddAdminPlayer(InnerNet.ClientData player)
+        public static void AddAdminPlayer(InnerNet.ClientData player, byte responseTarget)
         {
 
             if (!CheckAdminList(player) && player.FriendCode != "")
             {
                 File.AppendAllText(ADMIN_LIST_PATH, $"{player.FriendCode},{player.PlayerName}\n");
-                Logger.SendInGame(string.Format(GetString("Message.AddedPlayerToAdminList"), player.PlayerName));
+                Utils.SendMessage(string.Format(GetString("Command.admin_added"), player.PlayerName), responseTarget, "<#fa9a5a> Admin Manager", false);
             }
         }
-        public static void RemoveAdminPlayer(string playerName)
+        public static void RemoveAdminPlayer(string playerName, byte responseTarget)
         {
             if (!File.Exists(ADMIN_LIST_PATH))
                 return;
@@ -43,6 +43,8 @@ namespace TownOfPancake
                 .ToArray();
 
             File.WriteAllLines(ADMIN_LIST_PATH, updatedLines);
+            Utils.SendMessage(string.Format(GetString("Command.admin_removed"), playerName), responseTarget, "<#fa9a5a> Admin Manager", false);
+
         }
 
         public static bool CheckAdminList(InnerNet.ClientData player)

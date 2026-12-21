@@ -17,16 +17,16 @@ namespace TownOfPancake
             Directory.CreateDirectory("TOP_DATA");
             if (!File.Exists(VIP_LIST_PATH)) File.Create(VIP_LIST_PATH).Close();
         }
-        public static void AddVipPlayer(InnerNet.ClientData player)
+        public static void AddVipPlayer(InnerNet.ClientData player, byte responseTarget)
         {
 
             if (!CheckVipList(player) && player.FriendCode != "")
             {
                 File.AppendAllText(VIP_LIST_PATH, $"{player.FriendCode},{player.PlayerName}\n");
-                Logger.SendInGame(string.Format(GetString("Message.AddedPlayerToVipList"), player.PlayerName));
+                Utils.SendMessage(string.Format(GetString("Command.vip_added"), player.PlayerName), responseTarget, "<#fa9a5a> Vip Manager", false);
             }
         }
-        public static void RemoveVipPlayer(string playerName)
+        public static void RemoveVipPlayer(string playerName, byte responseTarget)
         {
             if (!File.Exists(VIP_LIST_PATH))
                 return;
@@ -43,6 +43,8 @@ namespace TownOfPancake
                 .ToArray();
 
             File.WriteAllLines(VIP_LIST_PATH, updatedLines);
+            Utils.SendMessage(string.Format(GetString("Command.vip_removed"), playerName), responseTarget, "<#fa9a5a> Vip Manager", false);
+
         }
 
         public static bool CheckVipList(InnerNet.ClientData player)

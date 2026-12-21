@@ -582,6 +582,12 @@
 "Command.mod_invalid_name","Player not found","","","","",""
 "Command.admin_args","Usage: /admin <add/remove> <player name>","","","","",""
 "Command.admin_invalid_name","Player not found","","","","",""
+"Command.vip_added","Successfully added <#fa9a5a>{0}</color> to VIP list","","","","",""
+"Command.vip_removed","Successfully removed <#fa9a5a>{0}</color> from VIP list","","","","",""
+"Command.mod_added","Successfully added <#fa9a5a>{0}</color> to moderator list","","","","",""
+"Command.mod_removed","Successfully removed <#fa9a5a>{0}</color> from moderator list","","","","",""
+"Command.admin_added","Successfully added <#fa9a5a>{0}</color> to admin list","","","","",""
+"Command.admin_removed","Successfully removed <#fa9a5a>{0}</color> from admin list","","","","",""
 
 
 

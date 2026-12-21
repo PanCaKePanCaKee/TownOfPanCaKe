@@ -298,10 +298,16 @@ namespace TownOfPancake
 
             var action = args[1].ToLowerInvariant();
             var playerName = string.Join(" ", args.Skip(2));
+
+            var isPlayerId = byte.TryParse(playerName, out var playerId);
+
             var target = AmongUsClient.Instance.allClients.ToArray().FirstOrDefault(client =>
-                client.Character != null && client.Character.Data.PlayerName.Equals(
-                    playerName,
-                    StringComparison.OrdinalIgnoreCase));
+                client.Character != null &&
+                (isPlayerId
+                    ? client.Character.PlayerId == playerId
+                    : client.Character.Data.PlayerName.Equals(
+                        playerName,
+                        StringComparison.OrdinalIgnoreCase)));
 
             if (target == null)
             {
@@ -313,14 +319,14 @@ namespace TownOfPancake
             {
                 case "add":
                 case "a":
-                    VipManager.AddVipPlayer(target);
+                    VipManager.AddVipPlayer(target, responseTarget);
                     break;
 
                 case "delete":
                 case "remove":
                 case "del":
                 case "d":
-                    VipManager.RemoveVipPlayer(target.Character.Data.PlayerName);
+                    VipManager.RemoveVipPlayer(target.Character.Data.PlayerName, responseTarget);
                     break;
 
                 default:
@@ -340,10 +346,15 @@ namespace TownOfPancake
 
             var action = args[1].ToLowerInvariant();
             var playerName = string.Join(" ", args.Skip(2));
+            var isPlayerId = byte.TryParse(playerName, out var playerId);
+
             var target = AmongUsClient.Instance.allClients.ToArray().FirstOrDefault(client =>
-                client.Character != null && client.Character.Data.PlayerName.Equals(
-                    playerName,
-                    StringComparison.OrdinalIgnoreCase));
+                client.Character != null &&
+                (isPlayerId
+                    ? client.Character.PlayerId == playerId
+                    : client.Character.Data.PlayerName.Equals(
+                        playerName,
+                        StringComparison.OrdinalIgnoreCase)));
 
             if (target == null)
             {
@@ -355,14 +366,14 @@ namespace TownOfPancake
             {
                 case "add":
                 case "a":
-                    AdminManager.AddAdminPlayer(target);
+                    AdminManager.AddAdminPlayer(target, responseTarget);
                     break;
 
                 case "delete":
                 case "remove":
                 case "del":
                 case "d":
-                    AdminManager.RemoveAdminPlayer(target.Character.Data.PlayerName);
+                    AdminManager.RemoveAdminPlayer(target.Character.Data.PlayerName, responseTarget);
                     break;
 
                 default:
@@ -381,10 +392,15 @@ namespace TownOfPancake
 
             var action = args[1].ToLowerInvariant();
             var playerName = string.Join(" ", args.Skip(2));
+            var isPlayerId = byte.TryParse(playerName, out var playerId);
+
             var target = AmongUsClient.Instance.allClients.ToArray().FirstOrDefault(client =>
-                client.Character != null && client.Character.Data.PlayerName.Equals(
-                    playerName,
-                    StringComparison.OrdinalIgnoreCase));
+                client.Character != null &&
+                (isPlayerId
+                    ? client.Character.PlayerId == playerId
+                    : client.Character.Data.PlayerName.Equals(
+                        playerName,
+                        StringComparison.OrdinalIgnoreCase)));
 
             if (target == null)
             {
@@ -396,14 +412,14 @@ namespace TownOfPancake
             {
                 case "add":
                 case "a":
-                    ModeratorManager.AddModeratorPlayer(target);
+                    ModeratorManager.AddModeratorPlayer(target, responseTarget);
                     break;
 
                 case "delete":
                 case "remove":
                 case "del":
                 case "d":
-                    ModeratorManager.RemoveModeratorPlayer(target.Character.Data.PlayerName);
+                    ModeratorManager.RemoveModeratorPlayer(target.Character.Data.PlayerName, responseTarget);
                     break;
 
                 default:
