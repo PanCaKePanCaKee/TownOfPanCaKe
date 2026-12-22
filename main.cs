@@ -34,7 +34,7 @@ namespace TownOfPancake
         public static readonly string ForkId = "OriginalTOP";
         // Discordボタンを表示するか / Show Discord Button (Default: true)
         public static readonly bool ShowDiscordButton = true;
-        // Discordサーバーの招待リンク / Discord Server Invite URL (Default: https://discord.gg/W5ug6hXB9V)
+        // Discordサーバーの招待リンク / Discord Server Invite URL 
         public static readonly string DiscordInviteUrl = "https://discord.gg/6QxrTPGJp2";
         // ==========
         public const string OriginalForkId = "OriginalTOP"; // Don't Change The Value. / この値を変更しないでください。
@@ -250,7 +250,6 @@ namespace TownOfPancake
             {
                 try
                 {
-                    Logger.LogInfo($"Patching class: {type.FullName}");
                     new Harmony("com.townofpancake").CreateClassProcessor(type).Patch();
                 }
                 catch (Exception ex)
@@ -259,6 +258,7 @@ namespace TownOfPancake
                     throw;
                 }
             }
+
             Application.quitting += new Action(Utils.SaveNowLog);
         }
     }

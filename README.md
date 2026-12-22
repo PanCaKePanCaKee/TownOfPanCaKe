@@ -1531,7 +1531,7 @@ Mersenne Twister: Copyright (c) 2015 vpmedia [MIT License](https://raw.githubuse
 
 Translated with https://www.deepl.com<br>
 
-## Developers
+## Original TOH Developers
 - [EmptyBottle](https://github.com/tukasa0001) ([Twitter](https://twitter.com/XenonBottle))
 - [Tanakarina](https://github.com/tanakanira0118) <!--([Twitter](https://twitter.com/))-->
 - [Shu-](https://github.com/shu-TownofHost) ([Twitter](https://twitter.com/Shu_kundayo))
@@ -1545,5 +1545,7 @@ Translated with https://www.deepl.com<br>
 - [Masami](https://github.com/Masami4711) <!--([Twitter](https://twitter.com/))-->
 - [Juki](https://github.com/jukimaguro1) ([Twitter](https://twitter.com/jukimaguro_new))
 - [HYZE](https://github.com/Hyz-sui) ([Twitter](https://twitter.com/Hyze_suisui))
+
+
 
 Translated with https://www.deepl.com<br>

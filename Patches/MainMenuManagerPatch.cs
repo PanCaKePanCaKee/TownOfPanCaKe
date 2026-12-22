@@ -21,7 +21,7 @@ namespace TownOfPancake
             {
                 discordButton = CreateButton(
                     "DiscordButton",
-                    new(-1f, -1f, 1f),
+                    new(-2f, -1.5f, -0.5f),
                     new(88, 101, 242, byte.MaxValue),
                     new(148, 161, byte.MaxValue, byte.MaxValue),
                     () => Application.OpenURL(Main.DiscordInviteUrl),
@@ -34,7 +34,7 @@ namespace TownOfPancake
             {
                 gitHubButton = CreateButton(
                     "GitHubButton",
-                    new(1f, -1f, 1f),
+                    new(-2f, -2f, 0.5f),
                     new(153, 153, 153, byte.MaxValue),
                     new(209, 209, 209, byte.MaxValue),
                     () => Application.OpenURL("https://github.com/PanCaKePanCaKee/TownOfPanCaKe"),
@@ -111,6 +111,10 @@ namespace TownOfPancake
             {
                 CredentialsPatch.TohLogo.gameObject.SetActive(false);
             }
+            if (CredentialsPatch.TopBackground != null)
+            {
+                CredentialsPatch.TopBackground.gameObject.SetActive(false);
+            }
         }
         [HarmonyPatch(nameof(MainMenuManager.ResetScreen)), HarmonyPostfix]
         public static void ResetScreenPostfix()
@@ -119,7 +123,13 @@ namespace TownOfPancake
             {
                 CredentialsPatch.TohLogo.gameObject.SetActive(true);
             }
+            if (CredentialsPatch.TopBackground != null)
+            {
+                CredentialsPatch.TopBackground.gameObject.SetActive(true);
+            }
         }
+
+
         /* [HarmonyPatch(nameof(MainMenuManager.OpenOnlineMenu)), HarmonyPostfix]
               public static void FindGameButtonDisable(MainMenuManager __instance)
              {
