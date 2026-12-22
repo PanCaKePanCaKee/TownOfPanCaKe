@@ -38,5 +38,32 @@ namespace TownOfPancake
 
             return $"<color={RankColor}>{symbol}</color> ";
         }
+
+        public static void UpdateAllPlayerNames()
+        {
+            if (AmongUsClient.Instance == null || !AmongUsClient.Instance.AmHost)
+                return;
+
+            foreach (PlayerControl player in PlayerControl.AllPlayerControls)
+            {
+                if (player == null || player.Data == null)
+                    continue;
+
+                string originalName = player.Data.PlayerName;
+                string tag = GetRankTag(player);
+
+                if (string.IsNullOrEmpty(originalName))
+                    continue;
+
+                string cleanName = originalName;
+
+                // Avoid adding the same tag repeatedly.
+                cleanName = cleanName.Replace("⁂ ", "")
+                                     .Replace("⁑ ", "")
+                                     .Replace("✽ ", "");
+
+                player.RpcSetNameEx(tag + cleanName);
+            }
+        }
     }
 }
