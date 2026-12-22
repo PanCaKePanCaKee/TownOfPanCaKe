@@ -14,6 +14,8 @@ namespace TownOfPancake
     [HarmonyPatch]
     public static class CredentialsPatch
     {
+        public const int MenuForegroundRenderQueue = 4000;
+
         public static SpriteRenderer TohLogo { get; private set; }
         public static SpriteRenderer TopBackground { get; private set; }
 
@@ -195,15 +197,17 @@ namespace TownOfPancake
             {
                 amongUsLogo = GameObject.Find("LOGO-AU");
 
-                var maskedBlackScreen = __instance.gameModeButtons.transform.parent;
+                // Use the same parent as Town of Host.
+                var rightPanel = __instance.gameModeButtons.transform.parent;
 
                 // Town of Pancake logo
                 var logoObject = new GameObject("titleLogo_TOP");
                 var logoTransform = logoObject.transform;
 
                 TohLogo = logoObject.AddComponent<SpriteRenderer>();
-                logoTransform.parent = maskedBlackScreen;
-                logoTransform.localPosition = new Vector3(0f, 0.15f, 10f);
+
+                logoTransform.parent = rightPanel;
+                logoTransform.localPosition = new Vector3(0f, 0.15f, 1f);
                 logoTransform.localScale *= 1.2f;
 
                 TohLogo.sprite = Utils.LoadSprite(
@@ -211,22 +215,51 @@ namespace TownOfPancake
                     300f
                 );
 
+                TohLogo.sortingOrder = 2;
+
+                var logoMaterial = new Material(TohLogo.sharedMaterial);
+                logoMaterial.renderQueue = MenuForegroundRenderQueue;
+                TohLogo.material = logoMaterial;
+
                 // Top background
                 var backgroundObject = new GameObject("TopBackground");
                 var backgroundTransform = backgroundObject.transform;
 
                 TopBackground = backgroundObject.AddComponent<SpriteRenderer>();
-                backgroundTransform.parent = maskedBlackScreen;
-                backgroundTransform.localPosition = new Vector3(-0.27f, 0.06f, 0.9f);
-                backgroundTransform.localScale *= 1.8f;
+
+                backgroundTransform.parent = rightPanel;
+                backgroundTransform.localPosition = new Vector3(-0.23f, 0.06f, 1f);
+                backgroundTransform.localScale *= 1.9f;
+
+                var menuCamera = Camera.main;
+
+                if (menuCamera != null)
+                {
+                    var backgroundCameraSpacePosition =
+                        menuCamera.transform.InverseTransformPoint(backgroundTransform.position);
+
+                    backgroundCameraSpacePosition.z = menuCamera.nearClipPlane + 0.5f;
+
+                    backgroundTransform.position =
+                        menuCamera.transform.TransformPoint(backgroundCameraSpacePosition);
+                }
+                else
+                {
+                    Logger.Error("Main menu camera not found.", "UI");
+                }
+
+                // Keep background independent from the logo.
+                backgroundTransform.SetParent(__instance.transform, true);
 
                 TopBackground.sprite = Utils.LoadSprite(
                     "TownOfPancake.Resources.TopBackground.png",
                     300f
                 );
 
+                TopBackground.sortingOrder = 0;
+
                 // Hide account buttons
-                var accountButtons = maskedBlackScreen.Find("AccountButtons");
+                var accountButtons = rightPanel.Find("AccountButtons");
 
                 if (accountButtons != null)
                 {
@@ -239,15 +272,14 @@ namespace TownOfPancake
                 }
 
                 // Hide RightPanel frame without hiding its children
-                var rightPanel = GameObject.Find("RightPanel");
-                var rightPanelRenderer = rightPanel?.GetComponent<SpriteRenderer>();
+                var rightPanelRenderer = rightPanel.GetComponent<SpriteRenderer>();
 
                 if (rightPanelRenderer != null)
                 {
                     rightPanelRenderer.enabled = false;
                     Logger.Info("RightPanel frame hidden", "UI");
-
                 }
+
                 // Hide vanilla background
                 var backgroundTexture = GameObject.Find("BackgroundTexture");
 
@@ -258,12 +290,64 @@ namespace TownOfPancake
                 }
 
                 // Hide MaskedBlackScreen background without hiding its children
-                var maskedRenderer = maskedBlackScreen.GetComponent<SpriteRenderer>();
+                var maskedRenderer = rightPanel.GetComponent<SpriteRenderer>();
 
                 if (maskedRenderer != null)
                 {
                     maskedRenderer.enabled = false;
                     Logger.Info("MaskedBlackScreen background hidden", "UI");
+                }
+
+                if (menuCamera != null)
+                {
+                    var menuButtons = __instance.GetComponentsInChildren<PassiveButton>(true);
+                    var backgroundCameraDepth = menuCamera.nearClipPlane + 0.5f;
+                    var lowestSortingLayerValue = int.MaxValue;
+                    var backgroundSortingLayerId = TopBackground.sortingLayerID;
+
+                    foreach (var menuButton in menuButtons)
+                    {
+                        if (!menuButton.gameObject.activeInHierarchy)
+                        {
+                            continue;
+                        }
+
+                        foreach (var renderer in menuButton.GetComponentsInChildren<Renderer>(true))
+                        {
+                            if (!renderer.enabled || !renderer.gameObject.activeInHierarchy)
+                            {
+                                continue;
+                            }
+
+                            var cameraSpacePosition =
+                                menuCamera.transform.InverseTransformPoint(renderer.transform.position);
+
+                            backgroundCameraDepth = Mathf.Max(
+                                backgroundCameraDepth,
+                                cameraSpacePosition.z
+                            );
+
+                            var sortingLayerValue =
+                                SortingLayer.GetLayerValueFromID(renderer.sortingLayerID);
+
+                            if (sortingLayerValue < lowestSortingLayerValue)
+                            {
+                                lowestSortingLayerValue = sortingLayerValue;
+                                backgroundSortingLayerId = renderer.sortingLayerID;
+                            }
+                        }
+                    }
+
+                    var backgroundCameraSpacePosition =
+                        menuCamera.transform.InverseTransformPoint(backgroundTransform.position);
+
+                    backgroundCameraSpacePosition.z = backgroundCameraDepth + 7f;
+
+                    backgroundTransform.position =
+                        menuCamera.transform.TransformPoint(backgroundCameraSpacePosition);
+
+                    TopBackground.sortingLayerID = backgroundSortingLayerId;
+                    TopBackground.sortingOrder = 0;
                 }
             }
         }

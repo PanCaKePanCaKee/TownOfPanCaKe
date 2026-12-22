@@ -1,10 +1,9 @@
 using System;
 using System.IO;
 using System.Linq;
-using System.Text.RegularExpressions;
-using HarmonyLib;
 using TownOfPancake.Attributes;
 using static TownOfPancake.Translator;
+
 namespace TownOfPancake
 {
     public static class AdminManager
@@ -15,59 +14,91 @@ namespace TownOfPancake
         public static void Init()
         {
             Directory.CreateDirectory("TOP_DATA");
-            if (!File.Exists(ADMIN_LIST_PATH)) File.Create(ADMIN_LIST_PATH).Close();
+
+            if (!File.Exists(ADMIN_LIST_PATH))
+                File.Create(ADMIN_LIST_PATH).Close();
         }
+
         public static void AddAdminPlayer(InnerNet.ClientData player, byte responseTarget)
         {
+            if (player == null || string.IsNullOrEmpty(player.FriendCode))
+                return;
 
-            if (!CheckAdminList(player) && player.FriendCode != "")
+            if (!CheckAdminList(player))
             {
-                File.AppendAllText(ADMIN_LIST_PATH, $"{player.FriendCode},{player.PlayerName}\n");
-                Utils.SendMessage(string.Format(GetString("Command.admin_added"), player.PlayerName), responseTarget, "<#fa9a5a> Admin Manager", false);
+                File.AppendAllText(
+                    ADMIN_LIST_PATH,
+                    $"{player.FriendCode},{player.PlayerName}{Environment.NewLine}"
+                );
+
+                Utils.SendMessage(
+                    string.Format(GetString("Command.admin_added"), player.PlayerName),
+                    responseTarget,
+                    "<#fa9a5a> Admin Manager",
+                    false
+                );
             }
         }
-        public static void RemoveAdminPlayer(string playerName, byte responseTarget)
+
+        public static void RemoveAdminPlayer(InnerNet.ClientData player, byte responseTarget)
         {
+            if (player == null || string.IsNullOrEmpty(player.FriendCode))
+                return;
+
             if (!File.Exists(ADMIN_LIST_PATH))
                 return;
 
-            var lines = File.ReadAllLines(ADMIN_LIST_PATH);
-
-            var updatedLines = lines
+            var updatedLines = File.ReadAllLines(ADMIN_LIST_PATH)
                 .Where(line =>
                 {
-                    var parts = line.Split(',');
-                    return parts.Length < 2 ||
-                           !parts[1].Equals(playerName, StringComparison.OrdinalIgnoreCase);
+                    if (string.IsNullOrWhiteSpace(line))
+                        return false;
+
+                    string[] parts = line.Split(',');
+
+                    return parts.Length < 1 ||
+                           !parts[0].Equals(player.FriendCode, StringComparison.OrdinalIgnoreCase);
                 })
                 .ToArray();
 
             File.WriteAllLines(ADMIN_LIST_PATH, updatedLines);
-            Utils.SendMessage(string.Format(GetString("Command.admin_removed"), playerName), responseTarget, "<#fa9a5a> Admin Manager", false);
 
+            Utils.SendMessage(
+                string.Format(GetString("Command.admin_removed"), player.PlayerName),
+                responseTarget,
+                "<#fa9a5a> Admin Manager",
+                false
+            );
         }
 
         public static bool CheckAdminList(InnerNet.ClientData player)
         {
-            if (player == null || player?.FriendCode == "") return false;
+            if (player == null || string.IsNullOrEmpty(player.FriendCode))
+                return false;
+
             try
             {
-                Directory.CreateDirectory("TOP_DATA");
-                if (!File.Exists(ADMIN_LIST_PATH)) File.Create(ADMIN_LIST_PATH).Close();
-                using StreamReader sr = new(ADMIN_LIST_PATH);
-                string line;
-                while ((line = sr.ReadLine()) != null)
+                if (!File.Exists(ADMIN_LIST_PATH))
+                    return false;
+
+                foreach (string line in File.ReadAllLines(ADMIN_LIST_PATH))
                 {
-                    if (line == "") continue;
-                    if (player.FriendCode == line.Split(",")[0]) return true;
+                    if (string.IsNullOrWhiteSpace(line))
+                        continue;
+
+                    string[] parts = line.Split(',');
+
+                    if (parts.Length > 0 &&
+                        player.FriendCode.Equals(parts[0], StringComparison.OrdinalIgnoreCase))
+                        return true;
                 }
             }
             catch (Exception ex)
             {
                 Logger.Exception(ex, "CheckAdminList");
             }
+
             return false;
         }
     }
-
 }

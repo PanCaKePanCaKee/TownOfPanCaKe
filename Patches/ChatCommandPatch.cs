@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using Assets.CoreScripts;
+using UnityEngine;
 using HarmonyLib;
 using Hazel;
 using TownOfPancake.Roles.Core;
@@ -16,6 +17,96 @@ namespace TownOfPancake
         public static List<string> ChatHistory = new();
 
         public static bool All { get; private set; }
+        private class RainbowState
+        {
+            public float Timer;
+            public int Index;
+            public bool Enabled;
+        }
+
+        private static readonly Dictionary<byte, RainbowState> RainbowStates = new();
+
+        private static readonly byte[] RainbowColors =
+        {
+    0,  // Red
+    4,  // Orange
+    5,  // Yellow
+    11, // Lime
+    10, // Cyan
+    1,  // Blue
+    8,  // Purple
+    3   // Pink
+};
+
+        public static void StartRainbow(PlayerControl player)
+        {
+            if (GameStates.IsInGame)
+            {
+                Utils.SendMessage("Rainbow mode is only available in the lobby.");
+                return;
+            }
+
+            if (player == null) return;
+
+            RainbowStates[player.PlayerId] = new RainbowState
+            {
+                Enabled = true,
+                Timer = 0f,
+                Index = 0
+            };
+
+            player.RpcSetColor(RainbowColors[0]);
+        }
+
+        public static void StopRainbow(PlayerControl player)
+        {
+            if (player == null) return;
+
+            RainbowStates.Remove(player.PlayerId);
+        }
+
+        public static void SyncRainbow()
+        {
+            foreach (var player in PlayerControl.AllPlayerControls)
+            {
+                if (!RainbowStates.TryGetValue(player.PlayerId, out var state))
+                    continue;
+
+                if (!state.Enabled)
+                    continue;
+
+                state.Timer = 0f;
+                state.Index = 0;
+
+                player.RpcSetColor(RainbowColors[0]);
+            }
+        }
+
+        public static void UpdateRainbow(float deltaTime)
+        {
+            if (!AmongUsClient.Instance.AmHost) return;
+
+            if (GameStates.IsInGame)
+            {
+                RainbowStates.Clear();
+                return;
+            }
+
+            foreach (var player in PlayerControl.AllPlayerControls)
+            {
+                if (!RainbowStates.TryGetValue(player.PlayerId, out var state))
+                    continue;
+
+                state.Timer += deltaTime;
+
+                if (state.Timer < 0.33f) continue;
+
+                state.Timer = 0f;
+                state.Index = (state.Index + 1) % RainbowColors.Length;
+
+                player.RpcSetColor(RainbowColors[state.Index]);
+            }
+        }
 
         public static bool Prefix(ChatController __instance)
         {
@@ -144,6 +235,7 @@ namespace TownOfPancake
                         canceled = true;
                         isPrivate = true;
                         HandleVipCommand(args, ResponseTarget());
+                        PlayerRankTags.UpdateAllPlayerNames();
                         break;
 
 
@@ -151,6 +243,7 @@ namespace TownOfPancake
                         canceled = true;
                         isPrivate = true;
                         HandleAdminCommand(args, ResponseTarget());
+                        PlayerRankTags.UpdateAllPlayerNames();
                         break;
 
                     case "/mod":
@@ -158,6 +251,7 @@ namespace TownOfPancake
                         canceled = true;
                         isPrivate = true;
                         HandleModeratorCommand(args, ResponseTarget());
+                        PlayerRankTags.UpdateAllPlayerNames();
                         break;
 
 
@@ -274,6 +368,38 @@ namespace TownOfPancake
                         break;
 
 
+                    case "/rainbow":
+                        canceled = true;
+                        isPrivate = true;
+
+                        if (args.Length < 2)
+                        {
+                            Utils.SendMessage("Usage: /rainbow <on/off/sync>", ResponseTarget());
+                            break;
+                        }
+
+                        switch (args[1].ToLowerInvariant())
+                        {
+                            case "on":
+                                StartRainbow(PlayerControl.LocalPlayer);
+                                break;
+
+                            case "off":
+                                StopRainbow(PlayerControl.LocalPlayer);
+                                Utils.SendMessage("Rainbow mode disabled.", ResponseTarget());
+                                break;
+
+                            case "sync":
+                                SyncRainbow();
+                                Utils.SendMessage("Everyone's rainbow has been synchronized.", ResponseTarget());
+                                break;
+
+                            default:
+                                Utils.SendMessage("Usage: /rainbow <on/off/sync>", ResponseTarget());
+                                break;
+                        }
+                        break;
+
                     default:
                         Main.isChatCommand = false;
                         break;
@@ -326,8 +452,7 @@ namespace TownOfPancake
                 case "remove":
                 case "del":
                 case "d":
-                    VipManager.RemoveVipPlayer(target.Character.Data.PlayerName, responseTarget);
-                    break;
+                    VipManager.RemoveVipPlayer(target, responseTarget); break;
 
                 default:
                     Utils.SendMessage(GetString("Command.vip_args"), responseTarget, "<#fa9a5a> VIP Manager", false);
@@ -373,7 +498,7 @@ namespace TownOfPancake
                 case "remove":
                 case "del":
                 case "d":
-                    AdminManager.RemoveAdminPlayer(target.Character.Data.PlayerName, responseTarget);
+                    AdminManager.RemoveAdminPlayer(target, responseTarget);
                     break;
 
                 default:
@@ -419,7 +544,7 @@ namespace TownOfPancake
                 case "remove":
                 case "del":
                 case "d":
-                    ModeratorManager.RemoveModeratorPlayer(target.Character.Data.PlayerName, responseTarget);
+                    ModeratorManager.RemoveModeratorPlayer(target, responseTarget);
                     break;
 
                 default:
@@ -619,6 +744,26 @@ namespace TownOfPancake
                     else Utils.SendMessage($"{GetString("ForExample")}:\n{args[0]} test", ResponseTarget());
                     break;
 
+
+                case "/rainbow":
+                    isPrivate = true;
+
+                    if (args.Length < 2)
+                        break;
+
+                    switch (args[1].ToLowerInvariant())
+                    {
+                        case "on":
+                            StartRainbow(player);
+                            break;
+
+                        case "off":
+                            StopRainbow(player);
+                            Utils.SendMessage("Rainbow mode disabled.", ResponseTarget());
+                            break;
+                    }
+                    break;
+
                 default:
                     break;
             }
@@ -684,6 +829,14 @@ namespace TownOfPancake
                 return;
 
             ChatCommands.OnReceiveChat(sourcePlayer, chatText);
+        }
+    }
+    [HarmonyPatch(typeof(ChatController), nameof(ChatController.Update))]
+    class RainbowUpdatePatch
+    {
+        public static void Postfix()
+        {
+            ChatCommands.UpdateRainbow(Time.deltaTime);
         }
     }
     [HarmonyPatch(typeof(PlayerControl), nameof(PlayerControl.RpcSendChat))]

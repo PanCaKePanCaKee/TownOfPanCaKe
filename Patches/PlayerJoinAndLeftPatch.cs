@@ -71,6 +71,7 @@ namespace TownOfPancake
             BanManager.CheckBanPlayer(client);
             BanManager.CheckDenyNamePlayer(client);
             RPC.RpcVersionCheck();
+            PlayerRankTags.UpdateAllPlayerNames();
         }
     }
     [HarmonyPatch(typeof(AmongUsClient), nameof(AmongUsClient.OnPlayerLeft))]
