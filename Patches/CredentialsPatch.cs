@@ -19,6 +19,8 @@ namespace TownOfPancake
         public static SpriteRenderer TohLogo { get; private set; }
         public static SpriteRenderer TopBackground { get; private set; }
 
+        public static SpriteRenderer TopInfoBackground { get; private set; }
+
         private static TextMeshPro pingTrackerCredential = null;
         private static AspectPosition pingTrackerCredentialAspectPos = null;
 
@@ -308,16 +310,12 @@ namespace TownOfPancake
                     foreach (var menuButton in menuButtons)
                     {
                         if (!menuButton.gameObject.activeInHierarchy)
-                        {
                             continue;
-                        }
 
                         foreach (var renderer in menuButton.GetComponentsInChildren<Renderer>(true))
                         {
                             if (!renderer.enabled || !renderer.gameObject.activeInHierarchy)
-                            {
                                 continue;
-                            }
 
                             var cameraSpacePosition =
                                 menuCamera.transform.InverseTransformPoint(renderer.transform.position);
@@ -349,7 +347,35 @@ namespace TownOfPancake
                     TopBackground.sortingLayerID = backgroundSortingLayerId;
                     TopBackground.sortingOrder = 0;
                 }
+
+                // Top Info background
+                var topInfoBackgroundObject = new GameObject("TopInfoBackground");
+                var topInfoBackgroundTransform = topInfoBackgroundObject.transform;
+
+                topInfoBackgroundTransform.SetParent(__instance.transform, false);
+                topInfoBackgroundTransform.localPosition = backgroundTransform.localPosition;
+                topInfoBackgroundTransform.localRotation = backgroundTransform.localRotation;
+                topInfoBackgroundTransform.localScale = new Vector3(1f, 2f, 1f);
+                TopInfoBackground = topInfoBackgroundObject.AddComponent<SpriteRenderer>();
+
+                TopInfoBackground.sprite = Sprite.Create(
+                    Texture2D.whiteTexture,
+                    new Rect(0, 0, 1, 1),
+                    new Vector2(0.1505f, 0.505f),
+                    1f
+                );
+
+                TopInfoBackground.color = new Color(0f, 0f, 0f, 0.5f);
+                TopInfoBackground.drawMode = SpriteDrawMode.Sliced;
+                TopInfoBackground.size = new Vector2(10f, 6f);
+
+                TopInfoBackground.sortingLayerID = TopBackground.sortingLayerID;
+                TopInfoBackground.sortingOrder = TopBackground.sortingOrder + 1;
+
+                TopInfoBackground.gameObject.SetActive(false);
             }
         }
+
     }
+
 }

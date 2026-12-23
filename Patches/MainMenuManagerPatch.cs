@@ -14,23 +14,17 @@ namespace TownOfPancake
         private static SimpleButton gitHubButton;
         private static SimpleButton topInfoButton;
 
+        private static bool topInfoMenuOpen;
+
         [HarmonyPatch(nameof(MainMenuManager.Start))]
         [HarmonyPostfix]
         [HarmonyPriority(Priority.Normal)]
         public static void StartPostfix(MainMenuManager __instance)
         {
-            Transform creditsButton = null;
+            Transform root = __instance.transform.root;
+            Transform creditsButton = FindTransform(root, "CreditsButton");
 
-            foreach (var transform in __instance.transform.root.GetComponentsInChildren<Transform>(true))
-            {
-                if (transform.name == "CreditsButton")
-                {
-                    creditsButton = transform;
-                    break;
-                }
-            }
-
-            RemoveVanillaElements(creditsButton);
+            RemoveVanillaElements(__instance, creditsButton);
 
             SimpleButton.SetBase(__instance.quitButton);
 
@@ -46,10 +40,7 @@ namespace TownOfPancake
                     position,
                     new(255, 173, 117, byte.MaxValue),
                     new(255, 200, 160, byte.MaxValue),
-                    () =>
-                    {
-                        // TODO: Add TOP Info action.
-                    },
+                    OpenTopInfoMenu,
                     "TOP Info",
                     scale,
                     parent: parent
@@ -101,24 +92,62 @@ namespace TownOfPancake
                 );
             }
 
+            // Initial TOP Info menu state.
+            CloseTopInfoMenu();
+
 #if RELEASE
             var howToPlayButton = __instance.howToPlayButton;
             var freeplayButton = howToPlayButton.transform.parent.Find("FreePlayButton");
 
             if (freeplayButton != null)
-            {
                 freeplayButton.gameObject.SetActive(false);
-            }
 
             howToPlayButton.transform.SetLocalX(0);
 #endif
         }
 
-        private static void RemoveVanillaElements(Transform creditsButton)
+        private static Transform FindTransform(Transform root, string name)
         {
-            // Hide the vanilla RightPanel frame.
-            var rightPanel = GameObject.Find("RightPanel");
+            if (root == null)
+                return null;
 
+            foreach (var transform in root.GetComponentsInChildren<Transform>(true))
+            {
+                if (transform.name == name)
+                    return transform;
+            }
+
+            return null;
+        }
+
+        private static void RemoveVanillaElements(
+            MainMenuManager instance,
+            Transform creditsButton = null)
+        {
+            if (instance == null)
+                return;
+
+            Transform root = instance.transform.root;
+
+            // Find MainUI inside this MainMenuManager hierarchy.
+            Transform mainUI = FindTransform(root, "MainUI");
+
+            if (mainUI == null)
+            {
+                Debug.LogWarning("[TownOfPancake] Could not find MainUI.");
+            }
+
+            // Find the RightPanel belonging to this MainUI.
+            Transform rightPanel = mainUI != null
+                ? mainUI.Find("AspectScaler/RightPanel")
+                : null;
+
+            if (rightPanel == null)
+            {
+                Debug.LogWarning("[TownOfPancake] Could not find MainUI/AspectScaler/RightPanel.");
+            }
+
+            // Hide the vanilla RightPanel frame.
             if (rightPanel != null)
             {
                 var renderer = rightPanel.GetComponent<SpriteRenderer>();
@@ -127,34 +156,41 @@ namespace TownOfPancake
                     renderer.enabled = false;
             }
 
-            // Hide ScreenCover visuals.
-            var screenCover = rightPanel != null
-                ? rightPanel.transform.Find("ScreenCover")
+            // Hide ScreenCover visuals without disabling its GameObject.
+            Transform screenCover = rightPanel != null
+                ? rightPanel.Find("ScreenCover")
                 : null;
 
             if (screenCover != null)
             {
-                foreach (var renderer in screenCover.GetComponentsInChildren<Renderer>(true))
-                    renderer.enabled = false;
+                DisableVisualComponents(screenCover);
             }
 
             // Hide the vanilla MainUI tint.
-            var mainUI = GameObject.Find("MainUI");
-
-            var tint = mainUI != null
-                ? mainUI.transform.Find("Tint")
+            Transform tint = mainUI != null
+                ? mainUI.Find("Tint")
                 : null;
 
             if (tint != null)
+            {
                 tint.gameObject.SetActive(false);
+            }
 
-            // Hide the confirmed vanilla submenu elements.
-            var maskedBlackScreen = mainUI != null
-                ? mainUI.transform.Find("AspectScaler/RightPanel/MaskedBlackScreen")
+            // Find the vanilla submenu elements.
+            Transform maskedBlackScreen = rightPanel != null
+                ? rightPanel.Find("MaskedBlackScreen")
                 : null;
 
-            if (maskedBlackScreen != null)
+            if (maskedBlackScreen == null)
             {
+                Debug.LogWarning(
+                    "[TownOfPancake] Could not find MainUI/AspectScaler/RightPanel/MaskedBlackScreen."
+                );
+            }
+            else
+            {
+                // Only hide these specific elements.
+                // Their GameObjects and parent groups remain active.
                 string[] paths =
                 {
                     "GameModeButtons/Divider",
@@ -165,22 +201,39 @@ namespace TownOfPancake
 
                 foreach (string path in paths)
                 {
-                    var target = maskedBlackScreen.Find(path);
+                    Transform target = maskedBlackScreen.Find(path);
 
                     if (target == null)
+                    {
+                        Debug.LogWarning(
+                            $"[TownOfPancake] Could not find vanilla UI element: {path}"
+                        );
+
                         continue;
+                    }
 
-                    foreach (var renderer in target.GetComponentsInChildren<Renderer>(true))
-                        renderer.enabled = false;
-
-                    foreach (var graphic in target.GetComponentsInChildren<Graphic>(true))
-                        graphic.enabled = false;
+                    DisableVisualComponents(target);
                 }
             }
 
             // Hide the vanilla Credits button.
+            if (creditsButton == null)
+                creditsButton = FindTransform(root, "CreditsButton");
+
             if (creditsButton != null)
                 creditsButton.gameObject.SetActive(false);
+        }
+
+        private static void DisableVisualComponents(Transform target)
+        {
+            if (target == null)
+                return;
+
+            foreach (var renderer in target.GetComponentsInChildren<Renderer>(true))
+                renderer.enabled = false;
+
+            foreach (var graphic in target.GetComponentsInChildren<Graphic>(true))
+                graphic.enabled = false;
         }
 
         private static SimpleButton CreateButton(
@@ -231,19 +284,70 @@ namespace TownOfPancake
         [HarmonyPatch(nameof(MainMenuManager.OpenAccountMenu))]
         [HarmonyPatch(nameof(MainMenuManager.OpenCredits))]
         [HarmonyPostfix]
-        public static void OpenMenuPostfix()
+        public static void OpenMenuPostfix(MainMenuManager __instance)
         {
+            CloseTopInfoMenu();
+
             if (CredentialsPatch.TohLogo != null)
                 CredentialsPatch.TohLogo.gameObject.SetActive(false);
+
+            RemoveVanillaElements(__instance);
         }
 
-        // Restore the logo when the menu resets.
+        // Reapply hidden vanilla elements when the menu resets.
         [HarmonyPatch(nameof(MainMenuManager.ResetScreen))]
         [HarmonyPostfix]
-        public static void ResetScreenPostfix()
+        public static void ResetScreenPostfix(MainMenuManager __instance)
         {
+            CloseTopInfoMenu();
+
+            if (CredentialsPatch.TohLogo != null)
+                CredentialsPatch.TohLogo.gameObject.SetActive(false);
+
+            if (CredentialsPatch.TopBackground != null)
+                CredentialsPatch.TopBackground.gameObject.SetActive(true);
+
+            RemoveVanillaElements(__instance);
+        }
+
+        public static void OpenTopInfoMenu()
+        {
+            if (topInfoMenuOpen)
+            {
+                CloseTopInfoMenu();
+                return;
+            }
+
+            topInfoMenuOpen = true;
+
             if (CredentialsPatch.TohLogo != null)
                 CredentialsPatch.TohLogo.gameObject.SetActive(true);
+
+            if (CredentialsPatch.TopInfoBackground != null)
+                CredentialsPatch.TopInfoBackground.gameObject.SetActive(true);
+
+            if (!SimpleButton.IsNullOrDestroyed(discordButton))
+                discordButton.Button.gameObject.SetActive(true);
+
+            if (!SimpleButton.IsNullOrDestroyed(gitHubButton))
+                gitHubButton.Button.gameObject.SetActive(true);
+        }
+
+        public static void CloseTopInfoMenu()
+        {
+            topInfoMenuOpen = false;
+
+            if (CredentialsPatch.TohLogo != null)
+                CredentialsPatch.TohLogo.gameObject.SetActive(false);
+
+            if (CredentialsPatch.TopInfoBackground != null)
+                CredentialsPatch.TopInfoBackground.gameObject.SetActive(false);
+
+            if (!SimpleButton.IsNullOrDestroyed(discordButton))
+                discordButton.Button.gameObject.SetActive(false);
+
+            if (!SimpleButton.IsNullOrDestroyed(gitHubButton))
+                gitHubButton.Button.gameObject.SetActive(false);
         }
     }
 }
