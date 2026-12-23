@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using HarmonyLib;
 using UnityEngine;
@@ -8,8 +7,6 @@ namespace TownOfPancake;
 [HarmonyPatch(typeof(HudManager), nameof(HudManager.Update))]
 public static class Zoom
 {
-    private static bool ResetButtons;
-
     private const float DefaultZoom = 3.0f;
     private const float MinZoom = 3.0f;
     private const float MaxZoom = 18.0f;
@@ -23,23 +20,32 @@ public static class Zoom
 
     public static void Postfix()
     {
-        if (Camera.main == null || PlayerControl.LocalPlayer == null)
-            return;
-
-        bool canZoom =
-            (GameStates.IsInGame && !GameStates.IsMeeting &&
-             PlayerControl.LocalPlayer.Data.IsDead)
-            || GameStates.IsLobby;
-
-        if (!canZoom)
+        if (Camera.main == null)
         {
-            TargetZoom = DefaultZoom;
-            SetZoomSize(reset: true);
+            ResetLobbyScale();
             return;
         }
 
-        if (Camera.main.orthographicSize > DefaultZoom)
-            ResetButtons = true;
+        if (PlayerControl.LocalPlayer == null)
+        {
+            ResetZoom();
+            return;
+        }
+
+        bool canZoom =
+            PlayerControl.LocalPlayer.CanMove &&
+            (
+                (GameStates.IsInGame &&
+                 !GameStates.IsMeeting &&
+                 PlayerControl.LocalPlayer.Data.IsDead)
+                || GameStates.IsLobby
+            );
+
+        if (!canZoom)
+        {
+            ResetZoom();
+            return;
+        }
 
         if (Input.mouseScrollDelta.y > 0)
             TargetZoom = Mathf.Max(MinZoom, TargetZoom / ZoomStep);
@@ -52,22 +58,42 @@ public static class Zoom
 
         float zoomFactor = 1f - Mathf.Exp(-ZoomSpeed * Time.deltaTime);
 
-        Camera.main.orthographicSize = Mathf.Lerp(
+        float newZoom = Mathf.Lerp(
             Camera.main.orthographicSize,
             TargetZoom,
             zoomFactor
         );
 
-        if (HudManager.Instance?.UICamera != null)
-        {
-            HudManager.Instance.UICamera.orthographicSize =
-                Camera.main.orthographicSize;
-        }
+        ApplyZoom(newZoom);
 
         if (GameStates.IsLobby)
             UpdateLobbyScale();
+    }
 
+    private static void ApplyZoom(float size)
+    {
+        if (Camera.main != null)
+            Camera.main.orthographicSize = size;
+
+        if (HudManager.Instance?.UICamera != null)
+            HudManager.Instance.UICamera.orthographicSize = size;
+
+        ReanchorHud();
         UpdateShadowQuad();
+    }
+
+    private static void ReanchorHud()
+    {
+        if (HudManager.Instance == null)
+            return;
+
+        var aspects = HudManager.Instance.GetComponentsInChildren<AspectPosition>(true);
+
+        foreach (var aspect in aspects)
+        {
+            if (aspect != null)
+                aspect.AdjustPosition();
+        }
     }
 
     private static void SaveScale(Transform target)
@@ -78,7 +104,7 @@ public static class Zoom
 
     private static void UpdateLobbyScale()
     {
-        if (GameStartManager.Instance == null)
+        if (GameStartManager.Instance == null || Camera.main == null)
             return;
 
         var manager = GameStartManager.Instance;
@@ -110,51 +136,23 @@ public static class Zoom
     {
         DestroyableSingleton<HudManager>.Instance?.ShadowQuad?.gameObject
             ?.SetActive(
-                Mathf.Approximately(Camera.main.orthographicSize, DefaultZoom)
+                Camera.main != null
+                && Camera.main.orthographicSize < 3.1f
+                && PlayerControl.LocalPlayer != null
                 && PlayerControl.LocalPlayer.IsAlive()
             );
     }
 
-    private static void SetZoomSize(bool reset = false)
+    private static void ResetZoom()
     {
-        if (reset)
-        {
-            TargetZoom = DefaultZoom;
+        TargetZoom = DefaultZoom;
 
-            Camera.main.orthographicSize = DefaultZoom;
-
-            if (HudManager.Instance?.UICamera != null)
-                HudManager.Instance.UICamera.orthographicSize = DefaultZoom;
-
-            if (HudManager.Instance?.Chat != null)
-                HudManager.Instance.Chat.transform.localScale = Vector3.one;
-
-            if (GameStates.IsMeeting && MeetingHud.Instance != null)
-                MeetingHud.Instance.transform.localScale = Vector3.one;
-
-            ResetLobbyScale();
-        }
-
-        UpdateShadowQuad();
-
-        if (ResetButtons)
-        {
-            ResolutionManager.ResolutionChanged.Invoke(
-                (float)Screen.width / Screen.height,
-                Screen.width,
-                Screen.height,
-                Screen.fullScreen
-            );
-
-            ResetButtons = false;
-        }
+        ApplyZoom(DefaultZoom);
+        ResetLobbyScale();
     }
 
     public static void OnFixedUpdate()
     {
-        if (Camera.main == null || PlayerControl.LocalPlayer == null)
-            return;
-
         UpdateShadowQuad();
     }
 }
