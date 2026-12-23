@@ -1,25 +1,9 @@
+
 # Town of PanCaKe
 
-[![TownOfPancake-Title](./Images/TownOfPancake-Title.png)](https://youtu.be/IGguGyq_F-c)
 
-<p align="center"><a href="https://github.com/tukasa0001/TownOfPancake/releases/"><img src="https://badgen.net/github/release/tukasa0001/TownOfPancake"></a></p>
 
-この README は英語版です。<br>
-! We are not good at English, so if you have difficulty in making out the translation, please translate the Japanese README into English. !<br>
 
-## Regarding this mod
-
-This mod is not affiliated with Among Us or Innersloth LLC, and the content contained therein is not endorsed or otherwise sponsored by Innersloth LLC. Portions of the materials contained herein are property of Innersloth LLC. © Innersloth LLC.
-
-[![Discord](./Images/TownOfPancake-Discord.png)](https://discord.gg/W5ug6hXB9V)
-
-## Releases
-
-AmongUs Version: **17.0.0**
-
-**Latest Version: [Here](https://github.com/tukasa0001/TownOfPancake/releases/latest)**
-
-Old Versions: [Here](https://github.com/tukasa0001/TownOfPancake/releases)
 
 ## Features
 
@@ -40,7 +24,6 @@ Note that if a player other than the host plays with this mod installed, the fol
 ## Announcements
 - Sheriff, Arsonist, Jackal, and other roles can close doors, but please don't use it because the system can't limit it.
 - The dead player chat can be seen when exile screen by anti blackout, but this is not a bug.
-- The "Confirm Ejects" option will not work if any of the following roles are enabled: Sheriff, Arsonist, Jackal, PlagueDoctor.
 - When more than about 9 players join a lobby, sometimes particular players may get disconnected.To address this issue, we have added an optional countermeasure function on a trial basis. <b>Please Turn ON only when disconnections occurs. </b>
 - The folder for log output has been changed. To see where they are saved, select Open Log Folder from the TOP settings screen.
 - Successful completion is now automatically saved in the log folder.
@@ -86,11 +69,9 @@ You can execute chat commands by typing in chat.
 | /dis <crewmate/impostor>                    | Ending the match as a Crewmate/Impostor severance |
 | /messagewait <sec><br>/mw <sec>             | Set message send interval                         |
 | /help<br>/h                                 | Show command description                          |
-| /help roles <role><br>/help r <role>        | Show role description                             |
-| /help addons <add-ons><br>/help a <add-ons> | Show add-on description                           |
-| /help modes <mode><br>/help m <mode>        | Show mode description                             |
-| /hidename <string><br>/hn <string>          | Rename code concealment string                    |
-| /say <string>                               | Make an announcement as a host                    |
+| /roles <role><br>/r <role>        | Show role list                      |
+| /role [rolename]								| Show role inf
+| /say <string>                     			          | Make an announcement as a host                    |
 
 #### MOD Client Only
 | Command        | Function                    |
@@ -103,9 +84,6 @@ You can execute chat commands by typing in chat.
 | --------------------------- | --------------------------------------- |
 | /lastresult<br>/l           | Show game result                        |
 | /killlog<br>/kl             | Show kill log                           |
-| /now<br>/n                  | Show active settings                    |
-| /now roles<br>/n r          | Show active roles settings              |
-| /help now<br>/help n        | Show active setting descriptions        |
 | /template <tag><br>/t <tag> | Show template text corresponding to tag |
 | /myrole<br>/m               | Display a description of your role      |
 
@@ -271,7 +249,6 @@ File outputs by `Alt`+`L` are stored in `./TOP_DATA/OptionOutputs` as `Preset{pr
 - [Arsonist](#arsonist)
 - [Egoist](#egoist)
 - [Executioner](#executioner)
-- [Jackal](#jackal)
 - [Jester](#jester)
 - [Opportunist](#opportunist)
 - [PlagueDoctor](#plaguedoctor)
@@ -826,9 +803,7 @@ Killing Crewmates will result in suicide. <br>
 | ┣ Sheriff Can Kill [Arsonist](#arsonist)                            |
 | ┣ Sheriff Can Kill [Egoist](#egoist)                                |
 | ┣ Sheriff Can Kill [SchrodingerCat](#schrodingercat) In Team Egoist |
-| ┣ Sheriff Can Kill [Executioner](#executioner)                      |
-| ┣ Sheriff Can Kill [Jackal](#jackal)                                |
-| ┗ Sheriff Can Kill [SchrodingerCat](#schrodingercat) In Team Jackal |
+| ┗  Sheriff Can Kill [Executioner](#executioner)                      |                            
 
 ### Snitch
 
@@ -981,28 +956,6 @@ If the target is a [Jester](#jester), they will win an additional victory with t
 | Executioner Can Target Neutral Murderer |
 | Role After Target Dies                  |
 
-### Jackal
-
-Team : Neutral(Jackal)<br>
-Basis : Impostor<br>
-Count : Jackal<br>
-Victory Condition : Annihilate all Imposters and the number of Jackal teams must equal or exceed the number of crew members<br>
-Create by 空き瓶/EmptyBottle<br>
-
-The Jackal is part of an extra team, that tries to eliminate all the other players.<br>
-The Jackal has no tasks and can kill Impostors, Crewmates and Neutrals.<br>
-
-The team Jackal enables multiple new outcomes of the game, listing some examples here:<br>
-- The Impostors could be eliminated and then the crew plays against the team Jackal.<br>
-- The Crew could be eliminated, then the Team Jackal fight against the Impostors (The Crew can still make a task win in this scenario)<br>
-
-
-If both Impostors and Jackals are in the game, the game continues even if all Crewmates are dead. <br>
-Crewmates may still win in this case by completing their tasks. Jackal and Impostor have to kill each other.<br>
-
-・In the case of 1 Impo & Jackal, even if it is banished by vote, it will be displayed as No one was banished<br>
-  It is not a bug that is displayed like this as a countermeasure against blackout.<br>
-・ Auto mute is removed when impo is hung<br>
 
 ### Game Options
 
@@ -1515,7 +1468,7 @@ If the client language is English, this option is meaningless unless `Force Japa
 
 ## Credits
 
-More tips to modding and [BountyHunter](#bountyhunter),[Mafia](#mafia),[Vampire](#vampire),[Witch](#witch),[Bait](#bait),[Mayor](#mayor),[Sheriff](#sheriff),[Snitch](#snitch),[Lighter](#lighter),[Seer](#seer),[Jackal](#jackal) idea by [The Other Roles](https://github.com/TheOtherRolesAU/TheOtherRoles)<br>
+More tips to modding and [BountyHunter](#bountyhunter),[Mafia](#mafia),[Vampire](#vampire),[Witch](#witch),[Bait](#bait),[Mayor](#mayor),[Sheriff](#sheriff),[Snitch](#snitch),[Lighter](#lighter),[Seer](#seer), <br>idea by [The Other Roles](https://github.com/TheOtherRolesAU/TheOtherRoles)<br>
 [Opportunist](#opportunist),[Watcher](#watcher),[Neko-Kabocha](#neko-kabocha),[PlagueDoctor](#plaguedoctor) original idea by [The Other Roles: GM Edition](https://github.com/yukinogatari/TheOtherRoles-GM)<br>
 [SchrodingerCat](#schrodingercat),[EvilTracker](#eviltracker),[EvilHacker](#evilhacker) idea by [The Other Roles: GM Haoming Edition](https://github.com/haoming37/TheOtherRoles-GM-Haoming)<br>
 [Doctor](#doctor) and [Sniper](#sniper) original idea by [Nebula on the Ship](https://github.com/Dolly1016/Nebula)<br>
@@ -1547,5 +1500,7 @@ Translated with https://www.deepl.com<br>
 - [HYZE](https://github.com/Hyz-sui) ([Twitter](https://twitter.com/Hyze_suisui))
 
 
+<center> This mod is not affiliated with Among Us or Innersloth LLC, and the content contained therein is not endorsed or otherwise sponsored by Innersloth LLC. Portions of the materials contained herein are property of Innersloth LLC. © Innersloth LLC.
 
-Translated with https://www.deepl.com<br>
+
+
