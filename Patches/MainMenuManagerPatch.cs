@@ -60,7 +60,7 @@ namespace TownOfPancake
             {
                 discordButton = CreateButton(
                     "DiscordButton",
-                    new(0f, -2.5f, 1f),
+                    new(0f, -3.57f, 1f),
                     new(88, 101, 242, byte.MaxValue),
                     new(148, 161, byte.MaxValue, byte.MaxValue),
                     () => Application.OpenURL(Main.DiscordInviteUrl),
@@ -73,7 +73,7 @@ namespace TownOfPancake
             {
                 gitHubButton = CreateButton(
                     "GitHubButton",
-                    new(2f, -2.5f, 1f),
+                    new(2f, -3.57f, 1f),
                     new(153, 153, 153, byte.MaxValue),
                     new(209, 209, 209, byte.MaxValue),
                     () => Application.OpenURL(
@@ -87,7 +87,7 @@ namespace TownOfPancake
             {
                 UpdateButton = CreateButton(
                     "UpdateButton",
-                    new(-2f, -2.5f, 0.1f),
+                    new(-2f, -3.57f, 0.1f),
                     new(0, 202, 255, byte.MaxValue),
                     new(60, 255, 255, byte.MaxValue),
                     () =>

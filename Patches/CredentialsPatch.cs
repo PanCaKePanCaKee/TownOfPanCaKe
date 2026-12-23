@@ -209,11 +209,11 @@ namespace TownOfPancake
                 TohLogo = logoObject.AddComponent<SpriteRenderer>();
 
                 logoTransform.parent = rightPanel;
-                logoTransform.localPosition = new Vector3(0f, 0.15f, 1f);
+                logoTransform.localPosition = new Vector3(0.049f, 0.43f, 1f);
                 logoTransform.localScale *= 1.2f;
 
                 TohLogo.sprite = Utils.LoadSprite(
-                    "TownOfPancake.Resources.TownOfHost-Logo.png",
+                    "TownOfPancake.Resources.TownOfPanCaKeLogo.png",
                     300f
                 );
 

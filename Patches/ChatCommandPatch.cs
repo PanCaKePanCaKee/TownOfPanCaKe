@@ -72,15 +72,27 @@ namespace TownOfPancake
             4   // Brown
         };
 
-        private static byte[] GetRainbowColors(byte type)
+        private static readonly byte[] PinkRainbowColors =
         {
-            return type switch
-            {
-                1 => MonoRainbowColors,
-                2 => AllRainbowColors,
-                _ => RainbowColors
-            };
-        }
+
+        8,  // Purple
+        8,  // Purple
+        3, // Pink
+        3, // Pink
+        13, // Ros
+        13, // Rose
+        3, // Pink
+        3  // Pink
+
+        };
+
+        private static byte[] GetRainbowColors(byte type) => type switch
+        {
+            1 => MonoRainbowColors,
+            2 => AllRainbowColors,
+            3 => PinkRainbowColors,
+            _ => RainbowColors
+        };
 
         public static void StartRainbow(PlayerControl player, byte type)
         {
@@ -528,6 +540,11 @@ namespace TownOfPancake
                                 Utils.SendMessage("All rainbow mode enabled.", ResponseTarget());
                                 break;
 
+                            case "pink":
+                                StartRainbow(PlayerControl.LocalPlayer, 3);
+                                Utils.SendMessage("Pink rainbow mode enabled.", ResponseTarget());
+                                break;
+
                             default:
                                 Utils.SendMessage("Usage: /rainbow <on/off/sync/default/mono/all>", ResponseTarget());
                                 break;
@@ -944,6 +961,10 @@ namespace TownOfPancake
                         case "all":
                             StartRainbow(player, 2);
                             Utils.SendMessage("All rainbow mode enabled.", ResponseTarget());
+                            break;
+                        case "pink":
+                            StartRainbow(player, 3);
+                            Utils.SendMessage("Pink rainbow mode enabled.", ResponseTarget());
                             break;
 
                         default:
