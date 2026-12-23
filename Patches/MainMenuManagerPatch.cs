@@ -15,12 +15,18 @@ namespace TownOfPancake
         private static SimpleButton topInfoButton;
 
         private static bool topInfoMenuOpen;
+        private static MainMenuManager mainMenuInstance;
 
         [HarmonyPatch(nameof(MainMenuManager.Start))]
         [HarmonyPostfix]
         [HarmonyPriority(Priority.Normal)]
         public static void StartPostfix(MainMenuManager __instance)
         {
+            mainMenuInstance = __instance;
+
+            // Move existing custom UI outside the RightPanel hierarchy.
+            EnsureCustomUIOutsideRightPanel();
+
             Transform root = __instance.transform.root;
             Transform creditsButton = FindTransform(root, "CreditsButton");
 
@@ -45,6 +51,9 @@ namespace TownOfPancake
                     scale,
                     parent: parent
                 );
+
+                // The TOP Info button must remain accessible while RightPanel is hidden.
+                EnsureCustomUIOutsideRightPanel();
             }
 
             if (SimpleButton.IsNullOrDestroyed(discordButton))
@@ -120,12 +129,128 @@ namespace TownOfPancake
             return null;
         }
 
+        private static Transform GetRightPanel()
+        {
+            if (mainMenuInstance == null)
+                return null;
+
+            Transform mainUI = FindTransform(
+                mainMenuInstance.transform.root,
+                "MainUI"
+            );
+
+            if (mainUI == null)
+                return null;
+
+            return mainUI.Find("AspectScaler/RightPanel");
+        }
+
+        private static void EnsureCustomUIOutsideRightPanel()
+        {
+            if (mainMenuInstance == null)
+                return;
+
+            Transform rightPanel = GetRightPanel();
+
+            if (rightPanel == null)
+                return;
+
+            Transform root = mainMenuInstance.transform.root;
+
+            // Custom UI objects that might be children of RightPanel.
+            Transform[] customObjects =
+            {
+                CredentialsPatch.TopBackground != null
+                    ? CredentialsPatch.TopBackground.transform
+                    : null,
+
+                CredentialsPatch.TohLogo != null
+                    ? CredentialsPatch.TohLogo.transform
+                    : null,
+
+                CredentialsPatch.TopInfoBackground != null
+                    ? CredentialsPatch.TopInfoBackground.transform
+                    : null
+            };
+
+            // Move only the outermost custom objects.
+            // This preserves their existing parent-child relationships.
+            foreach (Transform customObject in customObjects)
+            {
+                if (customObject == null || !customObject.IsChildOf(rightPanel))
+                    continue;
+
+                bool hasCustomAncestor = false;
+
+                foreach (Transform other in customObjects)
+                {
+                    if (other == null || other == customObject)
+                        continue;
+
+                    if (customObject.IsChildOf(other))
+                    {
+                        hasCustomAncestor = true;
+                        break;
+                    }
+                }
+
+                if (!hasCustomAncestor)
+                    customObject.SetParent(root, true);
+            }
+
+            // Move the TOP Info button and its label outside RightPanel too.
+            MoveButtonOutsideRightPanel(topInfoButton, rightPanel, root);
+        }
+
+        private static void MoveButtonOutsideRightPanel(
+            SimpleButton button,
+            Transform rightPanel,
+            Transform root)
+        {
+            if (SimpleButton.IsNullOrDestroyed(button))
+                return;
+
+            if (button.Button != null)
+            {
+                Transform buttonTransform = button.Button.transform;
+
+                if (buttonTransform.IsChildOf(rightPanel))
+                    buttonTransform.SetParent(root, true);
+            }
+
+            if (button.Label != null)
+            {
+                Transform labelTransform = button.Label.transform;
+
+                if (labelTransform.IsChildOf(rightPanel))
+                    labelTransform.SetParent(root, true);
+            }
+        }
+
+        private static void SetRightPanelVisibility()
+        {
+            Transform rightPanel = GetRightPanel();
+
+            if (rightPanel == null)
+                return;
+
+            rightPanel.gameObject.SetActive(!topInfoMenuOpen);
+
+            // Keep the original RightPanel background hidden permanently.
+            var renderer = rightPanel.GetComponent<SpriteRenderer>();
+
+            if (renderer != null)
+                renderer.enabled = false;
+        }
+
         private static void RemoveVanillaElements(
             MainMenuManager instance,
             Transform creditsButton = null)
         {
             if (instance == null)
                 return;
+
+            mainMenuInstance = instance;
 
             Transform root = instance.transform.root;
 
@@ -144,12 +269,16 @@ namespace TownOfPancake
 
             if (rightPanel == null)
             {
-                Debug.LogWarning("[TownOfPancake] Could not find MainUI/AspectScaler/RightPanel.");
+                Debug.LogWarning(
+                    "[TownOfPancake] Could not find MainUI/AspectScaler/RightPanel."
+                );
             }
-
-            // Hide the vanilla RightPanel frame.
-            if (rightPanel != null)
+            else
             {
+                // Toggle the panel without affecting custom UI.
+                rightPanel.gameObject.SetActive(!topInfoMenuOpen);
+
+                // Keep its background sprite hidden permanently.
                 var renderer = rightPanel.GetComponent<SpriteRenderer>();
 
                 if (renderer != null)
@@ -162,9 +291,7 @@ namespace TownOfPancake
                 : null;
 
             if (screenCover != null)
-            {
                 DisableVisualComponents(screenCover);
-            }
 
             // Hide the vanilla MainUI tint.
             Transform tint = mainUI != null
@@ -172,9 +299,7 @@ namespace TownOfPancake
                 : null;
 
             if (tint != null)
-            {
                 tint.gameObject.SetActive(false);
-            }
 
             // Find the vanilla submenu elements.
             Transform maskedBlackScreen = rightPanel != null
@@ -189,7 +314,7 @@ namespace TownOfPancake
             }
             else
             {
-                // Only hide these specific elements.
+                // Only hide these four specific elements.
                 // Their GameObjects and parent groups remain active.
                 string[] paths =
                 {
@@ -294,7 +419,7 @@ namespace TownOfPancake
             RemoveVanillaElements(__instance);
         }
 
-        // Reapply hidden vanilla elements when the menu resets.
+        // Restore the logo when the menu resets.
         [HarmonyPatch(nameof(MainMenuManager.ResetScreen))]
         [HarmonyPostfix]
         public static void ResetScreenPostfix(MainMenuManager __instance)
@@ -318,7 +443,12 @@ namespace TownOfPancake
                 return;
             }
 
+            // Ensure custom UI is outside RightPanel before hiding it.
+            EnsureCustomUIOutsideRightPanel();
+
             topInfoMenuOpen = true;
+
+            SetRightPanelVisibility();
 
             if (CredentialsPatch.TohLogo != null)
                 CredentialsPatch.TohLogo.gameObject.SetActive(true);
@@ -336,6 +466,8 @@ namespace TownOfPancake
         public static void CloseTopInfoMenu()
         {
             topInfoMenuOpen = false;
+
+            SetRightPanelVisibility();
 
             if (CredentialsPatch.TohLogo != null)
                 CredentialsPatch.TohLogo.gameObject.SetActive(false);

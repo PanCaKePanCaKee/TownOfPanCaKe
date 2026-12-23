@@ -34,7 +34,7 @@ namespace TownOfPancake
         public static readonly string ForkId = "OriginalTOP";
         // Discordボタンを表示するか / Show Discord Button (Default: true)
         public static readonly bool ShowDiscordButton = true;
-        // Discordサーバーの招待リンク / Discord Server Invite URL 
+        // Discordサーバーの招待リンク / Discord Server Invite URL
         public static readonly string DiscordInviteUrl = "https://discord.gg/6QxrTPGJp2";
         // ==========
         public const string OriginalForkId = "OriginalTOP"; // Don't Change The Value. / この値を変更しないでください。
@@ -51,7 +51,7 @@ namespace TownOfPancake
         // ==========
         //Sorry for many Japanese comments.
         public const string PluginGuid = "com.emptybottle.townofpancake";
-        public const string PluginVersion = "5.1.14";
+        public const string PluginVersion = "0.0.3";
         // サポートされている最低のAmongUsバージョン
         public static readonly string LowestSupportedVersion = "2025.9.9";
         // このバージョンのみで公開ルームを無効にする場合
