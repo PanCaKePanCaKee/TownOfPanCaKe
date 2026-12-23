@@ -2,6 +2,7 @@ using System;
 using HarmonyLib;
 using TownOfPancake.Templates;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace TownOfPancake
 {
@@ -11,13 +12,49 @@ namespace TownOfPancake
         private static SimpleButton discordButton;
         public static SimpleButton UpdateButton { get; private set; }
         private static SimpleButton gitHubButton;
+        private static SimpleButton topInfoButton;
 
         [HarmonyPatch(nameof(MainMenuManager.Start))]
         [HarmonyPostfix]
         [HarmonyPriority(Priority.Normal)]
         public static void StartPostfix(MainMenuManager __instance)
         {
+            Transform creditsButton = null;
+
+            foreach (var transform in __instance.transform.root.GetComponentsInChildren<Transform>(true))
+            {
+                if (transform.name == "CreditsButton")
+                {
+                    creditsButton = transform;
+                    break;
+                }
+            }
+
+            RemoveVanillaElements(creditsButton);
+
             SimpleButton.SetBase(__instance.quitButton);
+
+            // Replace vanilla Credits button.
+            if (SimpleButton.IsNullOrDestroyed(topInfoButton) && creditsButton != null)
+            {
+                var parent = creditsButton.parent;
+                var position = creditsButton.localPosition;
+                var scale = new Vector2(2.2f, 0.5f);
+
+                topInfoButton = CreateButton(
+                    "TOPInfoButton",
+                    position,
+                    new(255, 173, 117, byte.MaxValue),
+                    new(255, 200, 160, byte.MaxValue),
+                    () =>
+                    {
+                        // TODO: Add TOP Info action.
+                    },
+                    "TOP Info",
+                    scale,
+                    parent: parent
+                );
+            }
 
             if (SimpleButton.IsNullOrDestroyed(discordButton))
             {
@@ -77,6 +114,75 @@ namespace TownOfPancake
 #endif
         }
 
+        private static void RemoveVanillaElements(Transform creditsButton)
+        {
+            // Hide the vanilla RightPanel frame.
+            var rightPanel = GameObject.Find("RightPanel");
+
+            if (rightPanel != null)
+            {
+                var renderer = rightPanel.GetComponent<SpriteRenderer>();
+
+                if (renderer != null)
+                    renderer.enabled = false;
+            }
+
+            // Hide ScreenCover visuals.
+            var screenCover = rightPanel != null
+                ? rightPanel.transform.Find("ScreenCover")
+                : null;
+
+            if (screenCover != null)
+            {
+                foreach (var renderer in screenCover.GetComponentsInChildren<Renderer>(true))
+                    renderer.enabled = false;
+            }
+
+            // Hide the vanilla MainUI tint.
+            var mainUI = GameObject.Find("MainUI");
+
+            var tint = mainUI != null
+                ? mainUI.transform.Find("Tint")
+                : null;
+
+            if (tint != null)
+                tint.gameObject.SetActive(false);
+
+            // Hide the confirmed vanilla submenu elements.
+            var maskedBlackScreen = mainUI != null
+                ? mainUI.transform.Find("AspectScaler/RightPanel/MaskedBlackScreen")
+                : null;
+
+            if (maskedBlackScreen != null)
+            {
+                string[] paths =
+                {
+                    "GameModeButtons/Divider",
+                    "GameModeButtons/Header",
+                    "AccountButtons/Header",
+                    "AccountButtons/Divider"
+                };
+
+                foreach (string path in paths)
+                {
+                    var target = maskedBlackScreen.Find(path);
+
+                    if (target == null)
+                        continue;
+
+                    foreach (var renderer in target.GetComponentsInChildren<Renderer>(true))
+                        renderer.enabled = false;
+
+                    foreach (var graphic in target.GetComponentsInChildren<Graphic>(true))
+                        graphic.enabled = false;
+                }
+            }
+
+            // Hide the vanilla Credits button.
+            if (creditsButton != null)
+                creditsButton.gameObject.SetActive(false);
+        }
+
         private static SimpleButton CreateButton(
             string name,
             Vector3 localPosition,
@@ -85,10 +191,11 @@ namespace TownOfPancake
             Action action,
             string label,
             Vector2? scale = null,
-            bool isActive = true)
+            bool isActive = true,
+            Transform parent = null)
         {
             var button = new SimpleButton(
-                CredentialsPatch.TohLogo.transform,
+                parent != null ? parent : CredentialsPatch.TohLogo.transform,
                 name,
                 localPosition,
                 normalColor,
@@ -99,9 +206,7 @@ namespace TownOfPancake
             );
 
             if (scale.HasValue)
-            {
                 button.Scale = scale.Value;
-            }
 
             var spriteRenderers =
                 button.Button.GetComponentsInChildren<SpriteRenderer>(true);
@@ -129,9 +234,7 @@ namespace TownOfPancake
         public static void OpenMenuPostfix()
         {
             if (CredentialsPatch.TohLogo != null)
-            {
                 CredentialsPatch.TohLogo.gameObject.SetActive(false);
-            }
         }
 
         // Restore the logo when the menu resets.
@@ -140,9 +243,7 @@ namespace TownOfPancake
         public static void ResetScreenPostfix()
         {
             if (CredentialsPatch.TohLogo != null)
-            {
                 CredentialsPatch.TohLogo.gameObject.SetActive(true);
-            }
         }
     }
 }
