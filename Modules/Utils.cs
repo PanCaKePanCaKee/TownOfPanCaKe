@@ -784,7 +784,7 @@ namespace TownOfPancake
                         break;
                 }
             }
-            if (name != PlayerControl.LocalPlayer.name && PlayerControl.LocalPlayer.CurrentOutfitType == PlayerOutfitType.Default) PlayerControl.LocalPlayer.RpcSetName(name);
+            if (name != PlayerControl.LocalPlayer?.Data?.PlayerName && PlayerControl.LocalPlayer.CurrentOutfitType == PlayerOutfitType.Default) PlayerControl.LocalPlayer.RpcSetName(name);
         }
         private static Dictionary<byte, PlayerControl> cachedPlayers = new(15);
         public static PlayerControl GetPlayerById(int playerId) => GetPlayerById((byte)playerId);

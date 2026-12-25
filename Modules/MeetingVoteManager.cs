@@ -249,7 +249,14 @@ public class MeetingVoteManager
         public byte VotedFor { get; private set; } = NoVote;
         public int NumVotes { get; private set; } = 1;
         public bool IsSkip => VotedFor == Skip && !PlayerState.GetByPlayerId(Voter).IsDead;
-        public bool HasVoted => VotedFor != NoVote || PlayerState.GetByPlayerId(Voter).IsDead;
+        public bool HasVoted ///Vote fix test it
+        {
+            get
+            {
+                var player = PlayerState.GetByPlayerId(Voter);
+                return VotedFor != NoVote || player == null || player.IsDead;
+            }
+        }
 
         public VoteData(byte voter) => Voter = voter;
 
