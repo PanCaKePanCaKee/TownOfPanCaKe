@@ -673,6 +673,36 @@ namespace TownOfPancake
                 if (opt.Value.GetBool()) ShowChildrenSettings(opt.Value, ref sb, deep + 1);
             }
         }
+
+        public static byte? GetColorId(string input)
+        {
+            if (string.IsNullOrWhiteSpace(input))
+                return null;
+
+            input = input.Trim();
+
+            if (byte.TryParse(input, out byte colorId))
+            {
+                return colorId < Palette.ColorNames.Length ? colorId : null;
+            }
+
+            int index = -1;
+
+            for (int i = 0; i < Palette.ColorNames.Length; i++)
+            {
+                string colorName = TranslationController.Instance.GetString(Palette.ColorNames[i]);
+
+                if (string.Equals(
+                    colorName,
+                    input,
+                    StringComparison.OrdinalIgnoreCase))
+                {
+                    index = i;
+                    break;
+                }
+            }
+            return index >= 0 ? (byte)index : null;
+        }
         public static void ShowLastResult(byte PlayerId = byte.MaxValue)
         {
             if (AmongUsClient.Instance.IsGameStarted)

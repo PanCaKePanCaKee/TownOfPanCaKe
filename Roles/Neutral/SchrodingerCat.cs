@@ -202,7 +202,6 @@ public sealed class SchrodingerCat : RoleBase, IAdditionalWinner, IDeathReasonSe
             TeamType.None => CustomWinnerHolder.WinnerTeam == CustomWinner.Crewmate && CanWinTheCrewmateBeforeChange,
             TeamType.Mad => CustomWinnerHolder.WinnerTeam == CustomWinner.Impostor,
             TeamType.Crew => CustomWinnerHolder.WinnerTeam == CustomWinner.Crewmate,
-            TeamType.Jackal => CustomWinnerHolder.WinnerTeam == CustomWinner.Jackal,
             TeamType.Egoist => CustomWinnerHolder.WinnerTeam == CustomWinner.Egoist,
             _ => null,
         };

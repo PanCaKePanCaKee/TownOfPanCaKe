@@ -613,6 +613,29 @@ namespace TownOfPancake
                         HandleRainbowCommand(args, PlayerControl.LocalPlayer, ResponseTarget());
                         break;
 
+
+
+
+                    case "/colour":
+                    case "/color":
+                    case "/col":
+                        isPrivate = true;
+                        canceled = true;
+
+                        if (args.Length > 1 && Utils.GetColorId(args[1]) is byte colorId)
+                        {
+                            PlayerControl.LocalPlayer.RpcSetColor(colorId);
+                        }
+                        else
+                        {
+                            Utils.SendMessage(
+                                $"{GetString("command.color_usage")}:\n{args[0]} <color ID/name>",
+                                ResponseTarget()
+                            );
+                        }
+                        break;
+
+
                     default:
                         Main.isChatCommand = false;
                         break;
@@ -980,8 +1003,30 @@ namespace TownOfPancake
                     HandleRainbowCommand(args, player, ResponseTarget());
                     break;
 
+
+                case "/colour":
+                case "/color":
+                case "/col":
+                    isPrivate = true;
+
+
+                    if (args.Length > 1 && Utils.GetColorId(args[1]) is byte colorId)
+                    {
+                        player.RpcSetColor(colorId);
+                    }
+                    else
+                    {
+                        Utils.SendMessage(
+                            $"{GetString("command.color_usage")}:\n{args[0]} <color ID/name>",
+                            ResponseTarget()
+                        );
+                    }
+                    break;
+
                 default:
                     break;
+
+
             }
         }
     }

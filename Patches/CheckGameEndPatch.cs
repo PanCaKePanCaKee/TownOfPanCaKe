@@ -196,12 +196,7 @@ namespace TownOfPancake
                     reason = GameOverReason.ImpostorsByKill;
                     CustomWinnerHolder.ResetAndSetWinner(CustomWinner.Impostor);
                 }
-                else if (Imp == 0 && Crew <= Jackal) //ジャッカル勝利
-                {
-                    reason = GameOverReason.ImpostorsByKill;
-                    CustomWinnerHolder.ResetAndSetWinner(CustomWinner.Jackal);
-                    CustomWinnerHolder.WinnerRoles.Add(CustomRoles.Jackal);
-                }
+
                 else if (Jackal == 0 && Imp == 0) //クルー勝利
                 {
                     reason = GameOverReason.CrewmatesByVote;
