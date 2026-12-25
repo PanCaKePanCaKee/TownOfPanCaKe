@@ -6,6 +6,7 @@ using AmongUs.GameOptions;
 using TownOfPancake.Roles.Core;
 
 namespace TownOfPancake.Roles.Crewmate;
+
 public class Snitch : RoleBase
 {
     public static readonly SimpleRoleInfo RoleInfo =
@@ -18,7 +19,7 @@ public class Snitch : RoleBase
             20500,
             SetupOptionItem,
             "sn",
-            "#b8fb4f"
+            "#bf4"
         );
     public Snitch(PlayerControl player)
     : base(

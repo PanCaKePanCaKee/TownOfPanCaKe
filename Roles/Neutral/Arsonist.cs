@@ -8,6 +8,7 @@ using static TownOfPancake.Translator;
 using Hazel;
 
 namespace TownOfPancake.Roles.Neutral;
+
 public sealed class Arsonist : RoleBase, IKiller
 {
     public static readonly SimpleRoleInfo RoleInfo =
@@ -20,7 +21,7 @@ public sealed class Arsonist : RoleBase, IKiller
             50500,
             SetupOptionItem,
             "ar",
-            "#ff6633",
+            "#f63",
             true,
             introSound: () => GetIntroSound(RoleTypes.Crewmate)
         );

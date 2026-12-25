@@ -17,7 +17,7 @@ namespace TownOfPancake.Roles.Crewmate
                 21500,
                 SetupOptionItem,
                 "tm",
-                "#6495ed"
+                "#69e"
             );
         public TimeManager(PlayerControl player)
         : base(

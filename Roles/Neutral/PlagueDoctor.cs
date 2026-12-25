@@ -24,7 +24,7 @@ public sealed class PlagueDoctor : RoleBase, IKiller
             51100,
             SetupOptionItem,
             "pd",
-            "#ff6633",
+            "#f63",
             true,
             introSound: () => GetIntroSound(RoleTypes.Crewmate)
         );

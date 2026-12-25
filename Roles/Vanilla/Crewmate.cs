@@ -11,7 +11,7 @@ public sealed class Crewmate : RoleBase
             typeof(Crewmate),
             player => new Crewmate(player),
             RoleTypes.Crewmate,
-            "#8cffff",
+            "#8ff",
             assignInfo: new RoleAssignInfo(CustomRoles.Crewmate, CustomRoleTypes.Crewmate)
             {
                 IsInitiallyAssignableCallBack =

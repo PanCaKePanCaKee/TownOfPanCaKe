@@ -7,6 +7,7 @@ using TownOfPancake.Roles.Core;
 using TownOfPancake.Roles.Core.Interfaces;
 
 namespace TownOfPancake.Roles.Neutral;
+
 public sealed class Executioner : RoleBase, IAdditionalWinner
 {
     public static readonly SimpleRoleInfo RoleInfo =
@@ -19,7 +20,7 @@ public sealed class Executioner : RoleBase, IAdditionalWinner
             50700,
             SetupOptionItem,
             "exe",
-            "#611c3a",
+            "#613",
             introSound: () => GetIntroSound(RoleTypes.Shapeshifter)
         );
     public Executioner(PlayerControl player)

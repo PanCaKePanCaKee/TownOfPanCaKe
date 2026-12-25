@@ -25,7 +25,7 @@ public sealed class SchrodingerCat : RoleBase, IAdditionalWinner, IDeathReasonSe
             50400,
             SetupOptionItem,
             "sc",
-            "#696969",
+            "#777",
             introSound: () => GetIntroSound(RoleTypes.Impostor)
         );
     public SchrodingerCat(PlayerControl player)

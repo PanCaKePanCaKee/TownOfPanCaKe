@@ -3,6 +3,7 @@ using AmongUs.GameOptions;
 using TownOfPancake.Roles.Core;
 
 namespace TownOfPancake.Roles.Crewmate;
+
 public sealed class Trapster : RoleBase
 {
     public static readonly SimpleRoleInfo RoleInfo =
@@ -15,7 +16,7 @@ public sealed class Trapster : RoleBase
             20800,
             SetupOptionItem,
             "tra",
-            "#5a8fd0"
+            "#58d"
         );
     public Trapster(PlayerControl player)
     : base(

@@ -10,6 +10,7 @@ using TownOfPancake.Roles.Neutral;
 using static TownOfPancake.Translator;
 
 namespace TownOfPancake.Roles.Crewmate;
+
 public sealed class Sheriff : RoleBase, IKiller, ISchrodingerCatOwner
 {
     public static readonly SimpleRoleInfo RoleInfo =

@@ -6,6 +6,7 @@ using TownOfPancake.Roles.Core;
 using TownOfPancake.Roles.Core.Interfaces;
 
 namespace TownOfPancake.Roles.Neutral;
+
 public sealed class Egoist : RoleBase, ISidekickable, IKiller, ISchrodingerCatOwner
 {
     public static readonly SimpleRoleInfo RoleInfo =
@@ -18,7 +19,7 @@ public sealed class Egoist : RoleBase, ISidekickable, IKiller, ISchrodingerCatOw
             50600,
             SetupOptionItem,
             "eg",
-            "#5600ff",
+            "#50f",
             canMakeMadmate: () => OptionCanCreateMadmate.GetBool(),
             countType: CountTypes.Impostor,
             assignInfo: new RoleAssignInfo(CustomRoles.Egoist, CustomRoleTypes.Neutral)

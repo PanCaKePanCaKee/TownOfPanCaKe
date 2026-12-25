@@ -6,6 +6,7 @@ using AmongUs.GameOptions;
 using TownOfPancake.Roles.Core;
 
 namespace TownOfPancake.Roles.Crewmate;
+
 public sealed class SpeedBooster : RoleBase
 {
     public static readonly SimpleRoleInfo RoleInfo =
@@ -18,7 +19,7 @@ public sealed class SpeedBooster : RoleBase
             20600,
             SetupOptionItem,
             "sb",
-            "#00ffff"
+            "#0ff"
         );
     public SpeedBooster(PlayerControl player)
     : base(

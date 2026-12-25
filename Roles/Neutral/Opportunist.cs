@@ -17,7 +17,7 @@ public sealed class Opportunist : RoleBase, IAdditionalWinner
             50100,
             null,
             "op",
-            "#00ff00"
+            "#0f0"
         );
     public Opportunist(PlayerControl player)
     : base(

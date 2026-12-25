@@ -3,6 +3,7 @@ using AmongUs.GameOptions;
 using TownOfPancake.Roles.Core;
 
 namespace TownOfPancake.Roles.Neutral;
+
 public sealed class Jester : RoleBase
 {
     public static readonly SimpleRoleInfo RoleInfo =
@@ -15,7 +16,7 @@ public sealed class Jester : RoleBase
             50000,
             null,
             "je",
-            "#ec62a5"
+            "#e6a"
         );
     public Jester(PlayerControl player)
     : base(
