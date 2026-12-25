@@ -68,9 +68,9 @@ public class SimpleRoleInfo
         if (colorCode == "")
             colorCode = customRoleType switch
             {
-                CustomRoleTypes.Impostor or CustomRoleTypes.Madmate => "#ff1919",
-                CustomRoleTypes.Crewmate => "#8cffff",
-                _ => "#ffffff"
+                CustomRoleTypes.Impostor or CustomRoleTypes.Madmate => "#f11",
+                CustomRoleTypes.Crewmate => "#8ff",
+                _ => "#fff"
             };
         RoleColorCode = colorCode;
 

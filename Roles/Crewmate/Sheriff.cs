@@ -23,7 +23,7 @@ public sealed class Sheriff : RoleBase, IKiller, ISchrodingerCatOwner
             20400,
             SetupOptionItem,
             "sh",
-            "#f8cd46",
+            "#fc4",
             true,
             introSound: () => GetIntroSound(RoleTypes.Crewmate)
         );
