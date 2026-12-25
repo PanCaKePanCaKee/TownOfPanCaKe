@@ -24,7 +24,6 @@ namespace TownOfPancake
             public float Timer;
             public int Index;
             public byte Type;
-
             public byte OriginalColor;
         }
 
@@ -74,16 +73,42 @@ namespace TownOfPancake
 
         private static readonly byte[] PinkRainbowColors =
         {
+            8,  // Purple
+            8,  // Purple
+            3, // Pink
+            3, // Pink
+            13, // Rose
+            13, // Rose
+            3, // Pink
+            3  // Pink
+        };
 
-        8,  // Purple
-        8,  // Purple
-        3, // Pink
-        3, // Pink
-        13, // Ros
-        13, // Rose
-        3, // Pink
-        3  // Pink
+        private static readonly byte[] YellowRainbowColors =
+        {
+            14, // Yellow
+            14, // Yellow
+            5,
+            5,
+            4,
+            4,
+            5,
+            5
+        };
 
+        private static readonly byte[] RedRainbowColors =
+        {
+            13,
+            13,
+            17,
+            17,
+            0,
+            0,
+            12,
+            12,
+            0,
+            0,
+            17,
+            17
         };
 
         private static byte[] GetRainbowColors(byte type) => type switch
@@ -91,20 +116,35 @@ namespace TownOfPancake
             1 => MonoRainbowColors,
             2 => AllRainbowColors,
             3 => PinkRainbowColors,
+            4 => YellowRainbowColors,
+            5 => RedRainbowColors,
             _ => RainbowColors
         };
 
-        public static void StartRainbow(PlayerControl player, byte type)
+        private static void SendRainbowMessage(string messageKey, byte responseTarget)
         {
+            Utils.SendMessage(
+                GetString(messageKey),
+                responseTarget,
+                GetString("Command.rainbow_title"),
+                false
+            );
+        }
+
+        private static bool TryStartRainbow(PlayerControl player, byte type)
+        {
+            if (player == null)
+                return false;
+
             if (GameStates.IsInGame)
             {
-                Utils.SendMessage("Rainbow mode is only available in the lobby.");
-                return;
+                SendRainbowMessage("Command.rainbow_lobby_only", player.PlayerId);
+                return false;
             }
 
-            if (player == null) return;
-
-            byte originalColor = RainbowStates.TryGetValue(player.PlayerId, out var existingState) ? existingState.OriginalColor : (byte)player.Data.DefaultOutfit.ColorId;
+            byte originalColor = RainbowStates.TryGetValue(player.PlayerId, out var existingState)
+                ? existingState.OriginalColor
+                : (byte)player.Data.DefaultOutfit.ColorId;
 
             RainbowStates[player.PlayerId] = new RainbowState
             {
@@ -116,17 +156,23 @@ namespace TownOfPancake
             };
 
             player.RpcSetColor(GetRainbowColors(type)[0]);
+            return true;
+        }
+
+        public static void StartRainbow(PlayerControl player, byte type)
+        {
+            TryStartRainbow(player, type);
         }
 
         public static void StopRainbow(PlayerControl player)
         {
-            if (player == null) return;
+            if (player == null)
+                return;
 
             if (!RainbowStates.TryGetValue(player.PlayerId, out var state))
                 return;
 
             RainbowStates.Remove(player.PlayerId);
-
             player.RpcSetColor(state.OriginalColor);
         }
 
@@ -142,23 +188,21 @@ namespace TownOfPancake
 
                 state.Timer = 0f;
                 state.Index = 0;
-
                 player.RpcSetColor(GetRainbowColors(state.Type)[0]);
             }
         }
 
         public static void UpdateRainbow(float deltaTime)
         {
-            if (!AmongUsClient.Instance.AmHost) return;
+            if (!AmongUsClient.Instance.AmHost)
+                return;
 
             if (GameStates.IsInGame)
             {
                 foreach (var player in PlayerControl.AllPlayerControls)
                 {
                     if (RainbowStates.TryGetValue(player.PlayerId, out var state))
-                    {
                         player.RpcSetColor(state.OriginalColor);
-                    }
                 }
 
                 RainbowStates.Clear();
@@ -170,36 +214,97 @@ namespace TownOfPancake
                 if (!RainbowStates.TryGetValue(player.PlayerId, out var state))
                     continue;
 
-                if (!state.Enabled) continue;
+                if (!state.Enabled)
+                    continue;
 
                 byte[] colors = GetRainbowColors(state.Type);
 
-                if (colors.Length == 0) continue;
+                if (colors.Length == 0)
+                    continue;
 
                 state.Timer += deltaTime;
 
-                if (state.Timer < 0.33f) continue;
+                if (state.Timer < 0.33f)
+                    continue;
 
                 state.Timer = 0f;
-                state.Index = (byte)((state.Index + 1) % colors.Length);
-
+                state.Index = (state.Index + 1) % colors.Length;
                 player.RpcSetColor(colors[state.Index]);
+            }
+        }
+
+        private static void HandleRainbowCommand(string[] args, PlayerControl player, byte responseTarget)
+        {
+            if (args.Length < 2)
+            {
+                SendRainbowMessage("Command.rainbow_usage_host", responseTarget);
+                return;
+            }
+
+            switch (args[1].ToLowerInvariant())
+            {
+                case "on":
+                case "default":
+                    if (TryStartRainbow(player, 0))
+                        SendRainbowMessage("Command.rainbow_enabled", responseTarget);
+                    break;
+
+                case "off":
+                    StopRainbow(player);
+                    SendRainbowMessage("Command.rainbow_disabled", responseTarget);
+                    break;
+
+                case "sync":
+                case "s":
+                    SyncRainbow();
+                    SendRainbowMessage("Command.rainbow_synced", responseTarget);
+                    break;
+
+                case "mono":
+                case "m":
+                    if (TryStartRainbow(player, 1))
+                        SendRainbowMessage("Command.rainbow_mono_enabled", responseTarget);
+                    break;
+
+                case "all":
+                case "a":
+                    if (TryStartRainbow(player, 2))
+                        SendRainbowMessage("Command.rainbow_all_enabled", responseTarget);
+                    break;
+
+                case "pink":
+                case "p":
+                    if (TryStartRainbow(player, 3))
+                        SendRainbowMessage("Command.rainbow_pink_enabled", responseTarget);
+                    break;
+
+                case "yellow":
+                case "y":
+                    if (TryStartRainbow(player, 4))
+                        SendRainbowMessage("Command.rainbow_yellow_enabled", responseTarget);
+                    break;
+
+                case "red":
+                case "r":
+                    if (TryStartRainbow(player, 5))
+                        SendRainbowMessage("Command.rainbow_red_enabled", responseTarget);
+                    break;
+
+                default:
+                    SendRainbowMessage("Command.rainbow_usage_host", responseTarget);
+                    break;
             }
         }
 
         public static bool Prefix(ChatController __instance)
         {
-            // クイックチャットなら横流し
+            // Quick chat is handled by the vanilla method.
             if (__instance.quickChatField.Visible)
-            {
                 return true;
-            }
 
-            // 入力欄に何も書かれてなければブロック
+            // Block empty messages.
             if (__instance.freeChatField.textArea.text == "")
-            {
                 return false;
-            }
 
             __instance.timeSinceLastMessage = 3f;
 
@@ -221,7 +326,6 @@ namespace TownOfPancake
             var cancelVal = "";
 
             Main.isChatCommand = true;
-
             Logger.Info(text, "SendChat");
 
             switch (args[0])
@@ -493,7 +597,8 @@ namespace TownOfPancake
 
                         foreach (var client in AmongUsClient.Instance.allClients)
                         {
-                            if (client.Character == null) continue;
+                            if (client.Character == null)
+                                continue;
 
                             playerid.AppendLine($"{client.Character.Data.PlayerName}: {client.Character.PlayerId}");
                         }
@@ -505,51 +610,7 @@ namespace TownOfPancake
                     case "/rb":
                         canceled = true;
                         isPrivate = true;
-
-                        if (args.Length < 2)
-                        {
-                            Utils.SendMessage("Usage: /rainbow <on/off/sync/default/mono/all>", ResponseTarget());
-                            break;
-                        }
-
-                        switch (args[1].ToLowerInvariant())
-                        {
-                            case "on":
-                            case "default":
-                                StartRainbow(PlayerControl.LocalPlayer, 0);
-                                Utils.SendMessage("Rainbow mode enabled.", ResponseTarget());
-                                break;
-
-                            case "off":
-                                StopRainbow(PlayerControl.LocalPlayer);
-                                Utils.SendMessage("Rainbow mode disabled.", ResponseTarget());
-                                break;
-
-                            case "sync":
-                                SyncRainbow();
-                                Utils.SendMessage("Everyone's rainbow has been synchronized.", ResponseTarget());
-                                break;
-
-                            case "mono":
-                                StartRainbow(PlayerControl.LocalPlayer, 1);
-                                Utils.SendMessage("Mono rainbow mode enabled.", ResponseTarget());
-                                break;
-
-                            case "all":
-                                StartRainbow(PlayerControl.LocalPlayer, 2);
-                                Utils.SendMessage("All rainbow mode enabled.", ResponseTarget());
-                                break;
-
-                            case "pink":
-                                StartRainbow(PlayerControl.LocalPlayer, 3);
-                                Utils.SendMessage("Pink rainbow mode enabled.", ResponseTarget());
-                                break;
-
-                            default:
-                                Utils.SendMessage("Usage: /rainbow <on/off/sync/default/mono/all>", ResponseTarget());
-                                break;
-                        }
-
+                        HandleRainbowCommand(args, PlayerControl.LocalPlayer, ResponseTarget());
                         break;
 
                     default:
@@ -578,16 +639,13 @@ namespace TownOfPancake
 
             var action = args[1].ToLowerInvariant();
             var playerName = string.Join(" ", args.Skip(2));
-
             var isPlayerId = byte.TryParse(playerName, out var playerId);
 
             var target = AmongUsClient.Instance.allClients.ToArray().FirstOrDefault(client =>
                 client.Character != null &&
                 (isPlayerId
                     ? client.Character.PlayerId == playerId
-                    : client.Character.Data.PlayerName.Equals(
-                        playerName,
-                        StringComparison.OrdinalIgnoreCase)));
+                    : client.Character.Data.PlayerName.Equals(playerName, StringComparison.OrdinalIgnoreCase)));
 
             if (target == null)
             {
@@ -631,9 +689,7 @@ namespace TownOfPancake
                 client.Character != null &&
                 (isPlayerId
                     ? client.Character.PlayerId == playerId
-                    : client.Character.Data.PlayerName.Equals(
-                        playerName,
-                        StringComparison.OrdinalIgnoreCase)));
+                    : client.Character.Data.PlayerName.Equals(playerName, StringComparison.OrdinalIgnoreCase)));
 
             if (target == null)
             {
@@ -677,9 +733,7 @@ namespace TownOfPancake
                 client.Character != null &&
                 (isPlayerId
                     ? client.Character.PlayerId == playerId
-                    : client.Character.Data.PlayerName.Equals(
-                        playerName,
-                        StringComparison.OrdinalIgnoreCase)));
+                    : client.Character.Data.PlayerName.Equals(playerName, StringComparison.OrdinalIgnoreCase)));
 
             if (target == null)
             {
@@ -734,7 +788,6 @@ namespace TownOfPancake
                 }, false));
             }
 
-            // Specific role requested
             if (!string.IsNullOrWhiteSpace(role))
             {
                 var requestedCategory = role.Trim().ToLowerInvariant() switch
@@ -753,9 +806,7 @@ namespace TownOfPancake
                     if (requestedCategory == "all")
                     {
                         foreach (var group in roleGroups)
-                        {
                             SendRoleGroup((group.Key, group.Name, group.Color, group.Roles, true), sendTo);
-                        }
 
                         return;
                     }
@@ -786,8 +837,7 @@ namespace TownOfPancake
                     else
                     {
                         Utils.SendMessage(
-                            Utils.GetRoleName(selectedRole) +
-                            GetString($"{selectedRole}InfoLong"),
+                            Utils.GetRoleName(selectedRole) + GetString($"{selectedRole}InfoLong"),
                             sendTo
                         );
                     }
@@ -801,9 +851,7 @@ namespace TownOfPancake
             }
 
             foreach (var group in roleGroups)
-            {
                 SendRoleGroup(group, sendTo);
-            }
         }
 
         private static void SendRoleGroup(
@@ -816,7 +864,8 @@ namespace TownOfPancake
 
             var roleNames = roles.Select(Utils.GetRoleName).ToList();
 
-            if (roleNames.Count == 0) return;
+            if (roleNames.Count == 0)
+                return;
 
             Utils.SendMessage(
                 $"<size=80%>{string.Join(", ", roleNames)}</size>",
@@ -836,10 +885,10 @@ namespace TownOfPancake
 
         public static void OnReceiveChat(PlayerControl player, string text)
         {
-            if (!AmongUsClient.Instance.AmHost) return;
+            if (!AmongUsClient.Instance.AmHost)
+                return;
 
             string[] args = text.TrimStart().Split(' ');
-
             var senderId = player.PlayerId;
             var isPrivate = true;
 
@@ -928,50 +977,7 @@ namespace TownOfPancake
                 case "/rainbow":
                 case "/rb":
                     isPrivate = true;
-
-                    if (args.Length < 2)
-                    {
-                        Utils.SendMessage("Usage: /rainbow <on/off/sync/default/mono/all>", ResponseTarget());
-                        break;
-                    }
-
-                    switch (args[1].ToLowerInvariant())
-                    {
-                        case "on":
-                        case "default":
-                            StartRainbow(player, 0);
-                            Utils.SendMessage("Rainbow mode enabled.", ResponseTarget());
-                            break;
-
-                        case "off":
-                            StopRainbow(player);
-                            Utils.SendMessage("Rainbow mode disabled.", ResponseTarget());
-                            break;
-
-                        case "sync":
-                            SyncRainbow();
-                            Utils.SendMessage("Everyone's rainbow has been synchronized.", ResponseTarget());
-                            break;
-
-                        case "mono":
-                            StartRainbow(player, 1);
-                            Utils.SendMessage("Mono rainbow mode enabled.", ResponseTarget());
-                            break;
-
-                        case "all":
-                            StartRainbow(player, 2);
-                            Utils.SendMessage("All rainbow mode enabled.", ResponseTarget());
-                            break;
-                        case "pink":
-                            StartRainbow(player, 3);
-                            Utils.SendMessage("Pink rainbow mode enabled.", ResponseTarget());
-                            break;
-
-                        default:
-                            Utils.SendMessage("Usage: /rainbow <on/off/sync/default/mono/all>", ResponseTarget());
-                            break;
-                    }
-
+                    HandleRainbowCommand(args, player, ResponseTarget());
                     break;
 
                 default:
@@ -992,14 +998,15 @@ namespace TownOfPancake
                 || (Main.MessagesToSend[0].Item2 == byte.MaxValue && Main.MessageWait.Value > __instance.timeSinceLastMessage))
                 return;
 
-            if (DoBlockChat) return;
+            if (DoBlockChat)
+                return;
 
             var player = Main.AllAlivePlayerControls.OrderBy(x => x.PlayerId).FirstOrDefault();
 
-            if (player == null) return;
+            if (player == null)
+                return;
 
             (string msg, byte sendTo, string title) = Main.MessagesToSend[0];
-
             Main.MessagesToSend.RemoveAt(0);
 
             int clientId = sendTo == byte.MaxValue
@@ -1007,7 +1014,6 @@ namespace TownOfPancake
                 : Utils.GetPlayerById(sendTo).GetClientId();
 
             bool isLocalMessage = sendTo == PlayerControl.LocalPlayer.PlayerId;
-
             var name = player.Data.PlayerName;
 
             if (clientId == -1 || isLocalMessage)
@@ -1024,7 +1030,6 @@ namespace TownOfPancake
             }
 
             var writer = CustomRpcSender.Create("MessagesToSend", SendOption.Reliable);
-
             writer.StartMessage(clientId);
 
             writer.StartRpc(player.NetId, (byte)RpcCalls.SetName)
@@ -1045,7 +1050,6 @@ namespace TownOfPancake
 
             writer.EndMessage();
             writer.SendMessage();
-
             __instance.timeSinceLastMessage = 0f;
         }
     }
@@ -1104,7 +1108,6 @@ namespace TownOfPancake
             );
 
             messageWriter.Write(chatText);
-
             AmongUsClient.Instance.FinishRpcImmediately(messageWriter);
 
             __result = true;

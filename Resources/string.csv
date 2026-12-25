@@ -588,6 +588,18 @@
 "Command.mod_removed","Successfully removed <#fa9a5a>{0}</color> from moderator list","","","","",""
 "Command.admin_added","Successfully added <#fa9a5a>{0}</color> to admin list","","","","",""
 "Command.admin_removed","Successfully removed <#fa9a5a>{0}</color> from admin list","","","","",""
+"Command.rainbow_title","<color=#F4A6A6>R</color><color=#F6C28B>a</color><color=#F7E7A1>i</color><color=#B8E0B8>n</color><color=#A9DCEB>b</color><color=#B9B2E8>o</color><color=#E7A9D8>w</color>","","","","",""
+"Command.rainbow_usage_host","Usage: /rainbow <on/off/sync/default/mono/all/pink/yellow/red>","","","","",""
+"Command.rainbow_usage","Usage: /rainbow <on/off/default/mono/all/pink/yellow/red>","","","","",""
+"Command.rainbow_enabled","Rainbow mode enabled.","","","","",""
+"Command.rainbow_disabled","Rainbow mode disabled.","","","","",""
+"Command.rainbow_synced","Everyone's rainbow has been synchronized.","","","","",""
+"Command.rainbow_mono_enabled","Mono rainbow mode enabled.","","","","",""
+"Command.rainbow_all_enabled","All rainbow mode enabled.","","","","",""
+"Command.rainbow_pink_enabled","Pink rainbow mode enabled.","","","","",""
+"Command.rainbow_yellow_enabled","Yellow rainbow mode enabled.","","","","",""
+"Command.rainbow_red_enabled","Red rainbow mode enabled.","","","","",""
+"Command.rainbow_lobby_only","Rainbow mode is only available in the lobby.","","","","",""
 
 
 
