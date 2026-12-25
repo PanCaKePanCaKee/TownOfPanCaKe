@@ -33,21 +33,12 @@ namespace TownOfPancake
             return true;
         }
     }
+
     [HarmonyPatch(typeof(PlayerControl), nameof(PlayerControl.CheckMurder))]
     class CheckMurderPatch
     {
-        public static Dictionary<byte, float> TimeSinceLastKill = new();
-        public static void Update()
-        {
-            for (byte i = 0; i < 15; i++)
-            {
-                if (TimeSinceLastKill.ContainsKey(i))
-                {
-                    TimeSinceLastKill[i] += Time.deltaTime;
-                    if (15f < TimeSinceLastKill[i]) TimeSinceLastKill.Remove(i);
-                }
-            }
-        }
+        public static readonly Dictionary<byte, float> LastKillTime = new();
+
         public static bool Prefix(PlayerControl __instance, [HarmonyArgument(0)] PlayerControl target)
         {
             if (!AmongUsClient.Instance.AmHost) return false;
@@ -73,11 +64,10 @@ namespace TownOfPancake
                 Logger.Info($"{killer.GetNameWithRole()}は死亡しているためキャンセルされました。", "CheckMurder");
                 return false;
             }
+
             // targetがキル可能な状態か
             if (
-                // PlayerDataがnullじゃないか確認
                 target.Data == null ||
-                // targetの状態をチェック
                 target.inVent ||
                 target.MyPhysics.Animations.IsPlayingEnterVentAnimation() ||
                 target.MyPhysics.Animations.IsPlayingAnyLadderAnimation() ||
@@ -86,12 +76,14 @@ namespace TownOfPancake
                 Logger.Info("targetは現在キルできない状態です。", "CheckMurder");
                 return false;
             }
+
             // targetが既に死んでいないか
             if (!target.IsAlive())
             {
                 Logger.Info("targetは既に死んでいたため、キルをキャンセルしました。", "CheckMurder");
                 return false;
             }
+
             // 会議中のキルでないか
             if (MeetingHud.Instance != null)
             {
@@ -100,31 +92,36 @@ namespace TownOfPancake
             }
 
             // 連打キルでないか
-            float minTime = Mathf.Max(0.02f, AmongUsClient.Instance.Ping / 1000f * 6f); //※AmongUsClient.Instance.Pingの値はミリ秒(ms)なので÷1000
-            //TimeSinceLastKillに値が保存されていない || 保存されている時間がminTime以上 => キルを許可
-            //↓許可されない場合
-            if (TimeSinceLastKill.TryGetValue(killer.PlayerId, out var time) && time < minTime)
+            float minTime = Mathf.Max(0.02f, AmongUsClient.Instance.Ping / 1000f * 6f);
+
+            if (LastKillTime.TryGetValue(killer.PlayerId, out var lastKillTime) &&
+                Time.time - lastKillTime < minTime)
             {
                 Logger.Info("前回のキルからの時間が早すぎるため、キルをブロックしました。", "CheckMurder");
                 return false;
             }
-            TimeSinceLastKill[killer.PlayerId] = 0f;
 
             // HideAndSeek_キルボタンが使用可能か
-            if ((Options.CurrentGameMode == CustomGameMode.HideAndSeek || Options.IsStandardHAS) && Options.HideAndSeekKillDelayTimer > 0)
+            if ((Options.CurrentGameMode == CustomGameMode.HideAndSeek || Options.IsStandardHAS) &&
+                Options.HideAndSeekKillDelayTimer > 0)
             {
                 Logger.Info("HideAndSeekの待機時間中だったため、キルをキャンセルしました。", "CheckMurder");
                 return false;
             }
+
             // キルが可能なプレイヤーか(遠隔は除く)
             if (!info.IsFakeSuicide && !killer.CanUseKillButton())
             {
                 Logger.Info(killer.GetNameWithRole() + "はKillできないので、キルはキャンセルされました。", "CheckMurder");
                 return false;
             }
+
+            LastKillTime[killer.PlayerId] = Time.time;
+
             return true;
         }
     }
+
     [HarmonyPatch(typeof(PlayerControl), nameof(PlayerControl.RpcMurderPlayer))]
     class RpcMurderPlayerPatch
     {

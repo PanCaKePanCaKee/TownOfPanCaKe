@@ -56,7 +56,7 @@ namespace TownOfPancake
                 triggerData.Target = target;
                 triggerData.Timer = DoubleTriggerTime;
                 //シングルアクション時はキル間隔を無視
-                CheckMurderPatch.TimeSinceLastKill.Remove(killer.PlayerId);
+                CheckMurderPatch.LastKillTime.Remove(killer.PlayerId);
                 Logger.Info($"{killer.name} stand by SingleAction to {triggerData.Target.name}", "DoubleTrigger");
                 info.DoKill = false;
             }
