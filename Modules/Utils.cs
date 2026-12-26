@@ -1271,5 +1271,283 @@ namespace TownOfPancake
 
         private const string ActiveSettingsSize = "70%";
         private const string ActiveSettingsLineHeight = "55%";
+
+         public class RainbowState
+        {
+            public bool Enabled;
+            public float Timer;
+            public int Index;
+            public byte Type;
+            public byte OriginalColor;
+        }
+
+        public static readonly Dictionary<byte, RainbowState> RainbowStates = new();
+
+        public static readonly byte[] RainbowColors =
+        {
+            0,  // Red
+            4,  // Orange
+            5,  // Yellow
+            11, // Lime
+            10, // Cyan
+            1,  // Blue
+            8,  // Purple
+            3   // Pink
+        };
+
+        public static readonly byte[] MonoRainbowColors =
+        {
+            6,  // Black
+            6,  // Black
+            15, // Gray
+            15, // Gray
+            7,  // White
+            7,  // White
+            15, // Gray
+            15  // Gray
+        };
+
+        public static readonly byte[] AllRainbowColors =
+        {
+            8,  // Red
+            7,  // Orange
+            12, // Banana
+            13, // Yellow
+            14, // Lime
+            5,  // Green
+            15, // Cyan
+            1,  // Blue
+            2,  // Purple
+            3,  // Maroon
+            10, // Pink
+            11, // Rose
+            6,  // Tan
+            4   // Brown
+        };
+
+        public static readonly byte[] PinkRainbowColors =
+        {
+            8,  // Purple
+            8,  // Purple
+            3, // Pink
+            3, // Pink
+            13, // Rose
+            13, // Rose
+            3, // Pink
+            3  // Pink
+        };
+
+        public static readonly byte[] YellowRainbowColors =
+        {
+            14, // Yellow
+            14, // Yellow
+            5,
+            5,
+            4,
+            4,
+            5,
+            5
+        };
+
+        public static readonly byte[] RedRainbowColors =
+        {
+            13,
+            13,
+            17,
+            17,
+            0,
+            0,
+            12,
+            12,
+            0,
+            0,
+            17,
+            17
+        };
+
+        public static byte[] GetRainbowColors(byte type) => type switch
+        {
+            1 => MonoRainbowColors,
+            2 => AllRainbowColors,
+            3 => PinkRainbowColors,
+            4 => YellowRainbowColors,
+            5 => RedRainbowColors,
+            _ => RainbowColors
+        };
+
+        public static void SendRainbowMessage(string messageKey, byte responseTarget)
+        {
+            Utils.SendMessage(
+                GetString(messageKey),
+                responseTarget,
+                GetString("Command.rainbow_title"),
+                false
+            );
+        }
+
+        public static bool TryStartRainbow(PlayerControl player, byte type)
+        {
+            if (player == null)
+                return false;
+
+            if (GameStates.IsInGame)
+            {
+                SendRainbowMessage("Command.rainbow_lobby_only", player.PlayerId);
+                return false;
+            }
+
+            byte originalColor = RainbowStates.TryGetValue(player.PlayerId, out var existingState)
+                ? existingState.OriginalColor
+                : (byte)player.Data.DefaultOutfit.ColorId;
+
+            RainbowStates[player.PlayerId] = new RainbowState
+            {
+                Enabled = true,
+                Timer = 0f,
+                Index = 0,
+                Type = type,
+                OriginalColor = originalColor
+            };
+
+            player.RpcSetColor(GetRainbowColors(type)[0]);
+            return true;
+        }
+
+        public static void StartRainbow(PlayerControl player, byte type)
+        {
+            TryStartRainbow(player, type);
+        }
+
+        public static void StopRainbow(PlayerControl player)
+        {
+            if (player == null)
+                return;
+
+            if (!RainbowStates.TryGetValue(player.PlayerId, out var state))
+                return;
+
+            RainbowStates.Remove(player.PlayerId);
+            player.RpcSetColor(state.OriginalColor);
+        }
+
+        public static void SyncRainbow()
+        {
+            foreach (var player in PlayerControl.AllPlayerControls)
+            {
+                if (!RainbowStates.TryGetValue(player.PlayerId, out var state))
+                    continue;
+
+                if (!state.Enabled)
+                    continue;
+
+                state.Timer = 0f;
+                state.Index = 0;
+                player.RpcSetColor(GetRainbowColors(state.Type)[0]);
+            }
+        }
+
+        public static void UpdateRainbow(float deltaTime)
+        {
+            if (!AmongUsClient.Instance.AmHost)
+                return;
+
+            if (GameStates.IsInGame)
+            {
+                foreach (var player in PlayerControl.AllPlayerControls)
+                {
+                    if (RainbowStates.TryGetValue(player.PlayerId, out var state))
+                        player.RpcSetColor(state.OriginalColor);
+                }
+
+                RainbowStates.Clear();
+                return;
+            }
+
+            foreach (var player in PlayerControl.AllPlayerControls)
+            {
+                if (!RainbowStates.TryGetValue(player.PlayerId, out var state))
+                    continue;
+
+                if (!state.Enabled)
+                    continue;
+
+                byte[] colors = GetRainbowColors(state.Type);
+
+                if (colors.Length == 0)
+                    continue;
+
+                state.Timer += deltaTime;
+
+                if (state.Timer < 0.33f)
+                    continue;
+
+                state.Timer = 0f;
+                state.Index = (state.Index + 1) % colors.Length;
+                player.RpcSetColor(colors[state.Index]);
+            }
+        }
+
+        public static void HandleRainbowCommand(string[] args, PlayerControl player, byte responseTarget)
+        {
+            if (args.Length < 2)
+            {
+                SendRainbowMessage("Command.rainbow_usage_host", responseTarget);
+                return;
+            }
+
+            switch (args[1].ToLowerInvariant())
+            {
+                case "on":
+                case "default":
+                    if (TryStartRainbow(player, 0))
+                        SendRainbowMessage("Command.rainbow_enabled", responseTarget);
+                    break;
+
+                case "off":
+                    StopRainbow(player);
+                    SendRainbowMessage("Command.rainbow_disabled", responseTarget);
+                    break;
+
+                case "sync":
+                case "s":
+                    SyncRainbow();
+                    SendRainbowMessage("Command.rainbow_synced", responseTarget);
+                    break;
+
+                case "mono":
+                case "m":
+                    if (TryStartRainbow(player, 1))
+                        SendRainbowMessage("Command.rainbow_mono_enabled", responseTarget);
+                    break;
+
+                case "all":
+                case "a":
+                    if (TryStartRainbow(player, 2))
+                        SendRainbowMessage("Command.rainbow_all_enabled", responseTarget);
+                    break;
+
+                case "pink":
+                case "p":
+                    if (TryStartRainbow(player, 3))
+                        SendRainbowMessage("Command.rainbow_pink_enabled", responseTarget);
+                    break;
+
+                case "yellow":
+                case "y":
+                    if (TryStartRainbow(player, 4))
+                        SendRainbowMessage("Command.rainbow_yellow_enabled", responseTarget);
+                    break;
+
+                case "red":
+                case "r":
+                    if (TryStartRainbow(player, 5))
+                        SendRainbowMessage("Command.rainbow_red_enabled", responseTarget);
+                    break;
+
+                default:
+                    SendRainbowMessage("Command.rainbow_usage_host", responseTarget);
+                    break;
+            }
+        }
     }
 }
