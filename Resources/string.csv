@@ -601,6 +601,9 @@
 "Command.rainbow_red_enabled","Red rainbow mode enabled.","","","","",""
 "Command.rainbow_lobby_only","Rainbow mode is only available in the lobby.","","","","",""
 "command.color_usage","Usage: /colour <id/color>","","","","",""
+"AnagramLength","Anagram Length","","","","",""
+"AnagramDifficulty","Anagram Difficulty","","","","",""
+
 
 
 "CantUse.lastresult","Unable to use /lastresult during a game.","試合中に/lastresultを使用することはできません。","不可以在游戏中使用/lastresult命令","不可以在遊戲中使用/lastresult指令","Нельзя использовать /lastresult во время игры","Impossível usar /lastresult durante um jogo.",""

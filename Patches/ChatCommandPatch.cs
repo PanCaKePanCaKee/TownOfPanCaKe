@@ -9,6 +9,7 @@ using Hazel;
 using TownOfPancake.Roles.Core;
 using static TownOfPancake.Translator;
 
+
 namespace TownOfPancake
 {
     [HarmonyPatch(typeof(ChatController), nameof(ChatController.SendChat))]
@@ -358,7 +359,17 @@ namespace TownOfPancake
                         break;
 
 
+                    case "/anagram":
+                    case "/ana":
+                        isPrivate = false;
+                        canceled = true;
+
+                        byte.TryParse(args.Length < 2 ? "" : args[1], out byte length);
+                        _ = Utils.AnagramHandler(length); break;
+
+
                     default:
+
                         Main.isChatCommand = false;
                         break;
                 }
@@ -826,13 +837,38 @@ namespace TownOfPancake
     {
         public static void Postfix(PlayerControl sourcePlayer, string chatText)
         {
-            if (!AmongUsClient.Instance.AmHost
-                || sourcePlayer == null
-                || sourcePlayer == PlayerControl.LocalPlayer
-                || !chatText.TrimStart().StartsWith("/", StringComparison.Ordinal))
+            if (AmongUsClient.Instance == null || !AmongUsClient.Instance.AmHost
+                || sourcePlayer == null || string.IsNullOrWhiteSpace(chatText))
                 return;
 
-            ChatCommands.OnReceiveChat(sourcePlayer, chatText);
+            string message = chatText.Trim();
+
+            if (message.StartsWith("/", StringComparison.Ordinal))
+            {
+                if (sourcePlayer != PlayerControl.LocalPlayer)
+                    ChatCommands.OnReceiveChat(sourcePlayer, message);
+                return;
+            }
+
+            string answer = Utils.ActiveAnagramWord;
+            if (string.IsNullOrEmpty(answer))
+                return;
+
+            string guess = message.RemoveHtmlTags().Trim();
+
+            if (!string.Equals(guess, answer, StringComparison.OrdinalIgnoreCase))
+                return;
+
+            Utils.ActiveAnagramWord = null;
+
+            string playerName = sourcePlayer.Data?.PlayerName ?? "Someone";
+
+            Utils.SendMessage(
+                $"<color=#fa9a5a>{playerName}</color> got it right!\nThe word was <b>{answer}</b>!",
+                byte.MaxValue,
+                "<color=#fa9a5a>Anagram</color>",
+                false
+            );
         }
     }
 

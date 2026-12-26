@@ -11,6 +11,9 @@ using AmongUs.Data;
 using AmongUs.GameOptions;
 using Il2CppInterop.Runtime.InteropTypes;
 using UnityEngine;
+using System.Net.Http;
+using System.Text.Json;
+using System.Threading.Tasks;
 
 using TownOfPancake.Modules;
 using TownOfPancake.Roles;
@@ -777,7 +780,7 @@ namespace TownOfPancake
         public static void SendMessage(string text, byte sendTo = byte.MaxValue, string title = "", bool removeTags = true)
         {
             if (!AmongUsClient.Instance.AmHost) return;
-            if (title == "") title = "<color=#FFCCAA>" + GetString("DefaultSystemMessageTitle") + "</color>";
+            if (title == "") title = "<color=#fa9a5a>" + GetString("DefaultSystemMessageTitle") + "</color>";
             Main.MessagesToSend.Add((removeTags ? text.RemoveHtmlTags() : text, sendTo, title));
         }
         public static void ApplySuffix()
@@ -1272,7 +1275,7 @@ namespace TownOfPancake
         private const string ActiveSettingsSize = "70%";
         private const string ActiveSettingsLineHeight = "55%";
 
-         public class RainbowState
+        public class RainbowState
         {
             public bool Enabled;
             public float Timer;
@@ -1547,6 +1550,51 @@ namespace TownOfPancake
                 default:
                     SendRainbowMessage("Command.rainbow_usage_host", responseTarget);
                     break;
+            }
+        }
+        private static readonly HttpClient Client = new HttpClient();
+
+        public static string ActiveAnagramWord = null;
+        public static async Task AnagramHandler(byte anagramLength)
+        {
+            try
+            {
+                int length = anagramLength == 0
+                    ? Options.AnagramLength.GetInt()
+                    : anagramLength;
+
+                int difficulty = Options.AnagramDifficulty.GetValue() + 1;
+
+                string url = $"https://random-word-api.herokuapp.com/word?length={length}&diff={difficulty}";
+
+                string json = await Client.GetStringAsync(url);
+                string[] words = JsonSerializer.Deserialize<string[]>(json);
+
+                if (words == null || words.Length == 0 || string.IsNullOrWhiteSpace(words[0]))
+                {
+                    SendMessage("Failed to generate an anagram. Try again.", byte.MaxValue);
+                    return;
+                }
+
+                string word = words[0].ToLowerInvariant();
+
+                string scrambledWord = word[0] + new string(
+                    word.Skip(1).OrderBy(x => System.Random.Shared.Next()).ToArray());
+
+                if (scrambledWord == word && word.Length > 2)
+                {
+                    scrambledWord = word[0] + new string(word.Skip(1).Reverse().ToArray());
+                }
+
+                ActiveAnagramWord = word;
+
+                SendMessage(
+                    $"{scrambledWord}\nStarts with: {word[0]}", byte.MaxValue, "<color=#fa9a5a>Anagram</color>", false);
+            }
+            catch (Exception ex)
+            {
+                Logger.Error($"Failed to generate anagram: {ex}", "Anagram");
+                SendMessage("Failed to generate an anagram. Try again.", byte.MaxValue);
             }
         }
     }
