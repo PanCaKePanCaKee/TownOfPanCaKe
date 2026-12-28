@@ -29,33 +29,36 @@ public static class MeetingHudPatch
         }
     }
     [HarmonyPatch(typeof(MeetingHud), nameof(MeetingHud.CastVote))]
-    public static class CastVotePatch
+    [HarmonyPatch(typeof(MeetingHud), nameof(MeetingHud.CastVote))]
+public static class CastVotePatch
+{
+    public static bool Prefix(
+        MeetingHud __instance,
+        [HarmonyArgument(0)] InnerNet.PlayerId srcPlayerId,
+        [HarmonyArgument(1)] InnerNet.PlayerId suspectPlayerId)
     {
-        public static bool Prefix(
-            MeetingHud __instance,
-            [HarmonyArgument(0)] InnerNet.PlayerId srcPlayerId,
-            [HarmonyArgument(1)] InnerNet.PlayerId suspectPlayerId)
-        {
-            byte voterId = (byte)srcPlayerId;
-            byte votedId = (byte)suspectPlayerId;
+        byte voterId = (byte)srcPlayerId;
+        byte votedId = (byte)suspectPlayerId;
 
-            var voter = Utils.GetPlayerById(voterId);
-            var voted = Utils.GetPlayerById(votedId);
+        var voter = Utils.GetPlayerById(voterId);
+        var voted = Utils.GetPlayerById(votedId);
 
-            if (voter == null || voted == null)
-                return true;
+        bool isSkip = votedId == MeetingVoteManager.Skip;
 
-            if (voter.GetRoleClass()?.CheckVoteAsVoter(voted) == false)
-            {
-                __instance.RpcClearVote(srcPlayerId);
-                Logger.Info($"{voter.GetNameWithRole()} は投票しない", nameof(CastVotePatch));
-                return false;
-            }
-
-            MeetingVoteManager.Instance?.SetVote(voterId, votedId);
+        if (voter == null || (voted == null && !isSkip))
             return true;
+
+        if (!isSkip && voter.GetRoleClass()?.CheckVoteAsVoter(voted) == false)
+        {
+            __instance.RpcClearVote(srcPlayerId);
+            Logger.Info($"{voter.GetNameWithRole()} は投票しない", nameof(CastVotePatch));
+            return false;
         }
+
+        MeetingVoteManager.Instance?.SetVote(voterId, votedId);
+        return true;
     }
+}
     [HarmonyPatch(typeof(MeetingHud), nameof(MeetingHud.Start))]
     class StartPatch
     {

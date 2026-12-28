@@ -84,6 +84,19 @@ namespace TownOfPancake
         public static OptionItem MadmateVentCooldown;
         public static OptionItem MadmateVentMaxTime;
 
+
+        public static OptionItem AnagramDifficulty;
+        public static OptionItem AnagramLength;
+
+        public static readonly string[] anagramDifficulties =
+        {
+            "Easy",
+            "Casual",
+            "Medium",
+            "Hard",
+            "Expert"
+        };
+
         public static OptionItem KillFlashDuration;
 
         // HideAndSeek
@@ -690,9 +703,17 @@ namespace TownOfPancake
             ApplyBanList = BooleanOptionItem.Create(1_000_110, "ApplyBanList", true, TabGroup.MainSettings, true)
                 .SetGameMode(CustomGameMode.All);
 
+            AnagramLength = IntegerOptionItem.Create(
+         900020, "AnagramLength", new(3, 15, 1), 8, TabGroup.MainSettings, false);
+
+            AnagramDifficulty = StringOptionItem.Create(
+                900021, "AnagramDifficulty", anagramDifficulties, 2, TabGroup.MainSettings, false);
+
             DebugModeManager.SetupCustomOption();
 
             OptionSaver.Load();
+
+
 
             IsLoaded = true;
         }
