@@ -8,6 +8,8 @@ namespace TownOfPancake
 {
     class ExileControllerWrapUpPatch
     {
+        public static NetworkedPlayerInfo AntiBlackout_LastExiled;
+
         [HarmonyPatch(typeof(ExileController), nameof(ExileController.WrapUp))]
         class BaseExileControllerPatch
         {
@@ -59,9 +61,13 @@ namespace TownOfPancake
 
         static void WrapUpPostfix(NetworkedPlayerInfo exiled)
         {
+            if (AntiBlackout.OverrideExiledPlayer)
+            {
+                exiled = AntiBlackout_LastExiled;
+            }
+
             var mapId = Main.NormalOptions.MapId;
 
-            // Airship players have not spawned yet.
             if ((MapNames)mapId != MapNames.Airship)
             {
                 foreach (var state in PlayerState.AllPlayerStates.Values)
@@ -72,16 +78,17 @@ namespace TownOfPancake
 
             bool DecidedWinner = false;
 
-            // Only the host executes the following logic.
             if (!AmongUsClient.Instance.AmHost) return;
+
+            if (AntiBlackout.OverrideExiledPlayer)
+                 AntiBlackout.RestoreIsDead(doSend: false);
 
             if (exiled != null)
             {
                 var role = exiled.GetCustomRole();
                 var info = role.GetRoleInfo();
 
-                // Fix the desync impostor camera issue.
-                if (info?.IsDesyncImpostor == true)
+                if (!AntiBlackout.OverrideExiledPlayer && info?.IsDesyncImpostor == true)
                     exiled.Object?.ResetPlayerCam(1f);
 
                 exiled.IsDead = true;
@@ -154,6 +161,28 @@ namespace TownOfPancake
         {
             if (AmongUsClient.Instance.AmHost)
             {
+               var lastExiled = AntiBlackout_LastExiled;
+                var overrideExiled = AntiBlackout.OverrideExiledPlayer;
+
+                if (overrideExiled)
+               {
+                 _ = new LateTask(() =>
+{
+    AntiBlackout.SendGameData();
+
+    foreach (var pc in Main.AllPlayerControls)
+    {
+        if (pc == null || pc.Data == null || pc.Data.Disconnected || pc.IsAlive())
+            continue;
+
+        pc.RpcExile();
+
+    }
+
+    AntiBlackout_LastExiled = null;
+}, 0.5f, "Restore IsDead Task");
+}
+
                 _ = new LateTask(() =>
                 {
                     Main.AfterMeetingDeathPlayers.Do(x =>

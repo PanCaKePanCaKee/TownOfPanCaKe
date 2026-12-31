@@ -111,39 +111,49 @@ public class MeetingVoteManager
     /// </summary>
     /// <param name="applyVoteMode">スキップと同数投票の設定を適用するかどうか</param>
     public void EndMeeting(bool applyVoteMode = true)
+{
+    var result = CountVotes(applyVoteMode);
+    var logName = result.Exiled == null ? (result.IsTie ? "同数" : "スキップ") : result.Exiled.Object.GetNameWithRole();
+    logger.Info($"追放者: {logName} で会議を終了します");
+
+    var states = new List<MeetingHud.VoterState>();
+    foreach (var voteArea in meetingHud.playerStates)
     {
-        var result = CountVotes(applyVoteMode);
-        var logName = result.Exiled == null ? (result.IsTie ? "同数" : "スキップ") : result.Exiled.Object.GetNameWithRole();
-        logger.Info($"追放者: {logName} で会議を終了します");
-
-        var states = new List<MeetingHud.VoterState>();
-        foreach (var voteArea in meetingHud.playerStates)
+        var voteData = AllVotes.TryGetValue(voteArea.PlayerId, out var value) ? value : null;
+        if (voteData == null)
         {
-            var voteData = AllVotes.TryGetValue(voteArea.PlayerId, out var value) ? value : null;
-            if (voteData == null)
-            {
-                logger.Warn($"{Utils.GetPlayerById(voteArea.PlayerId).GetNameWithRole()} の投票データがありません");
-                continue;
-            }
-            for (var i = 0; i < voteData.NumVotes; i++)
-            {
-                states.Add(new()
-                {
-                    VoterId = voteArea.PlayerId,
-                    VotedForId = voteData.VotedFor,
-                });
-            }
+            logger.Warn($"{Utils.GetPlayerById(voteArea.PlayerId).GetNameWithRole()} の投票データがありません");
+            continue;
         }
 
-        meetingHud.RpcVotingComplete(states.ToArray(), result.Exiled, result.IsTie, false, 0);
-
-        if (result.Exiled != null)
+        for (var i = 0; i < voteData.NumVotes; i++)
         {
-            MeetingHudPatch.CheckForDeathOnExile(CustomDeathReason.Vote, result.Exiled.PlayerId);
+            states.Add(new()
+            {
+                VoterId = voteArea.PlayerId,
+                VotedForId = voteData.VotedFor,
+            });
         }
-
-        Destroy();
     }
+
+    if (AntiBlackout.OverrideExiledPlayer)
+    {
+        ExileControllerWrapUpPatch.AntiBlackout_LastExiled = result.Exiled;
+        meetingHud.RpcVotingComplete(states.ToArray(), null, true, false, 0);
+    }
+    else
+    {
+        ExileControllerWrapUpPatch.AntiBlackout_LastExiled = null;
+        meetingHud.RpcVotingComplete(states.ToArray(), result.Exiled, result.IsTie, false, 0);
+    }
+
+    if (result.Exiled != null)
+    {
+        MeetingHudPatch.CheckForDeathOnExile(CustomDeathReason.Vote, result.Exiled.PlayerId);
+    }
+
+    Destroy();
+}
     /// <summary>
     /// <see cref="AllVotes"/>から投票をカウントします
     /// </summary>
