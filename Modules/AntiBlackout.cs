@@ -57,27 +57,27 @@ namespace TownOfPancake
         }
 
         public static void SendGameData([CallerMemberName] string callerMethodName = "")
-{
-    logger.Info($"SendGameData is called from {callerMethodName}");
-    foreach (var playerinfo in GameData.Instance.AllPlayers)
-    {
-        MessageWriter writer = MessageWriter.Get(SendOption.Reliable);
-        writer.StartMessage(5);
         {
-            writer.Write(AmongUsClient.Instance.GameId);
-            writer.StartMessage(1);
+            logger.Info($"SendGameData is called from {callerMethodName}");
+            foreach (var playerinfo in GameData.Instance.AllPlayers)
             {
-                writer.WritePacked(playerinfo.NetId);
-                playerinfo.Serialize(writer, true);
-            }
-            writer.EndMessage();
-        }
-        writer.EndMessage();
+                MessageWriter writer = MessageWriter.Get(SendOption.Reliable);
+                writer.StartMessage(5);
+                {
+                    writer.Write(AmongUsClient.Instance.GameId);
+                    writer.StartMessage(1);
+                    {
+                        writer.WritePacked(playerinfo.NetId);
+                        playerinfo.Serialize(writer, true);
+                    }
+                    writer.EndMessage();
+                }
+                writer.EndMessage();
 
-        AmongUsClient.Instance.SendOrDisconnect(writer);
-        writer.Recycle();
-    }
-}
+                AmongUsClient.Instance.SendOrDisconnect(writer);
+                writer.Recycle();
+            }
+        }
 
         public static void OnDisconnect(NetworkedPlayerInfo player)
         {

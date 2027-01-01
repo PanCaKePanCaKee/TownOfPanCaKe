@@ -431,8 +431,10 @@ namespace TownOfPancake
         {
             var player = __instance;
 
-            if (!GameStates.IsModHost) return;
+            if (__instance.AmOwner)
+                LateTask.Update(UnityEngine.Time.fixedDeltaTime);
 
+            if (!GameStates.IsModHost) return;
             TargetArrow.OnFixedUpdate(player);
 
             CustomRoleManager.OnFixedUpdate(player);

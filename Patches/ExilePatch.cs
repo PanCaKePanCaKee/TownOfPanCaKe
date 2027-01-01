@@ -21,7 +21,7 @@ namespace TownOfPancake
                 }
                 finally
                 {
-                    WrapUpFinalizer();
+                    WrapUpFinalizer(__instance.initData.networkedPlayer);
                 }
             }
         }
@@ -54,7 +54,7 @@ namespace TownOfPancake
                 }
                 finally
                 {
-                    WrapUpFinalizer();
+                    WrapUpFinalizer(__instance.initData.networkedPlayer);
                 }
             }
         }
@@ -80,8 +80,7 @@ namespace TownOfPancake
 
             if (!AmongUsClient.Instance.AmHost) return;
 
-            if (AntiBlackout.OverrideExiledPlayer)
-                 AntiBlackout.RestoreIsDead(doSend: false);
+            AntiBlackout.RestoreIsDead(doSend: false);
 
             if (exiled != null)
             {
@@ -157,31 +156,23 @@ namespace TownOfPancake
             Utils.NotifyRoles();
         }
 
-        static void WrapUpFinalizer()
+        static void WrapUpFinalizer(NetworkedPlayerInfo exiled)
         {
             if (AmongUsClient.Instance.AmHost)
             {
-               var lastExiled = AntiBlackout_LastExiled;
-                var overrideExiled = AntiBlackout.OverrideExiledPlayer;
+                _ = new LateTask(() =>
+                {
+                    exiled = AntiBlackout_LastExiled;
 
-                if (overrideExiled)
-               {
-                 _ = new LateTask(() =>
-{
-    AntiBlackout.SendGameData();
+                    AntiBlackout.SendGameData();
 
-    foreach (var pc in Main.AllPlayerControls)
-    {
-        if (pc == null || pc.Data == null || pc.Data.Disconnected || pc.IsAlive())
-            continue;
-
-        pc.RpcExile();
-
-    }
-
-    AntiBlackout_LastExiled = null;
-}, 0.5f, "Restore IsDead Task");
-}
+                    if (AntiBlackout.OverrideExiledPlayer &&
+                        exiled != null &&
+                        exiled.Object != null)
+                    {
+                        exiled.Object.RpcExile();
+                    }
+                }, 0.5f, "Restore IsDead Task");
 
                 _ = new LateTask(() =>
                 {
