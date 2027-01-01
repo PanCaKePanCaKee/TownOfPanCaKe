@@ -132,15 +132,22 @@ public static class Zoom
         OriginalScales.Clear();
     }
 
+
+    private static Vector3? OriginalShadowScale;
+
     private static void UpdateShadowQuad()
     {
-        DestroyableSingleton<HudManager>.Instance?.ShadowQuad?.gameObject
-            ?.SetActive(
-                Camera.main != null
-                && Camera.main.orthographicSize < 3.1f
-                && PlayerControl.LocalPlayer != null
-                && PlayerControl.LocalPlayer.IsAlive()
-            );
+        var shadowQuad = DestroyableSingleton<HudManager>.Instance?.ShadowQuad;
+
+        if (shadowQuad == null || Camera.main == null)
+            return;
+
+        OriginalShadowScale ??= shadowQuad.transform.localScale;
+
+        float zoomScale = Camera.main.orthographicSize / DefaultZoom;
+        shadowQuad.transform.localScale = OriginalShadowScale.Value * zoomScale;
+
+
     }
 
     private static void ResetZoom()

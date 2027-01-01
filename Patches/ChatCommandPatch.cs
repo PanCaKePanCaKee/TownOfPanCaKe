@@ -756,6 +756,14 @@ namespace TownOfPancake
                     }
                     break;
 
+
+                case "/anagram":
+                case "/ana":
+                    isPrivate = false;
+                    byte.TryParse(args.Length < 2 ? "" : args[1], out byte length);
+                    _ = Utils.AnagramHandler(length); break;
+
+
                 default:
                     break;
 
